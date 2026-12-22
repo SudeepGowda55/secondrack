@@ -1,31 +1,24 @@
-// Self-check for the code that decides: formats, ranges, label matching
+// Self-check for the code that can overrule the model. No model calls.
 import assert from "node:assert"
-import { byStatedFormat, inRange, inShorthand, nearMiss, readDate, settleFormat, sameDate, settleLength, textMatch } from "../src/core/compare.ts"
-const range = (from, to, format, first = null) => ({ from, to, format, first })
-assert.equal(inRange("0830", range("0725", "1014", "YYWW")), "pass")
-assert.equal(inRange("1015", range("0725", "1014", "YYWW")), "fail")
-assert.equal(inRange("15", range("0725", "1014", "YYWW")), "unreadable")
-assert.equal(inRange("2019/05", range("May 2019", null, "date")), "pass")
-assert.equal(inRange("04/2019", range("May 2019", null, "date")), "fail")
-assert.equal(inRange("2019", range("May 2019", null, "date")), "unclear")
-assert.equal(inRange("123", range("1000", "1999", "number")), "unreadable")
-assert.equal(inRange("5420 99", range("5201", "5542", "number", 4)), "pass")
-assert.deepEqual(readDate("01-Mar-21"), readDate("March 1, 2021"))
-assert.deepEqual(readDate("13.02.2022"), readDate("Feb 13 2022"))
-// 25019 = day 250 of 2019 = September 7, 2019. A plain-number reading would put it after 03320
-assert.equal(settleFormat(range("25019", "03320", "number"), "25019 means September 7, 2019 and 03320 means February 2, 2020").format, "DDDYY")
-assert(textMatch("OP301 I07", "OP301") > 0)
-assert.equal(textMatch("HW162BP5", "HW162"), 0)
-assert(nearMiss("BM-l0", "BM-10"))
-assert.equal(inRange("B150Z", range("B100Z", "B199Z", "number")), "pass")
-assert.equal(inRange("C150Z", range("B100Z", "B199Z", "number")), "fail")
-assert.equal(inRange("07-14-21", range("06-XX-21", "09-XX-21", "MM-XX-YY")), "pass")
-assert.equal(inRange("QQ0500", { ...range(null, "QQ0500", "number"), below: true }), "fail")
-const wild = settleLength(range("ZB125*****", "ZB224*****", "number"))
-assert.equal(inRange("ZB13077777", wild), "pass")
-assert.equal(inRange("ZB30077777", wild), "fail")
-assert(sameDate("24", "2024", "dial_year") && sameDate("4", "April", "dial_month") && !sameDate("1", "December", "dial_month"))
-assert(sameDate("MAR21", "March 2021", "date"))
-assert(inShorthand("22000004", "22000002-6") && !inShorthand("22000007", "22000002-6") && !inShorthand("9", "HW-12"))
-assert.equal(byStatedFormat("03-04-22", "date in DD-MM-YY format"), "2022-04-03")
+import { check } from "../src/core/decide.ts"
+import { misread, readPassage } from "../src/core/veto.ts"
+const lots = "with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only."
+assert.equal(readPassage("lot", "20115", lots), "in")
+assert.equal(readPassage("lot", "22300", lots), "out")
+assert.equal(readPassage("lot", "23174", lots), "in")
+assert.equal(readPassage("lot", "A2011", lots), null)
+assert.equal(readPassage("date", "June 2009", "manufactured from July 2008 through May 2010"), "in")
+assert.equal(readPassage("date", "2010-06", "manufactured from July 2008 through May 2010"), "out")
+assert.equal(readPassage("date", "0716", "Affected units have a date code ending in 5 or 6."), null)
+assert.equal(misread("P0100301", "Batch Number PO100301 printed"), "PO100301")
+assert.equal(misread("PO100302", "Batch Number PO100301 printed"), null)
+const notice = { description: `Strollers ${lots}` }
+const facts = [{ field: "lot", value: "22300" }]
+const say = (verdict, fact = "22300", passage = lots) => check({ verdict, fact, passage }, notice, facts, true)
+assert.equal(say("outside").verdict, "outside")
+assert.equal(say("match").verdict, "unknown", "the numbers disagree")
+assert.equal(say("outside", "22300", "lot numbers between 1 and 2").verdict, "unknown", "invented passage")
+assert.equal(say("outside", "99999").verdict, "unknown", "invented fact")
+assert.deepEqual(check({ verdict: "ask", next: "date" }, notice, facts, true), { ask: "date" })
+assert.equal(check({ verdict: "ask", next: "lot" }, notice, facts, true).verdict, "unknown", "never asks twice")
 console.log("core checks pass")

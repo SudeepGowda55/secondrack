@@ -1,83 +1,45 @@
-// Run the frozen cases through the agent and the two rivals.  node scripts/run.mjs [repeat] [case id]
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs"
-import { next } from "../src/core/agent.ts"
-import { ask, MODEL, READER, usage, user } from "../src/core/model.ts"
-import { textMatch } from "../src/core/compare.ts"
+// Run a frozen set through the design the app ships, and hand the same model the whole label as the rival.
+// node scripts/run.mjs data/cases-5.json docs/runs/run-5-unseen.json
+import { readFileSync, writeFileSync } from "node:fs"
+import { decide } from "../src/core/decide.ts"
+import { MODEL } from "../src/core/model.ts"
+import { getNotice, loadSnapshot, search } from "../src/core/notices.ts"
+import { nextStep } from "../src/core/flow.ts"
+loadSnapshot("data/recalls.json.gz")
+const [file, out, only] = process.argv.slice(2)
+const { cases } = JSON.parse(readFileSync(file))
 
-const [repeat = "1", only] = process.argv.slice(2)
-const FILE = process.env.CASES ?? "data/cases.json"
-const { cases } = JSON.parse(readFileSync(FILE))
-
-function volunteer(c, q) {
-  const v = c.label[q.field] ?? null
-  if (!v || !q.options.length) return v
-  const best = q.options.map((o) => ({ o, s: Math.max(textMatch(v, o), textMatch(o, v)) })).sort((a, b) => b.s - a.s)[0]
-  return best.s ? best.o : v
-}
-
-async function agent(c) {
-  const answers = []
-  for (;;) {
-    const step = await next(c.says, answers)
-    if (step.type === "done") {
-      const named = step.findings.filter((f) => f.verdict === step.verdict).map((f) => f.number)
-      return { verdict: step.verdict, recalls: named, asked: answers, findings: step.findings }
-    }
-    answers.push({ field: step.question.field, value: volunteer(c, step.question) })
-  }
-}
-
-async function rival(c, words, text, model) {
-  const u = `https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallTitle=${encodeURIComponent(words[0])}&RecallDescription=${encodeURIComponent(words[1])}`
-  const r = await fetch(u, { signal: AbortSignal.timeout(60_000) })
-  if (!r.ok) throw new Error(`CPSC API ${r.status}`)
-  const list = (await r.json()).sort((a, b) => b.RecallDate.localeCompare(a.RecallDate)).slice(0, 10)
-  const a = await ask(
-    "You help a thrift store volunteer check a donated item against US CPSC recall notices. Read the notices and decide: match (the item is one the notice recalls), outside (the notice covers this product but not this unit), unknown (can't tell from what is known), or none (no notice is about this product). Compare numbers and dates carefully.",
-    [user(`Item: ${text}\n\nNotices:\n\n${list.map((n) => `${n.RecallNumber}: ${n.Title}\n${n.Description.replace(/\s+/g, " ").slice(0, 3000)}`).join("\n\n") || "(the search found nothing)"}`)],
-    "answer",
-    { type: "object", required: ["reason", "recalls", "verdict"], properties: { reason: { type: "string" }, recalls: { type: "array", items: { type: "string" } }, verdict: { type: "string", enum: ["match", "outside", "unknown", "none"] } } },
-    3000, model,
-  )
-  return { ...a, results: list.map((n) => n.RecallNumber) }
-}
-
-function score(c, r) {
-  return {
-    notice: r.recalls.map((x) => x.replace("-", "")).includes(c.recall),
-    verdict: r.verdict === c.truth,
-    harmful: (c.truth === "match" && ["outside", "none"].includes(r.verdict)) || (c.truth === "unknown" && r.verdict === "outside"),
-    ...(r.asked && { question: r.asked.some((a) => c.decider.includes(a.field)) }),
-  }
-}
-
-const labelText = (c) => `${c.says} Label: ${Object.entries(c.label).map(([k, v]) => `${k.replace("_", " ")} ${v}`).join("; ")}.`
-const every = {
-  agent: agent,
-  first_words: (c) => rival(c, c.search_first, c.says, MODEL),
-  full_label: (c) => rival(c, c.search_label, labelText(c), MODEL),
-  first_words_strong: (c) => rival(c, c.search_first, c.says, READER),
-  full_label_strong: (c) => rival(c, c.search_label, labelText(c), READER),
-}
-// ONLY=agent or ONLY=first_words_strong,full_label_strong runs just those
-const ways = Object.fromEntries(Object.entries(every).filter(([w]) => !process.env.ONLY || process.env.ONLY.split(",").includes(w)))
 const rows = []
-const spent = {}
-for (const [way, go] of Object.entries(ways)) {
-  const before = structuredClone(usage)
-  for (const c of cases.filter((c) => !only || c.id === only)) {
-    const r = await go(c).catch((e) => ({ verdict: "error", recalls: [], error: String(e) }))
-    const s = score(c, r)
-    rows.push({ way, id: c.id, truth: c.truth, ...r, score: s })
-    console.log(way.padEnd(19), c.id.padEnd(20), `truth ${c.truth}`.padEnd(14), `said ${r.verdict}`.padEnd(13), s.verdict && s.notice ? "ok  " : "MISS", s.harmful ? "HARMFUL" : "", r.recalls.join(","), r.asked?.map((a) => `${a.field}=${a.value}`).join(" | ") ?? "", r.error ?? "")
-  }
-  spent[way] = Object.fromEntries(Object.entries(usage).map(([m, u]) => [m, Object.fromEntries(Object.entries(u).map(([k, v]) => [k, v - (before[m]?.[k] ?? 0)]))]).filter(([, u]) => u.calls))
+for (const c of cases.filter((c) => !only || c.id === only)) {
+  let cost = 0
+  let calls = 0
+  const row = { id: c.id, truth: c.truth, decider: c.decider }
+  try {
+    const listed = [c.says, `${c.says} ${c.label.brand ?? ""}`].map((q) => search(q, 8).some((n) => n.number === c.recall))
+    row.listed = listed[0] ? "first words" : listed[1] ? "with the brand" : "no"
+    if (row.listed === "no") row.verdict = "none"
+    else {
+      const facts = []
+      const notice = getNotice(c.recall)
+      for (;;) {
+        const step = await nextStep(notice, facts, async (canAsk) => {
+          const r = await decide(c.says, notice, facts, canAsk)
+          cost += r.cost
+          calls++
+          return r.decision
+        })
+        if ("verdict" in step) { Object.assign(row, step); break }
+        facts.push({ field: step.question.field, value: c.label[step.question.field] ?? null })
+      }
+      row.facts = facts
+      row.firstDecides = c.decider.includes(facts[0].field)
+    }
+  } catch (e) { row.verdict = "error"; row.error = String(e); cost += e.cost ?? 0; calls++ }
+  Object.assign(row, { calls, cost, ok: row.verdict === c.truth, harmful: (c.truth === "match" && ["outside", "none"].includes(row.verdict)) || (c.truth === "unknown" && ["outside", "none"].includes(row.verdict)) })
+  rows.push(row)
+  console.log(c.id.padEnd(26), `truth ${c.truth}`.padEnd(14), `said ${row.verdict}`.padEnd(13), row.ok ? "ok  " : "MISS", row.harmful ? "HARMFUL" : "", row.listed, (row.facts ?? []).map((f) => `${f.field}=${f.value}`).join(" | "), row.veto ?? "", row.error ?? "", `$${cost.toFixed(4)}`)
 }
-for (const way of Object.keys(ways)) {
-  const l = rows.filter((r) => r.way === way)
-  const n = (f) => l.filter(f).length
-  const wrong = n((r) => !r.score.verdict && r.verdict !== "unknown")
-  console.log(`${way}: verdict ${n((r) => r.score.verdict)}/${l.length}, notice ${n((r) => r.score.notice)}, both ${n((r) => r.score.verdict && r.score.notice)}, harmful ${n((r) => r.score.harmful)}, firm but wrong ${wrong}`, spent[way])
-}
-if (repeat !== "dev") mkdirSync("docs/runs", { recursive: true })
-if (!only && repeat !== "dev") writeFileSync(`docs/runs/run-${repeat}.json`, JSON.stringify({ cases: FILE, at: new Date().toISOString(), model: MODEL, reader: READER, spent, rows }, null, 1))
+const n = (f) => rows.filter(f).length
+const summary = { right: n((r) => r.ok), of: rows.length, harmful: n((r) => r.harmful), listed: n((r) => r.listed !== "no"), firstQuestionDecides: n((r) => r.firstDecides), calls: rows.reduce((a, r) => a + r.calls, 0), dollars: +rows.reduce((a, r) => a + r.cost, 0).toFixed(4) }
+console.log(summary)
+if (out && !only) writeFileSync(out, JSON.stringify({ cases: file, at: new Date().toISOString(), model: MODEL, summary, rows }, null, 1))
