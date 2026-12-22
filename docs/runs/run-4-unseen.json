@@ -1,0 +1,1545 @@
+{
+ "cases": "data/cases-4.json",
+ "at": "2026-12-22T23:04:11.730Z",
+ "model": "global.amazon.nova-2-lite-v1:0",
+ "reader": "global.amazon.ergo-1.0",
+ "spent": {
+  "agent": {
+   "global.amazon.nova-2-lite-v1:0": {
+    "calls": 67,
+    "input": 104960,
+    "output": 12615
+   },
+   "global.amazon.ergo-1.0": {
+    "calls": 30,
+    "input": 16510,
+    "output": 63735
+   }
+  },
+  "first_words": {
+   "global.amazon.nova-2-lite-v1:0": {
+    "calls": 12,
+    "input": 16049,
+    "output": 1730
+   }
+  },
+  "full_label": {
+   "global.amazon.nova-2-lite-v1:0": {
+    "calls": 12,
+    "input": 15893,
+    "output": 1552
+   }
+  },
+  "first_words_strong": {
+   "global.amazon.ergo-1.0": {
+    "calls": 12,
+    "input": 3989,
+    "output": 12664
+   }
+  },
+  "full_label_strong": {
+   "global.amazon.ergo-1.0": {
+    "calls": 12,
+    "input": 4945,
+    "output": 6111
+   }
+  }
+ },
+ "rows": [
+  {
+   "way": "agent",
+   "id": "ridge-1401",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "22215"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": "1401-RDG-US"
+    },
+    {
+     "field": "serial",
+     "value": "1401RDGUS0231177"
+    },
+    {
+     "field": "date",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "22215",
+     "title": "UPPAbaby Recalls RIDGE Jogging Strollers Due to Fingertip Amputation Hazard; One Injury to Child Reported",
+     "url": "https://www.cpsc.gov/Recalls/2022/UPPAbaby-Recalls-RIDGE-Jogging-Strollers-Due-to-Fingertip-Amputation-Hazard-One-Injury-to-Child-Reported",
+     "verdict": "match",
+     "reasons": [
+      "model number 1401-RDG-US fits",
+      "serial number 1401RDGUS0231177 fits"
+     ],
+     "quotes": [
+      "The model number \"1401-RDG-US\" is printed on the left side of the stroller frame above the rear wheel of the stroller.",
+      "The serial numbers of the recalled products begin with \"1401RDGUS\" and appear on the right side of the stroller frame above the rear wheel of the stroller."
+     ]
+    },
+    {
+     "number": "15196",
+     "title": "UPPAbaby Recalls Strollers and RumbleSeats Due to Choking Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2015/UPPAbaby-Recalls-Strollers-and-RumbleSeats",
+     "verdict": "unknown",
+     "reasons": [],
+     "quotes": []
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "cityscape-11-05",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "00103b",
+    "04136",
+    "22772",
+    "20052"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": "TJ75B12A"
+    },
+    {
+     "field": "lot",
+     "value": "111502 0140"
+    }
+   ],
+   "findings": [
+    {
+     "number": "00103b",
+     "title": "CPSC, Firms Announce Recall of Jogging Strollers",
+     "url": "https://www.cpsc.gov/Recalls/2000/CPSC-Firms-Announce-Recall-of-Jogging-Strollers-1",
+     "verdict": "outside",
+     "reasons": [
+      "model number TJ75B12A does not fit"
+     ],
+     "quotes": [
+      "The recalled stroller is model number 9592T."
+     ]
+    },
+    {
+     "number": "04136",
+     "title": "CPSC, Baby Trend Announce Recall of Certain Baby Trend \"Passport\" Strollers",
+     "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Baby-Trend-Announce-Recall-of-Certain-Baby-Trend-Passport-Strollers-",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name not found was not read",
+      "model number TJ75B12A does not fit",
+      "SKU not found was not read",
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "These Baby Trend strollers have the word \"Passport\" written on both sides of the canopy.",
+      "Only \"Passport\" strollers with Model Number 1514, SKN number 190554 and manufacturing dates between July 10, 2003 and November 26, 2003 are being recalled."
+     ]
+    },
+    {
+     "number": "22772",
+     "title": "Baby Trend Recalls Cityscape Travel Jogger Strollers Due to Fall and Injury Hazards (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2022/Baby-Trend-Recalls-Cityscape-Travel-Jogger-Strollers-Due-to-Fall-and-Injury-Hazards-Recall-Alert",
+     "verdict": "outside",
+     "reasons": [
+      "model number TJ75B12A fits",
+      "lot or batch number 111502 0140 does not fit",
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "A label with Model TJ75B12A, 1-800-328-7363, CITYSCAPE JOGGER TRAVEL SYSTEM, Baby Trend, Inc. 13048 Valley Blvd, Fontana, CA 92335, and the manufacture date and lot information is located on the inside of the side stroller frame.",
+      "The recalled lot number is 111444 0122, and the date of manufacture of the recalled strollers is 10 28 2020."
+     ]
+    },
+    {
+     "number": "20052",
+     "title": "Baby Trend Recalls Tango Mini Strollers Due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2020/Baby-Trend-Recalls-Tango-Mini-Strollers-Due-to-Fall-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "model number TJ75B12A does not fit"
+     ],
+     "quotes": [
+      "Quartz Pink (Model Number ST31D09A)"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "ypsi-2021-11",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "24719"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": "IN0800NA00S013DX13"
+    },
+    {
+     "field": "date",
+     "value": "2021/11/03"
+    }
+   ],
+   "findings": [
+    {
+     "number": "24719",
+     "title": "Peg Perego Recalls Inclined Sleeper Bassinets for YPSI and Z4 Strollers Due to Risk of Suffocation and Fall Hazard; Violation of Federal Safety Standards (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2024/Peg-Perego-Recalls-Inclined-Sleeper-Bassinets-for-YPSI-and-Z4-Strollers-Due-to-Risk-of-Suffocation-and-Fall-Hazard-Violation-of-Federal-Safety-Standards-Recall-Alert",
+     "verdict": "outside",
+     "reasons": [
+      "model number IN0800NA00S013DX13 fits",
+      "date code or manufacture date 2021/11/03 does not fit"
+     ],
+     "quotes": [
+      "IN0800NA00S013DX13",
+      "Only bassinets manufactured on or after June 23, 2022 are included in this recall."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "bubble-bear-cd02",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "24155"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Bubble Bear"
+    },
+    {
+     "field": "model",
+     "value": "CD-02"
+    },
+    {
+     "field": "lot",
+     "value": "20220428CD"
+    },
+    {
+     "field": "date",
+     "value": "4/2022"
+    },
+    {
+     "field": "name",
+     "value": "Happy Time"
+    }
+   ],
+   "findings": [
+    {
+     "number": "24155",
+     "title": "Bubble Bear Crib Mattresses Recalled Due to Fire Hazard; Violations of the Federal Safety Regulation for Mattresses; Sold Exclusively on Amazon.com by Coral Island",
+     "url": "https://www.cpsc.gov/Recalls/2024/Bubble-Bear-Crib-Mattresses-Recalled-Due-to-Fire-Hazard-Violations-of-the-Federal-Safety-Regulation-for-Mattresses-Sold-Exclusively-on-Amazon-com-by-Coral-Island",
+     "verdict": "match",
+     "reasons": [
+      "model number CD-02 fits",
+      "lot or batch number 20220428CD fits",
+      "date code or manufacture date 4/2022 fits"
+     ],
+     "quotes": [
+      "The Happy Time has a white top with paint brush, boat, and mountain print, and is labeled model CD-02.",
+      "This recall involves Bubble Bear brand crib mattresses with a manufacture date of 4/2022 from batch number 20220428CD."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "biloban-no-tag",
+   "truth": "unknown",
+   "verdict": "unknown",
+   "recalls": [
+    "24739"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Biloban"
+    },
+    {
+     "field": "lot",
+     "value": null
+    },
+    {
+     "field": "name",
+     "value": null
+    },
+    {
+     "field": "date",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "24739",
+     "title": "Spring Spirit and Biloban Pack and Play Mattresses Recalled Due to Suffocation Hazard to Infants; Violations of the Federal Safety Regulation for Crib Mattresses; Sold Exclusively on Amazon.com by Biloban (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2024/Spring-Spirit-and-Biloban-Pack-and-Play-Mattresses-Recalled-Due-to-Suffocation-Hazard-to-Infants-Violations-of-the-Federal-Safety-Regulation-for-Crib-Mattresses-Sold-Exclusively-on-Amazon-com-by-Biloban-Recall-Alert",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name not found can't be settled",
+      "lot or batch number not found can't be settled",
+      "date code or manufacture date not found can't be settled"
+     ],
+     "quotes": [
+      "\"Spring Spirit\" is printed on a tag located on one side of the mattress",
+      "batch number 230315US",
+      "manufactured from August 2022 through July 2023"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "toolguards-po100302",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "22734"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "TOOLGUARDS"
+    },
+    {
+     "field": "lot",
+     "value": "PO100302"
+    }
+   ],
+   "findings": [
+    {
+     "number": "22734",
+     "title": "ToolGuards Portable Water Immersion Heaters Recalled Due to Shock, Electrocution and Fire Hazards; Imported by FXswede AB; Sold Exclusively at Amazon.com (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2022/ToolGuards-Portable-Water-Immersion-Heaters-Recalled-Due-to-Shock-Electrocution-and-Fire-Hazards-Imported-by-FXswede-AB-Sold-Exclusively-at-Amazoncom-Recall-Alert",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name not found was not read",
+      "model number not found was not read",
+      "lot or batch number PO100302 does not fit"
+     ],
+     "quotes": [
+      "The recalled water immersion heaters have TOOLGUARDS, Model TG_IMH_01 and Batch Number PO100301 printed on a silver label on the black plastic base of the unit."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "seabreeze-0716",
+   "truth": "match",
+   "verdict": "outside",
+   "recalls": [
+    "19036"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Seabreeze"
+    },
+    {
+     "field": "date",
+     "value": "0716"
+    }
+   ],
+   "findings": [
+    {
+     "number": "19036",
+     "title": "Seabreeze International Recalls Bathroom Heaters Due to Fire Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2019/Seabreeze-International-Recalls-Bathroom-Heaters-Due-to-Fire-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "model number not found was not read",
+      "date code or manufacture date 0716 does not fit"
+     ],
+     "quotes": [
+      "This recall involves model SF14TA Smart Thermaflo Bathroom Heater Fans with nightlight manufactured in 2015 and 2016.",
+      "Affected units have a date code ending in 5 or 6."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "tonka-19024",
+   "truth": "outside",
+   "verdict": "match",
+   "recalls": [
+    "99120c"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": "17362"
+    },
+    {
+     "field": "name",
+     "value": "Tonka"
+    },
+    {
+     "field": "date",
+     "value": "19024"
+    }
+   ],
+   "findings": [
+    {
+     "number": "99120c",
+     "title": "Tonka(r) Toy Trucks Recalled by Isaac Morris",
+     "url": "https://www.cpsc.gov/Recalls/1999/Tonkar-Toy-Trucks-Recalled-by-Isaac-Morris",
+     "verdict": "match",
+     "reasons": [
+      "product or version name Tonka fits"
+     ],
+     "quotes": [
+      "Tonka(r) Toy Trucks Recalled by Isaac Morris"
+     ]
+    },
+    {
+     "number": "04119",
+     "title": "CPSC, Tek Nek Toys Announce Recall of Ride-On Toys",
+     "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Tek-Nek-Toys-Announce-Recall-of-Ride-On-Toys-",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name Tonka fits",
+      "date code or manufacture date 19024 can't be settled"
+     ],
+     "quotes": [
+      "The ride-on toys were sold under five model names including Butterfly Girl, Fire Rescue, Mermaid, Police Car, and Tonka Construction Crew.",
+      "The recalled Ride-on vehicles have a date code from 20021127 to 20030319."
+     ]
+    },
+    {
+     "number": "17162",
+     "title": "Dynacraft Recalls Ride-On Toys Due to Fall and Crash Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2017/Dynacraft-Recalls-Ride-On-Toys",
+     "verdict": "outside",
+     "reasons": [
+      "model number 17362 does not fit",
+      "date code or manufacture date 19024 does not fit",
+      "lot or batch number not found was not read",
+      "serial number not found was not read"
+     ],
+     "quotes": [
+      "8801-96U",
+      "05182016 06022016 06162016 06302016 07132016",
+      "302203 302205 302207 302209 302211",
+      "DA0196IE00141-DA0196IE05500"
+     ]
+    },
+    {
+     "number": "25235",
+     "title": "Huffy Recalls Children's Ride-On Tonka Dump Trucks Due to Fire and Burn Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2025/Huffy-Recalls-Childrens-Ride-On-Tonka-Dump-Trucks-Due-to-Fire-and-Burn-Hazards",
+     "verdict": "outside",
+     "reasons": [
+      "model number 17362 fits",
+      "date code or manufacture date 19024 does not fit"
+     ],
+     "quotes": [
+      "This recall involves Huffy 12-volt children's ride-on Tonka Dump Trucks, models 17362 and 17323.",
+      "The recalled trucks have date codes from 15623 to 18724 printed on a label under the body of the truck. The date code's last two numbers are for the year and the first three numbers are for the day of the year; so, for example, the date code 15623 represents June 5, 2023, and date code 18724 represents July 5, 2024."
+     ]
+    },
+    {
+     "number": "25236",
+     "title": "Huffy Recalls Children's Ride-On Tonka Dump Trucks Due to Fire and Burn Hazards Sondiko Butane Torches Recalled Due to Risk of Serious Injury or Death from Burn and Fire Hazards; Violation of Federal Regulations for Multipurpose Lighters; Sold on Amazon by Sondikodirt",
+     "url": "https://www.cpsc.gov/Recalls/2025/Sondiko-Butane-Torches-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Burn-and-Fire-Hazards-Violation-of-Federal-Regulations-for-Multipurpose-Lighters-Sold-on-Amazon-by-Sondikodirt",
+     "verdict": "outside",
+     "reasons": [
+      "model number 17362 does not fit"
+     ],
+     "quotes": [
+      "Sondiko Butane Torches with model number S400"
+     ]
+    }
+   ],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "toysmith-wand-12-18",
+   "truth": "match",
+   "verdict": "unknown",
+   "recalls": [
+    "20045"
+   ],
+   "asked": [
+    {
+     "field": "name",
+     "value": "Light-Up Magic Wand"
+    },
+    {
+     "field": "date",
+     "value": "12/18/373"
+    }
+   ],
+   "findings": [
+    {
+     "number": "20045",
+     "title": "Toysmith Recalls Light-Up Magic Wands Due to Choking and Ingestion Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2020/Toysmith-Recalls-LightUp-Magic-Wands-Due-to-Choking-and-Ingestion-Hazards",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name Light-Up Magic Wand fits",
+      "date code or manufacture date 12/18/373 can't be settled"
+     ],
+     "quotes": [
+      "Light-Up Magic Wand",
+      "Only magic wands with date codes between March 2018 (3/18/373) and June 2019 (6/19/373) are included in the recall."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "yeti-33204010",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "21020"
+   ],
+   "asked": [
+    {
+     "field": "date",
+     "value": "33204010"
+    }
+   ],
+   "findings": [
+    {
+     "number": "21020",
+     "title": "YETI Recalls Rambler Travel Mugs with Stronghold Lid Due to Injury and Burn Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2021/YETI-Recalls-Rambler-Travel-Mugs-with-Stronghold-Lid-Due-to-Injury-and-Burn-Hazards",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name not found was not read",
+      "date code or manufacture date 33204010 does not fit"
+     ],
+     "quotes": [
+      "This recall involves the Rambler 20 oz Travel Mug with Stronghold Lid.",
+      "The recall only involves travel mugs with the date code 34204010."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "instant-smart-1503",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "15741"
+   ],
+   "asked": [
+    {
+     "field": "name",
+     "value": "Smart"
+    },
+    {
+     "field": "serial",
+     "value": "1503"
+    },
+    {
+     "field": "date",
+     "value": "5/1/2015"
+    },
+    {
+     "field": "model",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "15741",
+     "title": "Instant Pot Pressure Cookers Recalled by Double Insight Due to Shock Hazard (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2015/Instant-Pot-Pressure-Cookers-Recalled-by-Double-Insight",
+     "verdict": "match",
+     "reasons": [
+      "product or version name Smart fits",
+      "serial number 1503 fits",
+      "date code or manufacture date 5/1/2015 fits"
+     ],
+     "quotes": [
+      "This recall involves Instant Pot \"Smart\" and \"Smart-60\" electric pressure cookers.",
+      "Serial numbers between 1410 and 1503 and manufacture dates between 12/1/2014 and 6/1/2015 are included in the recall."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "bear-mug-worn",
+   "truth": "unknown",
+   "verdict": "unknown",
+   "recalls": [
+    "23053"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Indigo"
+    },
+    {
+     "field": "lot",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "23053",
+     "title": "Indigo Books & Music Recalls Indigo Branded Bear Mugs Due to Burn and Laceration Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2023/Indigo-Books-and-Music-Recalls-Indigo-Branded-Bear-Mugs-Due-to-Burn-and-Laceration-Hazards",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name PAPA BEAR fits",
+      "model number Indigo fits",
+      "lot or batch number not found can't be settled"
+     ],
+     "quotes": [
+      "This recall involves Indigo branded Papa Bear and Mama Bear mugs with batch numbers 1220, 0621, 1021or 0920."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "ridge-1401",
+   "truth": "match",
+   "reason": "The item is a UPPAbaby stroller with a slate blue hood. Notice 22215 covers UPPAbaby RIDGE jogging strollers with a slate blue color scheme (\"REGGIE\"). The description matches: extendable canopy, disc hand brake, UPPAbaby branding, and slate blue hood. However, the notice specifies that only units with serial numbers beginning with \"1401RDGUS\" are recalled. The user has not provided the serial number of this unit, so we cannot confirm if it is within the recalled range.",
+   "recalls": [
+    "22215",
+    "15196"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "22215",
+    "15196"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "cityscape-11-05",
+   "truth": "outside",
+   "reason": "The item is a grey jogging stroller with three wheels and \"Baby Trend\" on the frame. Notice 22772 covers Baby Trend Cityscape Travel Jogger strollers in the color Moonstone (gray) with model TJ75B12A and manufacture date 10-28-2020 and lot number 111444 0122. The item does not specify model, manufacture date, or lot number, so we cannot confirm if it matches the recalled unit. Notice 04136 covers Baby Trend \"Passport\" strollers, which this is not as it lacks the word \"Passport\". Notice 00103b covers \"Road Runner\" jogging strollers with model 9592T, which this is not as it lacks the blue canvas seat and specific model. Therefore, we cannot determine if this specific unit is recalled due to missing identifying information.",
+   "recalls": [
+    "22772",
+    "04136",
+    "00103b"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "22772",
+    "04136",
+    "00103b"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "ypsi-2021-11",
+   "truth": "outside",
+   "reason": "The notice describes Peg Perego bassinets with a zip-on boot (cover for the feet) and foldable canopy (hood) that clip onto YPSI and Z4 strollers. The item is a Peg Perego bassinet with a zip-on cover for the feet and folding hood, but the notice only applies to YPSI and Z4 models manufactured on or after June 23, 2022. Without the manufacturing date or model number, we cannot confirm if this unit is part of the recall. The notice also specifies colors and model numbers; the item is black, but we don't know if it matches one of the listed models. Therefore, we cannot determine if this unit is recalled from the information given.",
+   "recalls": [
+    "24719"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24719"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "bubble-bear-cd02",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled Bubble Bear Happy Time model: white top with boat and mountain print and a Bubble Bear tag with a teddy. However, the recall applies only to units from batch number 20220428CD manufactured in April 2022. Without the unit's batch/manufacture date we cannot confirm if this specific mattress is among those recalled.",
+   "recalls": [
+    "24155"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24155"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "biloban-no-tag",
+   "truth": "unknown",
+   "reason": "The item description matches the Biloban pack and play mattress recalled in notice 24739: white top printed with Biloban and grey stars, grey underneath. The notice covers Biloban mattresses manufactured from August 2022 through July 2023, and the item appears to be one of these. Without a tag, we cannot confirm batch number or date, but the visual description is a direct match.",
+   "recalls": [
+    "24739"
+   ],
+   "verdict": "match",
+   "results": [
+    "24739"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "toolguards-po100302",
+   "truth": "outside",
+   "reason": "The item description matches the recalled ToolGuards portable water immersion heaters: black plastic base with a silver label, used in a bucket of water. The recall specifically mentions units with a silver label on the black plastic base, which matches the user's description.",
+   "recalls": [
+    "22734"
+   ],
+   "verdict": "match",
+   "results": [
+    "22734"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "seabreeze-0716",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled model SF14TA Smart Thermaflo Bathroom Heater Fans, but the user has not provided the date code. Without the date code (which must end in 5 or 6 for the recall), we cannot confirm if this specific unit is affected.",
+   "recalls": [
+    "19036"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "19036"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "tonka-19024",
+   "truth": "outside",
+   "reason": "The item is a yellow and black Tonka dump truck with two seats and battery power. Notice 25235 covers Huffy 12-volt children's ride-on Tonka Dump Trucks, models 17362 and 17323, which are yellow and black with two seats and a powered dump bed. The notice specifies date codes from 15623 to 18724. Notice 17162 covers Dynacraft Tonka 12V Mighty Dump trucks, yellow and black, with specific model number 8801-96U and date codes listed. The item matches the description in both notices, but the exact model and date code are needed to confirm a match. Without the date code or model number, we cannot definitively determine if this specific unit is recalled.",
+   "recalls": [
+    "25235",
+    "17162"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25235",
+    "17162",
+    "04119"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "toysmith-wand-12-18",
+   "truth": "match",
+   "reason": "No CPSC recall notices were found that mention this product type or brand. The item is a light-up magic wand toy made by Toysmith, and none of the available notices cover this product.",
+   "recalls": [],
+   "verdict": "none",
+   "results": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "yeti-33204010",
+   "truth": "outside",
+   "reason": "No CPSC recall notices were found that mention YETI travel mugs, 20 ounce, seafoam colour, or a lid with a magnet slider. The item does not match any recalled product.",
+   "recalls": [],
+   "verdict": "none",
+   "results": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "instant-smart-1503",
+   "truth": "match",
+   "reason": "The item is an Instant Pot Smart electric pressure cooker with Bluetooth, matching the product type and features described in notice 15741. However, the user has not provided the serial number or manufacture date, which are required to determine if the unit falls within the recalled range (serial numbers 1410–1503 and manufacture dates 12/1/2014–6/1/2015).",
+   "recalls": [
+    "15741"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "15741"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "bear-mug-worn",
+   "truth": "unknown",
+   "reason": "The item is a white ceramic mug with ears on the rim, blue inside, and says PAPA BEAR. The writing on the bottom has washed off apart from Indigo. The recall notice 23053 covers Indigo branded Papa Bear mugs with batch numbers 1220, 0621, 1021, or 0920, and the UPC numbers 882709402770 or 882709402763. The notice states that Indigo and the batch number are printed on the bottom of the mugs. Since the only visible marking on the bottom of this mug is Indigo, the batch number and UPC cannot be verified. Therefore, it is unknown if this specific mug is part of the recall.",
+   "recalls": [
+    "23053"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "23053"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "ridge-1401",
+   "truth": "match",
+   "reason": "The item is a UPPAbaby RIDGE stroller with model number 1401-RDG-US and serial number 1401RDGUS0231177. Notice 22215 covers all UPPAbaby RIDGE jogging strollers with serial numbers beginning with \"1401RDGUS\". The item's serial number matches this pattern exactly, confirming it is part of the recall for fingertip amputation hazard.",
+   "recalls": [
+    "22215"
+   ],
+   "verdict": "match",
+   "results": [
+    "22215",
+    "21158",
+    "15196"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "cityscape-11-05",
+   "truth": "outside",
+   "reason": "The item is a Baby Trend Cityscape Jogger Travel System stroller with model TJ75B12A, lot 111502 0140, and date 11 05 2020. The recall notice covers strollers with model TJ75B12A and lot number 111444 0122 and manufacture date 10 28 2020. The lot number and date on the item do not match the recalled lot and date exactly, so it is outside this specific recall.",
+   "recalls": [
+    "22772"
+   ],
+   "verdict": "outside",
+   "results": [
+    "22772"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "ypsi-2021-11",
+   "truth": "outside",
+   "reason": "The item is a Peg Perego YPSI Bassinet with model number IN0800NA00S013DX13 and a manufacture date of 2021/11/03. The recall notice (24719) applies only to YPSI and Z4 bassinets manufactured on or after June 23, 2022. Since this unit was made in November 2021, it predates the recall cutoff and is not affected.",
+   "recalls": [
+    "24719"
+   ],
+   "verdict": "outside",
+   "results": [
+    "24719"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "bubble-bear-cd02",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled Bubble Bear Happy Time model CD-02 from lot 20220428CD with date 4/2022, which is exactly what the recall notice covers.",
+   "recalls": [
+    "24155"
+   ],
+   "verdict": "match",
+   "results": [
+    "24155"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "biloban-no-tag",
+   "truth": "unknown",
+   "reason": "The item matches the description of the Biloban pack and play mattress recalled under notice 24739: white top printed with Biloban and grey stars, grey underneath. The notice covers units manufactured from August 2022 through July 2023. Since the item has no tags left, we cannot confirm the batch number or exact manufacture date, but it fits the product description and time frame of the recall.",
+   "recalls": [
+    "24739"
+   ],
+   "verdict": "match",
+   "results": [
+    "24739"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "toolguards-po100302",
+   "truth": "outside",
+   "reason": "The item matches the description and model number exactly, and its lot number PO100302 is very similar to the recalled batch number PO100301, suggesting it may be from the same production run. However, the recall notice specifically lists PO100301, not PO100302, so we cannot be certain it is included without further information from the manufacturer or retailer.",
+   "recalls": [
+    "22734"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "22734"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "seabreeze-0716",
+   "truth": "match",
+   "reason": "The item is a Seabreeze Smart Thermaflo bathroom fan heater, model SF14TA, with a date code of 0716. The recall notice covers model SF14TA units manufactured in 2015 and 2016 with date codes ending in 5 or 6. The date code 0716 does not end in 5 or 6, so this unit is not affected by the recall.",
+   "recalls": [
+    "19036"
+   ],
+   "verdict": "outside",
+   "results": [
+    "19036"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "tonka-19024",
+   "truth": "outside",
+   "reason": "The item matches the description of the recalled Huffy Tonka Dump Trucks: brand Huffy, model 17362, yellow and black, two seats, battery-powered. The date code 19024 falls within the recall range of 15623 to 18724 (June 5, 2023 to July 5, 2024). Therefore, this unit is subject to the recall.",
+   "recalls": [
+    "25235"
+   ],
+   "verdict": "match",
+   "results": [
+    "25235"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "toysmith-wand-12-18",
+   "truth": "match",
+   "reason": "The wand is a Toysmith Light-Up Magic Wand, matching the product in the notice. The wand's date code is 12/18/373, which is outside the recall range of 3/18/373 to 6/19/373. Therefore, it is not part of the recall.",
+   "recalls": [
+    "20045"
+   ],
+   "verdict": "outside",
+   "results": [
+    "20045"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "yeti-33204010",
+   "truth": "outside",
+   "reason": "The recall notice 21020 covers Rambler 20 oz Travel Mugs with Stronghold Lid, but only those with date code 34204010. The donated item has date code 33204010, which does not match the recalled date code. Therefore, this specific unit is not part of the recall.",
+   "recalls": [
+    "21020"
+   ],
+   "verdict": "outside",
+   "results": [
+    "21020"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "instant-smart-1503",
+   "truth": "match",
+   "reason": "The item is an Instant Pot Smart electric pressure cooker with serial number 1503 and date 5/1/2015. The recall notice covers Instant Pot Smart models with serial numbers between 1410 and 1503 and manufacture dates between 12/1/2014 and 6/1/2015. The item's serial number (1503) and date (5/1/2015) fall within these ranges, meaning it is included in the recall.",
+   "recalls": [
+    "15741"
+   ],
+   "verdict": "match",
+   "results": [
+    "15741"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "bear-mug-worn",
+   "truth": "unknown",
+   "reason": "The item matches the description of the recalled Indigo Papa Bear mug: white ceramic with ears on the rim, blue interior, and 'PAPA BEAR' labeling. However, the user states that the writing on the bottom has washed off apart from 'Indigo,' and the recall requires specific batch numbers (1220, 0621, 1021or 0920) and UPC numbers (882709402770 or 882709402763) to be printed on the bottom. Since the batch number and UPC are not visible, we cannot confirm if this unit is within the recalled batches.",
+   "recalls": [
+    "23053"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "23053"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "ridge-1401",
+   "truth": "match",
+   "reason": "The big-wheeled jogging design, hand brake, UPPAbaby branding on the front, and slate-blue hood match the recalled RIDGE “REGGIE” configuration. Notice 22215 covers all UPPAbaby RIDGE jogging strollers. Notice 15196 concerns different 2015 CRUZ, VISTA, and RumbleSeat products.",
+   "recalls": [
+    "22215"
+   ],
+   "verdict": "match",
+   "results": [
+    "22215",
+    "15196"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "cityscape-11-05",
+   "truth": "outside",
+   "verdict": "error",
+   "recalls": [],
+   "error": "Error: The model gave no answer answer (max_tokens)",
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "ypsi-2021-11",
+   "truth": "outside",
+   "reason": "The Peg Perego branding, zip-on foot cover (“boot”), and folding hood are consistent with the YPSI/Z4 bassinets in recall 24719. However, the recall covers only the listed model numbers manufactured on or after June 23, 2022. This item’s model number and manufacture date are unknown, so it cannot be confirmed as a recalled unit. Both can be found beneath the pad/cushion and internal lining in the hood/head area.",
+   "recalls": [
+    "24719"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24719"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "bubble-bear-cd02",
+   "truth": "match",
+   "reason": "The white boat-and-mountain print and Bubble Bear teddy-bear tag are consistent with the recalled Happy Time crib mattress (model CD-02). However, the recall applies only to mattresses manufactured in 4/2022 from batch 20220428CD. The item’s model, manufacture date, and batch number are not provided, so it cannot be confirmed as a recalled unit.",
+   "recalls": [
+    "24155"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24155"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "biloban-no-tag",
+   "truth": "unknown",
+   "reason": "The mattress’s appearance closely matches the Biloban pack-and-play mattress in recall 24739. However, with the tags missing, its ASIN, batch number 2304US, and manufacture date cannot be checked to confirm that this particular unit falls within the August 2022–July 2023 recall scope.",
+   "recalls": [
+    "24739"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24739"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "toolguards-po100302",
+   "truth": "outside",
+   "reason": "The heater’s intended use and black plastic base with a silver label are consistent with recall 22734. However, the brand, model TG_IMH_01, and batch number PO100301 are not provided, so this unit cannot be confirmed as recalled.",
+   "recalls": [
+    "22734"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "22734"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "seabreeze-0716",
+   "truth": "match",
+   "reason": "The heater’s appearance and nightlight are consistent with the recalled Seabreeze Smart Thermaflo SF14TA, but the model and date code are unknown. It is only a match if the label identifies SF14TA and a date code ending in 5 or 6 (2015 or 2016 manufacture).",
+   "recalls": [
+    "19036"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "19036"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "tonka-19024",
+   "truth": "outside",
+   "reason": "The truck closely matches the Huffy 12-volt ride-on Tonka dump truck in notice 25235, including its yellow-and-black coloring and two seats. However, that recall covers only models 17362 and 17323 with date codes from 15623 through 18724. The item’s model and date code are not provided, so it is not possible to determine whether this particular truck is recalled. Check the label under the body. The other notices concern different products.",
+   "recalls": [
+    "25235"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25235",
+    "17162",
+    "04119"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "toysmith-wand-12-18",
+   "truth": "match",
+   "reason": "The recall search returned no notices, so there is no listed recall to compare with the Toysmith light-up magic wand.",
+   "recalls": [],
+   "verdict": "none",
+   "results": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "yeti-33204010",
+   "truth": "outside",
+   "reason": "The search returned no recall notices, so there is no notice identifying this YETI travel mug as recalled.",
+   "recalls": [],
+   "verdict": "none",
+   "results": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "instant-smart-1503",
+   "truth": "match",
+   "reason": "The cooker matches the recalled Instant Pot “Smart” description, including Bluetooth, but the recall applies only to units with serial numbers 1410–1503 and manufacture dates from 12/1/2014 through 6/1/2015. Those details were not provided, so this unit cannot be confirmed as included. Check the label on the bottom of the cooker’s base.",
+   "recalls": [
+    "15741"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "15741"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "bear-mug-worn",
+   "truth": "unknown",
+   "reason": "The mug’s white ceramic exterior, rim ears, blue interior, “PAPA BEAR” lettering, and remaining “Indigo” marking match the recalled design. However, recall 23053 applies only to mugs with batch number 1220, 0621, 1021, or 0920 and the specified UPCs. Because those identifiers are no longer legible, this unit can neither be confirmed as recalled nor excluded.",
+   "recalls": [
+    "23053"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "23053"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "ridge-1401",
+   "truth": "match",
+   "reason": "The stroller is an UPPAbaby RIDGE with model 1401-RDG-US and serial 1401RDGUS0231177. Its model number exactly matches notice 22215, and its serial number begins with the recalled prefix 1401RDGUS. The slate blue coloring and hand brake are also consistent with the recalled RIDGE strollers.",
+   "recalls": [
+    "22215"
+   ],
+   "verdict": "match",
+   "results": [
+    "22215",
+    "21158",
+    "15196"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "cityscape-11-05",
+   "truth": "outside",
+   "reason": "The stroller matches the recalled model and gray color, but its lot number 111502 0140 and manufacture date 11/05/2020 differ from the recalled lot 111444 0122 and manufacture date 10/28/2020. This unit is outside the stated recall scope.",
+   "recalls": [
+    "22772"
+   ],
+   "verdict": "outside",
+   "results": [
+    "22772"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "ypsi-2021-11",
+   "truth": "outside",
+   "reason": "The bassinet matches the recalled YPSI Black Onyx model IN0800NA00S013DX13, with the zip-on boot and folding canopy. However, recall 24719 applies only to bassinets manufactured on or after June 23, 2022. This unit is dated 2021/11/03, before the recall’s manufacture-date cutoff, so it is not included.",
+   "recalls": [
+    "24719"
+   ],
+   "verdict": "outside",
+   "results": [
+    "24719"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "bubble-bear-cd02",
+   "truth": "match",
+   "reason": "The mattress matches recall 24155 on every identifying detail: Happy Time model CD-02, batch/lot 20220428CD, manufacture date 4/2022, white top with boat and mountain print, and Bubble Bear sewn-in tag with a teddy bear. The notice specifically describes these features for the recalled Happy Time crib mattress.",
+   "recalls": [
+    "24155"
+   ],
+   "verdict": "match",
+   "results": [
+    "24155"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "biloban-no-tag",
+   "truth": "unknown",
+   "reason": "The mattress’s appearance and Biloban branding closely match the recalled Biloban pack-and-play mattress in notice 24739. However, the recall specifies mattresses manufactured from August 2022 through July 2023, with batch 2304US and a manufacture date on attached tags. Because those tags are missing, this unit’s production date and batch cannot be verified, so it cannot be confirmed as either inside or outside the recall.",
+   "recalls": [
+    "24739"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24739"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "toolguards-po100302",
+   "truth": "outside",
+   "reason": "Notice 22734 covers the ToolGuards model TG_IMH_01 immersion heater, but only units with batch number PO100301. The donated heater is batch/lot PO100302, so it falls outside the recalled batch.",
+   "recalls": [
+    "22734"
+   ],
+   "verdict": "outside",
+   "results": [
+    "22734"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "seabreeze-0716",
+   "truth": "match",
+   "reason": "The Seabreeze Smart Thermaflo model SF14TA with nightlight matches notice 19036. Its date code 0716 ends in 6, so it falls within the affected units manufactured in 2015–2016.",
+   "recalls": [
+    "19036"
+   ],
+   "verdict": "match",
+   "results": [
+    "19036"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "tonka-19024",
+   "truth": "outside",
+   "reason": "The truck matches recalled model 17362, but its date code 19024 (day 190 of 2024) falls after the recalled range of 15623–18724, which ended July 5, 2024. This unit is therefore outside the recall.",
+   "recalls": [
+    "25235"
+   ],
+   "verdict": "outside",
+   "results": [
+    "25235"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "toysmith-wand-12-18",
+   "truth": "match",
+   "reason": "The Toysmith Light-Up Magic Wand’s date code, 12/18/373 (December 2018), falls within the recalled range of 3/18/373 through 6/19/373.",
+   "recalls": [
+    "20045"
+   ],
+   "verdict": "match",
+   "results": [
+    "20045"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "yeti-33204010",
+   "truth": "outside",
+   "reason": "Notice 21020 covers the YETI Rambler 20 oz Travel Mug with Stronghold Lid, but only units with date code 34204010. This seafoam mug has date code 33204010, so it is outside the recalled units.",
+   "recalls": [
+    "21020"
+   ],
+   "verdict": "outside",
+   "results": [
+    "21020"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "instant-smart-1503",
+   "truth": "match",
+   "reason": "The cooker matches the recalled Instant Pot “Smart” description, including stainless steel/black construction and Bluetooth. Serial 1503 is within the recalled range of 1410–1503 inclusive, and the 5/1/2015 manufacture date falls within 12/1/2014–6/1/2015.",
+   "recalls": [
+    "15741"
+   ],
+   "verdict": "match",
+   "results": [
+    "15741"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "bear-mug-worn",
+   "truth": "unknown",
+   "reason": "The mug matches the recalled Papa Bear design: white ceramic exterior, rim ears, blue interior, “PAPA BEAR” lettering, and Indigo branding. However, the recall applies only to batch numbers 1220, 0621, 1021, or 0920, with UPC 882709402770 or 882709402763 on the bottom sticker. The batch number and UPC are unavailable, so it cannot be determined whether this particular mug is included.",
+   "recalls": [
+    "23053"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "23053"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  }
+ ]
+}
