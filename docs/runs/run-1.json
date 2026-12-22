@@ -1,0 +1,1004 @@
+{
+ "at": "2026-12-22T21:45:40.791Z",
+ "model": "global.amazon.nova-2-lite-v1:0",
+ "spent": {
+  "agent": {
+   "calls": 72,
+   "input": 103241,
+   "output": 6856
+  },
+  "first_words": {
+   "calls": 12,
+   "input": 20363,
+   "output": 1964
+  },
+  "full_label": {
+   "calls": 12,
+   "input": 15977,
+   "output": 1838
+  }
+ },
+ "rows": [
+  {
+   "way": "agent",
+   "id": "mockingbird-22300",
+   "truth": "outside",
+   "verdict": "match",
+   "recalls": [
+    "23042"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Mockingbird"
+    },
+    {
+     "field": "lot",
+     "value": "22300"
+    }
+   ],
+   "findings": [
+    {
+     "number": "23042",
+     "title": "Mockingbird Recalls Single-to-Double Strollers Due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2023/Mockingbird-Recalls-Single-to-Double-Strollers-Due-to-Fall-Hazard",
+     "verdict": "match",
+     "reasons": [
+      "lot or batch number 22300 fits"
+     ],
+     "quotes": [
+      "lot number between 20091 and 22602"
+     ]
+    },
+    {
+     "number": "23161",
+     "title": "Mockingbird Expands Recall to Include Single Strollers Due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2023/Mockingbird-Expands-Recall-to-Include-Single-Strollers-Due-to-Fall-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "lot or batch number 22300 does not fit",
+      "lot or batch number 22300 does not fit"
+     ],
+     "quotes": [
+      "lot number between 18322 and 22278",
+      "lot numbers 23174 and 23175 only"
+     ]
+    }
+   ],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "mockingbird-23174",
+   "truth": "match",
+   "verdict": "outside",
+   "recalls": [
+    "23161",
+    "23042"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Mockingbird"
+    },
+    {
+     "field": "lot",
+     "value": "23174"
+    }
+   ],
+   "findings": [
+    {
+     "number": "23161",
+     "title": "Mockingbird Expands Recall to Include Single Strollers Due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2023/Mockingbird-Expands-Recall-to-Include-Single-Strollers-Due-to-Fall-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "lot or batch number 23174 does not fit",
+      "lot or batch number 23174 fits"
+     ],
+     "quotes": [
+      "lot number between 18322 and 22278",
+      "lot numbers 23174 and 23175 only"
+     ]
+    },
+    {
+     "number": "23042",
+     "title": "Mockingbird Recalls Single-to-Double Strollers Due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2023/Mockingbird-Recalls-Single-to-Double-Strollers-Due-to-Fall-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "lot or batch number 23174 does not fit"
+     ],
+     "quotes": [
+      "lot number between 20091 and 22602"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "armadillo-xt-01014",
+   "truth": "outside",
+   "verdict": "none",
+   "recalls": [],
+   "asked": [],
+   "findings": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "davinci-emily-5249",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "15185"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": "M4791"
+    }
+   ],
+   "findings": [
+    {
+     "number": "15185",
+     "title": "Bexco Recalls DaVinci Brand Cribs Due to Entrapment, Fall and Laceration Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2015/Bexco-Recalls-DaVinci-Brand-Cribs",
+     "verdict": "match",
+     "reasons": [
+      "model number M4791 fits"
+     ],
+     "quotes": [
+      "DaVinci brand full-size cribs including the Reagan crib (model #M2801), the Emily crib, (model #M4791), the Jamie crib (model #M7301), and the Jenny Lind crib (model #M7391)"
+     ]
+    },
+    {
+     "number": "16002",
+     "title": "Bexco Expands Recall of DaVinci Brand Cribs Due to Entrapment, Fall and Laceration Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2016/Bexco-Expands-Recall-of-DaVinci-Brand-Cribs",
+     "verdict": "unknown",
+     "reasons": [
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "manufactured from May 2012 through December 2012"
+     ]
+    },
+    {
+     "number": "20711",
+     "title": "DaVinci Recalls Bassinets Due to Fall Hazard (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2020/DaVinci-Recalls-Bassinets-Due-to-Fall-Hazard-Recall-Alert",
+     "verdict": "outside",
+     "reasons": [
+      "model number M4791 does not fit"
+     ],
+     "quotes": [
+      "The model number \"0934\" is printed on a white label attached to the mattress support board and on the external product package."
+     ]
+    },
+    {
+     "number": "20762",
+     "title": "DaVinci Recalls Bassinets Due to Fall and Entrapment Hazards (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2020/DaVinci-Recalls-Bassinets-Due-to-Fall-and-Entrapment-Hazards-Recall-Alert",
+     "verdict": "outside",
+     "reasons": [
+      "model number M4791 does not fit"
+     ],
+     "quotes": [
+      "The model number \"0934\" is printed on a white label attached to the mattress support board and on the external product package."
+     ]
+    }
+   ],
+   "score": {
+    "notice": false,
+    "verdict": true,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "vyssa-vinka-14-22",
+   "truth": "outside",
+   "verdict": "none",
+   "recalls": [],
+   "asked": [],
+   "findings": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "beberoad-no-tag",
+   "truth": "unknown",
+   "verdict": "unknown",
+   "recalls": [
+    "24324"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "beberoad LOVE"
+    },
+    {
+     "field": "model",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "24324",
+     "title": "Beberoad Love New Moon Travel Bassinets Recalled Due to Fall Hazard; Violation of Federal Regulations for Infant Sleep Products; Sold by Beberoadlove",
+     "url": "https://www.cpsc.gov/Recalls/2024/Beberoad-Love-New-Moon-Travel-Bassinets-Recalled-Due-to-Fall-Hazard-Violation-of-Federal-Regulations-for-Infant-Sleep-Products-Sold-by-Beberoadlove",
+     "verdict": "unknown",
+     "reasons": [
+      "model number not found can't be settled"
+     ],
+     "quotes": [
+      "model number TB999-1"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "vornado-srth-jan24",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "26532"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Vornado"
+    },
+    {
+     "field": "model",
+     "value": "TYPE SRTH"
+    }
+   ],
+   "findings": [
+    {
+     "number": "26532",
+     "title": "Vornado Air Recalls SRTH Small Room Tower Heaters Due to Fire Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2026/Vornado-Air-Recalls-SRTH-Small-Room-Tower-Heaters-Due-to-Fire-Hazard",
+     "verdict": "match",
+     "reasons": [
+      "model number TYPE SRTH fits"
+     ],
+     "quotes": [
+      "The model \"TYPE SRTH\" is printed on the silver rating label located on the bottom of the product."
+     ]
+    },
+    {
+     "number": "23148",
+     "title": "Vornado Air Recalls Portable SRTH Small Room Tower Heaters Due to Fire Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2023/Vornado%20Air%20Recalls%20Portable%20SRTH%20Small%20Room%20Tower%20Heaters%20Due%20to%20Fire%20Hazard",
+     "verdict": "unknown",
+     "reasons": [
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "Only units with a date code of \"JUL22\" are included in this recall."
+     ]
+    },
+    {
+     "number": "25093",
+     "title": "Vornado Air Recalls VH2 Whole Room Heaters Due to Electric Shock and Fire Hazards; Sold Exclusively on Amazon.com",
+     "url": "https://www.cpsc.gov/Recalls/2025/Vornado-Air-Recalls-VH2-Whole-Room-Heaters-Due-to-Electric-Shock-and-Fire-Hazards-Sold-Exclusively-on-Amazon-com",
+     "verdict": "unknown",
+     "reasons": [
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "\"JUL24\" or \"AUG24\" date code"
+     ]
+    },
+    {
+     "number": "18136",
+     "title": "Vornado Air Recalls Electric Space Heaters Due to Fire and Burn Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2018/Vornado-Air-Recalls-Electric-Space-Heaters-Due-to-Fire-and-Burn-Hazards",
+     "verdict": "outside",
+     "reasons": [
+      "model number TYPE SRTH does not fit"
+     ],
+     "quotes": [
+      "The model/type \"VH101,\" serial number and ETL mark are printed on a silver rating label on the bottom of the unit."
+     ]
+    },
+    {
+     "number": "18199",
+     "title": "Vornado Air Reannounces Recall of Electric Space Heaters Following Report of Death; Fire and Burn Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2018/Vornado-Air-Reannounces-Recall-of-Electric-Space-Heaters-Following-Report-of-Death-Fire-and-Burn-Hazards",
+     "verdict": "outside",
+     "reasons": [
+      "model number TYPE SRTH does not fit"
+     ],
+     "quotes": [
+      "The model/type \"VH101,\""
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "dreo-2025-03",
+   "truth": "outside",
+   "verdict": "none",
+   "recalls": [],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "DREO"
+    }
+   ],
+   "findings": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "torex-20020",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "25239"
+   ],
+   "asked": [
+    {
+     "field": "date",
+     "value": "20020"
+    },
+    {
+     "field": "model",
+     "value": "17310"
+    }
+   ],
+   "findings": [
+    {
+     "number": "25239",
+     "title": "Huffy Recalls Torex UTV Ride-On Toys Due to Fire Hazard; Sold Exclusively at Walmart",
+     "url": "https://www.cpsc.gov/Recalls/2025/Huffy-Recalls-Torex-UTV-Ride-On-Toys-Due-to-Fire-Hazard-Sold-Exclusively-at-Walmart",
+     "verdict": "match",
+     "reasons": [
+      "model number 17310 fits",
+      "date code or manufacture date 20020 fits"
+     ],
+     "quotes": [
+      "The model numbers are 17249 and 17310 with date codes between 16919 and 11122."
+     ]
+    },
+    {
+     "number": "21040",
+     "title": "Huffy Recalls Torex Ride-on Toy UTVs Due to Injury Hazard; Sold Exclusively at Walmart",
+     "url": "https://www.cpsc.gov/Recalls/2021/Huffy-Recalls-Torex-Ride-on-Toy-UTVs-Due-to-Injury-Hazard-Sold-Exclusively-at-Walmart",
+     "verdict": "outside",
+     "reasons": [
+      "date code or manufacture date 20020 does not fit"
+     ],
+     "quotes": [
+      "date codes: 16919, 17119, 18019, 19019, 20019, 20219, 20519, 24819, 24919, 25019, 25219, 25319, 25419, 32219, 32319 and 33719"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "fire-truck-25-6",
+   "truth": "outside",
+   "verdict": "none",
+   "recalls": [],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Melissa & Doug"
+    }
+   ],
+   "findings": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "blendjet-5310",
+   "truth": "unknown",
+   "verdict": "unknown",
+   "recalls": [
+    "24069"
+   ],
+   "asked": [
+    {
+     "field": "serial",
+     "value": "5310 118842"
+    }
+   ],
+   "findings": [
+    {
+     "number": "24069",
+     "title": "BlendJet Recalls 4.8 Million BlendJet 2 Portable Blenders Due to Fire and Laceration Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2024/BlendJet-Recalls-4-8-Million-BlendJet-2-Portable-Blenders-Due-to-Fire-and-Laceration-Hazards",
+     "verdict": "unknown",
+     "reasons": [
+      "serial number 5310 118842 fits",
+      "the notice says only the maker's own lookup can tell"
+     ],
+     "quotes": [
+      "the first 4 digits of the serial number are between 5201-5542",
+      "Units where the first 4 digits of the serial number are between 5201-5542 and are subject to the recall must be identified through the use of the \"Is my BlendJet 2 Recalled?\" tool located at www.blendjet.com/safetyandrecall."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "kenwood-15d20",
+   "truth": "match",
+   "verdict": "none",
+   "recalls": [],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Kenwood"
+    }
+   ],
+   "findings": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": true,
+    "question": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "mockingbird-22300",
+   "truth": "outside",
+   "reason": "The item is a single pushchair with a black seat, silver frame, light green hood, and big basket. It matches the description of Mockingbird Single Strollers in recall 23161 (canopy light green, silver frame, black seat) but we don't have the lot number to confirm if it falls within the recalled range (lot numbers 18322–22278 and 23174-23175). Without the lot number we cannot determine if this unit is recalled.",
+   "recalls": [
+    "23161"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24316",
+    "23161",
+    "23042",
+    "13065",
+    "12233",
+    "10321",
+    "08377",
+    "99062"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "mockingbird-23174",
+   "truth": "match",
+   "reason": "The item is a Mockingbird stroller with a pink canopy and black frame. The recall notices cover Mockingbird strollers with pink canopies, but the first notice (23161) only applies to single strollers with lot numbers between 18322 and 22278 or 23174-23175. The second notice (23042) only applies to single-to-double strollers with lot numbers between 20091 and 22602. Since the user did not provide a lot number, we cannot confirm if this specific unit is within the recalled range. Therefore, the verdict is unknown.",
+   "recalls": [
+    "23161",
+    "23042"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "23161",
+    "23042"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "armadillo-xt-01014",
+   "truth": "outside",
+   "reason": "The item is a navy fold-up buggy with 'Mamas & Papas' branding and one seat. The recall notice 17010 covers Mamas & Papas Armadillo Flip and Armadillo Flip XT strollers, which are folding, single-occupant strollers available in navy. However, the recall applies only to units with specific lot numbers: Armadillo Flip models from August 2014 to April 2016 (lot numbers 00814 through 00416) and Armadillo Flip XT models from December 2014 to April 2016 (lot numbers 01214 through 00416). The user has not provided a lot number, so we cannot confirm if this specific unit is within the recalled range.",
+   "recalls": [
+    "17010"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "17010"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "davinci-emily-5249",
+   "truth": "match",
+   "reason": "The item is a DaVinci brand full-size crib in sleigh shape. The recall notices list DaVinci full-size cribs including models M2801 (Reagan), M4791 (Emily), M7301 (Jamie), and M7391 (Jenny Lind). However, the specific model number for the sleigh-shaped crib is not provided in the user description, and the serial number is also missing. Without the model number or serial number, it is impossible to determine if this particular crib is among those recalled. The notices require both model and serial number to confirm a match.",
+   "recalls": [
+    "16002",
+    "15185"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "16002",
+    "15185"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "vyssa-vinka-14-22",
+   "truth": "outside",
+   "reason": "The item is a foam mattress for a cot, white cover, about 52 inches long. The notices involve crib mattresses, spring mattresses, sofa-bed mattresses, and futons. The item does not match any of the recalled products because it is a cot mattress, not a crib mattress, spring mattress, sofa-bed mattress, or futon. The notices do not mention cot mattresses.",
+   "recalls": [
+    "15235",
+    "15127",
+    "15059",
+    "11135",
+    "10256",
+    "09331",
+    "00088"
+   ],
+   "verdict": "none",
+   "results": [
+    "15235",
+    "15127",
+    "15059",
+    "11135",
+    "10256",
+    "09331",
+    "00088"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "beberoad-no-tag",
+   "truth": "unknown",
+   "reason": "The item matches the description of the recalled Beberoad Love New Moon Travel Bassinets: sky blue color, fold-up design, mesh net over the top, stars on the mattress, and \"New Moon\" on the canopy. However, the tag with the manufacture date is missing, so we cannot confirm if it was manufactured on or after June 23, 2022, the requirement for inclusion in the recall. Therefore, the status is unknown.",
+   "recalls": [
+    "24324"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24324"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "vornado-srth-jan24",
+   "truth": "match",
+   "reason": "The item matches the description of the Vornado SRTH Small Room Tower Heaters recalled in notice 26532: small black tower heater, about a foot tall, two heat settings and a fan setting. The notice specifically covers black Vornado SRTH heaters of this size and feature set. Without the model label or serial number we cannot confirm if this specific unit is among those recalled, but it is the correct product type and matches the general description.",
+   "recalls": [
+    "26532",
+    "23148"
+   ],
+   "verdict": "match",
+   "results": [
+    "26532",
+    "24298",
+    "23148",
+    "22168",
+    "13186",
+    "11121",
+    "08198",
+    "06075"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "dreo-2025-03",
+   "truth": "outside",
+   "reason": "The item is a black ceramic electric heater with a remote, about a foot wide. Notice 27054 covers black ceramic electric heaters with a remote, model DR-HSH015, that are about 11.5 inches wide. The size matches, and the description matches. However, notice 27054 only applies to units manufactured from April 2025 through January 2026. The user did not provide a manufacture date, so we cannot confirm if this unit is within the recall window.",
+   "recalls": [
+    "27054"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "27054",
+    "14143",
+    "13022"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "torex-20020",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled Huffy-branded Torex 24-volt ride-on toy UTVs: it is a big black and red ride-on buggy for kids, battery powered, with two seats and has 'Torex' on the front. However, the recall notices specify model numbers (17249 and 17310) and date codes between 16919 and 11122 (June 18, 2019 to April 21, 2022). Without the model number or date code from the donated unit, we cannot confirm if this specific unit is within the recalled range.",
+   "recalls": [
+    "25239",
+    "21040"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25239",
+    "21040"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "fire-truck-25-6",
+   "truth": "outside",
+   "recalls": [
+    "26780",
+    "12111",
+    "05172",
+    "95169",
+    "93018"
+   ],
+   "verdict": "match",
+   "reason": "The item description matches the recalled \"Lights and Sound Fire Truck\" from recall 26780: red plastic fire engine toy with a white ladder, buttons for lights and sounds, and dimensions consistent with the recalled product. The recall specifically mentions units with date codes OET 25100, OET 25150, or OET 26064, but without the date code we cannot say it is outside; however, the description is a direct match, so it is a match until proven otherwise by checking the date code.",
+   "results": [
+    "26780",
+    "12111",
+    "05172",
+    "95169",
+    "93018"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "blendjet-5310",
+   "truth": "unknown",
+   "reason": "The item is a BlendJet 2 portable blender, as indicated by the \"blendjet2\" marking. The recall notice applies to BlendJet 2 units with specific serial number ranges. Without the serial number, we cannot determine if this unit is within the recalled range.",
+   "recalls": [
+    "24069"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24069"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "kenwood-15d20",
+   "truth": "match",
+   "reason": "The item is a heavy blender with a glass jug and black lid, grey base with a dial. None of the recall notices mention a blender with these specific features. The Beaba recall is for baby food steam cookers/blenders, not heavy blenders. The BlenderBottle recall is for glass dressing shaker bottles, not blenders. The Kenwood recall is for the Blend-X PRO model with specific date codes, which is not mentioned on this item. The Calphalon recall is for model 1832449/ME600BL, which is not this item. The Frigidaire recall is for model FPJB56B7MS with specific serial numbers, which is not this item. The Applica/Black & Decker recall is for ProBlend models BL5000, BL5900, BL6000, which is not this item. The item does not match any recalled models or descriptions.",
+   "recalls": [
+    "19122",
+    "17121",
+    "15236",
+    "14012",
+    "13288",
+    "05132"
+   ],
+   "verdict": "none",
+   "results": [
+    "19122",
+    "17121",
+    "15236",
+    "14012",
+    "13288",
+    "05132"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "mockingbird-22300",
+   "truth": "outside",
+   "reason": "The item is a Mockingbird Single Stroller with lot number 22300. Notice 23161 expands the recall to include Single Strollers with lot numbers between 18322 and 22278, and lot numbers 23174 and 23175 only. The lot number 22300 falls outside this range and is not listed as an included lot number. Notice 23042 applies only to Single-to-Double Strollers, which is not the type of item being evaluated. Therefore, the item does not match any recall.",
+   "recalls": [
+    "23161",
+    "23042"
+   ],
+   "verdict": "none",
+   "results": [
+    "23161",
+    "23042"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "mockingbird-23174",
+   "truth": "match",
+   "reason": "The item is a Mockingbird Single Stroller with lot number 23174. Notice 23161 expands the recall to include Single Strollers with lot numbers between 18322 and 22278, and specifically also lot numbers 23174 and 23175. Therefore, this exact unit is listed in the recall.",
+   "recalls": [
+    "23161"
+   ],
+   "verdict": "match",
+   "results": [
+    "23161",
+    "23042"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "armadillo-xt-01014",
+   "truth": "outside",
+   "reason": "The item is a Mamas & Papas Armadillo Flip XT stroller with lot number 01014. The recall notice covers Armadillo Flip XT strollers with lot numbers 01214 through 00416 (December 2014 through April 2016). The lot number 01014 falls outside this range (it is earlier than 01214), so this unit is not part of the recall.",
+   "recalls": [
+    "17010"
+   ],
+   "verdict": "outside",
+   "results": [
+    "17010"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "davinci-emily-5249",
+   "truth": "match",
+   "reason": "The item is a DaVinci Emily crib, model M4791, with serial number N005249 and a manufacture date of October 2012. Notice 16002 expands the previous recall (15185) to include additional serial numbers. For the Emily model (M4791), notice 16002 lists serial numbers N005249, N005380, N005534, and N005193 among others as part of the expanded recall. The item's serial number N005249 matches one of the listed serial numbers in notice 16002. The manufacture date (October 2012) falls within the recall period (May 2012 through December 2012). Therefore, the item is subject to the recall.",
+   "recalls": [
+    "16002",
+    "15185"
+   ],
+   "verdict": "match",
+   "results": [
+    "16002",
+    "15185"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "vyssa-vinka-14-22",
+   "truth": "outside",
+   "reason": "The item is a VYSSA VINKA foam mattress, 52 inches long, with a label date of 14-22. Notice 15127 covers VYSSA VINKA crib mattresses manufactured on May 4, 2014 or earlier, with date codes in Month-DD-YY or YY-WW format. The date 14-22 is in YY-WW format, where 14 indicates the year 2014 and 22 indicates the 22nd week of the year. Since 22 is later than week 18 (the cutoff in notice 15127) and the notice only covers dates of 14-18 or earlier in that format, this unit falls outside the recall scope. Notice 15059 also covers VYSSA VINKA but requires the date to be in Month-DD-YYYY format and does not mention a week-based cutoff; however, the item's date format (YY-WW) does not match what is described, so it is not applicable. Notice 15235 covers VYSSA SPELEVINK, not VYSSA VINKA, so it does not apply.",
+   "recalls": [
+    "15127",
+    "15059",
+    "15235"
+   ],
+   "verdict": "outside",
+   "results": [
+    "15235",
+    "15127",
+    "15059"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "beberoad-no-tag",
+   "truth": "unknown",
+   "reason": "The item matches the description of the recalled product: sky blue color, fold-up travel bassinet, mesh net over the top, stars on the mattress, and New Moon branding. However, the user indicates the tag was cut off, so we cannot verify the manufacture date or model number. Since the recall only applies to units manufactured on or after June 23, 2022, and we cannot confirm the date, the status is unknown.",
+   "recalls": [
+    "24324"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24324"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "vornado-srth-jan24",
+   "truth": "match",
+   "reason": "The item is a Vornado SRTH small room tower heater, matching the product type and model described in both recall notices. However, the date code on the item is JAN24, which does not match the JUL22 date code specified in notice 23148. Notice 26532 does not specify a date code restriction, but the item’s date code (JAN24) falls outside the range of units covered by notice 23148. Notice 26532 covers all SRTH units regardless of date code, so this item is included in that recall.",
+   "recalls": [
+    "26532",
+    "23148"
+   ],
+   "verdict": "match",
+   "results": [
+    "26532",
+    "23148"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "dreo-2025-03",
+   "truth": "outside",
+   "reason": "The item is a black ceramic electric heater with remote, model DR-HSH015, which matches the product described in notice 27054. However, the item’s date is 2025/03, which is before the recall’s April 2025 start date, so it is outside the affected manufacturing range.",
+   "recalls": [
+    "27054"
+   ],
+   "verdict": "outside",
+   "results": [
+    "27054"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "torex-20020",
+   "truth": "match",
+   "reason": "The item is a Huffy-branded Torex ride-on UTV with model number 17310 and date code 20020. Notice 25239 covers model numbers 17249 and 17310 with date codes between 16919 and 11122. The date code 20020 translates to March 1, 2002, which is outside the recall range of June 18, 2019 to April 21, 2022. Notice 21040 only covers model number 17249, so it does not apply. Therefore, the item is not subject to either recall.",
+   "recalls": [
+    "25239",
+    "21040"
+   ],
+   "verdict": "none",
+   "results": [
+    "25239",
+    "21040"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "fire-truck-25-6",
+   "truth": "outside",
+   "reason": "The item is a Melissa & Doug Lights and Sound Fire Truck, which matches the product in recall notice 26780. However, the recall applies only to units with date codes pointing to 25-4, 25-5, or 26-3. This unit has date arrows on 25 and 6, which does not match any of the affected date codes. Therefore, this specific unit is not part of the recall.",
+   "recalls": [
+    "26780"
+   ],
+   "verdict": "outside",
+   "results": [
+    "26780"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "blendjet-5310",
+   "truth": "unknown",
+   "reason": "The item is a BlendJet 2 portable blender with serial number 5310 118842. The recall notice applies to units where the first 4 digits of the serial number are between 5201-5542. The first four digits of this unit are 5310, which falls within the affected range. Therefore, this unit matches the recall criteria.",
+   "recalls": [
+    "24069"
+   ],
+   "verdict": "match",
+   "results": [
+    "24069"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "kenwood-15d20",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled blender: brand Kenwood, model BLM80, and name Blend-X PRO. The date code 15D20 falls within the range 14X01 to 15X22 specified in the recall notice. Therefore, this unit is recalled.",
+   "recalls": [
+    "15236"
+   ],
+   "verdict": "match",
+   "results": [
+    "15236"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  }
+ ]
+}
