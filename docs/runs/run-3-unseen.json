@@ -1,0 +1,1639 @@
+{
+ "cases": "data/cases-3.json",
+ "at": "2026-12-22T22:35:32.465Z",
+ "model": "global.amazon.nova-2-lite-v1:0",
+ "reader": "global.amazon.ergo-1.0",
+ "spent": {
+  "agent": {
+   "global.amazon.nova-2-lite-v1:0": {
+    "calls": 62,
+    "input": 101582,
+    "output": 12782
+   },
+   "global.amazon.ergo-1.0": {
+    "calls": 4,
+    "input": 16,
+    "output": 16837
+   }
+  },
+  "first_words": {
+   "global.amazon.nova-2-lite-v1:0": {
+    "calls": 12,
+    "input": 17430,
+    "output": 1716
+   }
+  },
+  "full_label": {
+   "global.amazon.nova-2-lite-v1:0": {
+    "calls": 12,
+    "input": 18209,
+    "output": 1679
+   }
+  },
+  "first_words_strong": {
+   "global.amazon.ergo-1.0": {
+    "calls": 12,
+    "input": 3765,
+    "output": 9326
+   }
+  },
+  "full_label_strong": {
+   "global.amazon.ergo-1.0": {
+    "calls": 12,
+    "input": 4865,
+    "output": 6616
+   }
+  }
+ },
+ "rows": [
+  {
+   "way": "agent",
+   "id": "thule-sleek-19-10",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "20164",
+    "20096",
+    "12085"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": "11000003"
+    },
+    {
+     "field": "serial",
+     "value": null
+    },
+    {
+     "field": "name",
+     "value": "Sleek"
+    }
+   ],
+   "findings": [
+    {
+     "number": "20164",
+     "title": "Thule Recalls Strollers Due to Injury Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2020/Thule-Recalls-Strollers-Due-to-Injury-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "model number 11000003 does not fit",
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "product number: 11000001-5, 11000017, 11000330 or 11000337-342",
+      "manufactured between May 2018 through September 2019"
+     ]
+    },
+    {
+     "number": "20096",
+     "title": "Thule Recalls Thule Sleek Car Seat Adapters Due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2020/Thule-Recalls-Thule-Sleek-Car-Seat-Adapters-Due-to-Fall-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "model number 11000003 does not fit"
+     ],
+     "quotes": [
+      "Product number 11000301 is printed on a sticker located on the adapter's plastic bracket."
+     ]
+    },
+    {
+     "number": "12085",
+     "title": "Chariot Carriers Recalls Child Bicycle Trailers and Conversion Kits Due to Injury Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2012/Chariot-Carriers-Recalls-Child-Bicycle-Trailers-and-Conversion-Kits-Due-to-Injury-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name Sleek does not fit",
+      "serial number not found can't be settled"
+     ],
+     "quotes": [
+      "This recall involves Chariot bicycle trailers and bicycle trailer conversion kits.",
+      "Recalled trailers have serial numbers from 1205-xxxx to 0710-xxxx (representing manufacture dates December 2005 through July 2010) located the left side on the frame."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "jeep-ch15126",
+   "truth": "match",
+   "verdict": "unknown",
+   "recalls": [
+    "17231"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Jeep"
+    },
+    {
+     "field": "model",
+     "value": "11988-835"
+    },
+    {
+     "field": "lot",
+     "value": "CH15126"
+    }
+   ],
+   "findings": [
+    {
+     "number": "17231",
+     "title": "Delta Recalls Strollers Due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2017/Delta-Recalls-Strollers",
+     "verdict": "unknown",
+     "reasons": [
+      "model number 11988-835 can't be settled",
+      "lot or batch number CH15126 can't be settled"
+     ],
+     "quotes": [
+      "CH16093, CH16094, CH16095, CH16096, CH16097, CH16098, CH16099 11988-340",
+      "CH16096, CH16097, CH16098, CH16099 11988-340 Green and Black CH15203"
+     ]
+    },
+    {
+     "number": "13221",
+     "title": "Strollers Recalled by Kolcraft Due to Projectile Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2013/Strollers-Recalled-by-Kolcraft",
+     "verdict": "outside",
+     "reasons": [
+      "model number 11988-835 does not fit",
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "model numbers starting with JL031, JL032, JL034, JL035 or JL036",
+      "manufactured between June 2010 and September 2011"
+     ]
+    },
+    {
+     "number": "02167",
+     "title": "CPSC, Kolcraft Announce Recall of Toy Steering Wheels Sold on Strollers",
+     "url": "https://www.cpsc.gov/Recalls/2002/CPSC-Kolcraft-Announce-Recall-of-Toy-Steering-Wheels-Sold-on-Strollers-",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name not found was not read",
+      "model number 11988-835 does not fit",
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "The toy steering wheel was sold on Kolcraft's Jeep® Cherokee stroller model number 55120.",
+      "These toys and strollers were manufactured from January 2001 through February 2001."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "yoyo3-no-label",
+   "truth": "unknown",
+   "verdict": "unknown",
+   "recalls": [
+    "25044"
+   ],
+   "asked": [
+    {
+     "field": "serial",
+     "value": null
+    },
+    {
+     "field": "name",
+     "value": "YOYO3"
+    }
+   ],
+   "findings": [
+    {
+     "number": "25044",
+     "title": "Stokke Recalls YOYO³ Strollers Due to Injury Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2025/Stokke-Recalls-YOYO3-Strollers-Due-to-Injury-Hazard",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name YOYO3 fits",
+      "serial number not found can't be settled"
+     ],
+     "quotes": [
+      "YOYO3",
+      "starting with \"142AA\" followed by numbers that fall below \"0062239.\" Only strollers with these numbers are affected."
+     ]
+    },
+    {
+     "number": "15725",
+     "title": "Stokke Recalls Trailz Strollers Due to Fall Hazard (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2015/Stokke-Recalls-Trailz-Strollers-Due-to-Fall-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name YOYO3 does not fit",
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "his recall involves Stokke Trailz",
+      "Stokke Trailz strollers with the chassis and seat sold between November 2014 and December 2014."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "mason-h004777",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "14258"
+   ],
+   "asked": [
+    {
+     "field": "serial",
+     "value": "H004777"
+    },
+    {
+     "field": "date",
+     "value": "June 2012"
+    },
+    {
+     "field": "model",
+     "value": "5601"
+    }
+   ],
+   "findings": [
+    {
+     "number": "14258",
+     "title": "Bexco Recalls Franklin & Ben Mason 4-in-1 Convertible Cribs Due to Fall and Entrapment Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2014/Bexco-Recalls-Franklin-and-Ben-Mason-Four-in-One-Convertible-Cribs",
+     "verdict": "match",
+     "reasons": [
+      "model number 5601 fits",
+      "date code or manufacture date June 2012 fits",
+      "serial number H004777 fits"
+     ],
+     "quotes": [
+      "Franklin & Ben Mason style 4-in-1 style cribs model number 5601",
+      "manufactured from January 2012 through August 2012",
+      "the following purchase order numbers are included in the recall: H004522, H004546, H004548 or H004777"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "magik-kover-2023-08",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "24738"
+   ],
+   "asked": [
+    {
+     "field": "lot",
+     "value": null
+    },
+    {
+     "field": "date",
+     "value": "14.08.2023"
+    }
+   ],
+   "findings": [
+    {
+     "number": "24738",
+     "title": "Magik & Kover Pack and Play Mattresses Recalled Due to Suffocation Hazard for Infants; Violations of the Federal Safety Regulation for Crib Mattresses; Sold Exclusively on Amazon.com by Magik & Kover (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2024/Magik-Kover-Pack-and-Play-Mattresses-Recalled-Due-to-Suffocation-Hazard-for-Infants-Violations-of-the-Federal-Safety-Regulation-for-Crib-Mattresses-Sold-Exclusively-on-Amazon-com-by-Magik-Kover-Recall-Alert",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name not found was not read",
+      "lot or batch number not found can't be settled",
+      "date code or manufacture date 14.08.2023 does not fit"
+     ],
+     "quotes": [
+      "This recall involves Magik & Kover pack and play mattresses",
+      "batch number 221002US",
+      "manufactured from August 2022 through July 2023"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "aosmith-1810",
+   "truth": "outside",
+   "verdict": "unknown",
+   "recalls": [
+    "19029"
+   ],
+   "asked": [
+    {
+     "field": "name",
+     "value": null
+    },
+    {
+     "field": "model",
+     "value": "G6-UT3030NV"
+    },
+    {
+     "field": "serial",
+     "value": "1810112233445"
+    }
+   ],
+   "findings": [
+    {
+     "number": "19029",
+     "title": "A. O. Smith Recalls Ultra-Low NOx Water Heaters Due to Fire Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2019/A-O-Smith-Recalls-Ultra-Low-NOx-Water-Heaters-Due-to-Fire-Hazard",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name not found can't be settled",
+      "serial number 1810112233445 can't be settled",
+      "the notice says only the maker's own lookup can tell"
+     ],
+     "quotes": [
+      "They were sold under the American, A. O. Smith, Kenmore, Reliance, State, U.S. Craftsmaster and Whirlpool brand names",
+      "Only water heaters with the first four digit serial numbers between 1115 and 1631, where the first four digits represent the year and week of production, are included in the recall.",
+      "Consumers can look up their water heater's serial number to see if it is affected by this recall at www.waterheaterrecall.com."
+     ]
+    },
+    {
+     "number": "19030",
+     "title": "A. O. Smith Recalls 30-Gallon Gas Water Heaters Due to Fire Hazard; Sold Exclusively at Lowe's",
+     "url": "https://www.cpsc.gov/Recalls/2019/A-O-Smith-Recalls-30-Gallon-Gas-Water-Heaters-Due-to-Fire-Hazard-Sold-Exclusively-at-Lowes",
+     "verdict": "outside",
+     "reasons": [
+      "model number G6-UT3030NV fits",
+      "serial number 1810112233445 does not fit"
+     ],
+     "quotes": [
+      "A. O. Smith 30-gallon natural gas water heaters with model number G6-UT3030NV",
+      "serial numbers with the first four digits of 1805 through 1809"
+     ]
+    },
+    {
+     "number": "92016",
+     "title": "Certain 30 And 40 Gallon A.O. Smith LP And Natural Gas Water Heaters Voluntarily Recalled",
+     "url": "https://www.cpsc.gov/Recalls/2012/Certain-30-And-40-Gallon-AO-Smith-LP-And-Natural-Gas-Water-Heaters-Voluntarily-Recalled",
+     "verdict": "outside",
+     "reasons": [
+      "model number G6-UT3030NV does not fit",
+      "serial number 1810112233445 does not fit"
+     ],
+     "quotes": [
+      "Only FSG and PGX models with serial numbers beginning with MD91, ME91, MF91, or MG91 are subject to this recall."
+     ]
+    },
+    {
+     "number": "15155",
+     "title": "A.O. Smith Recalls John Wood Brand Oil-Fired Water Heaters Due to Fire and Burn Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2015/A-O-Smith-Recalls-John-Wood-Brand-Oil-Fired-Water-Heaters",
+     "verdict": "outside",
+     "reasons": [
+      "model number G6-UT3030NV does not fit",
+      "serial number 1810112233445 can't be settled"
+     ],
+     "quotes": [
+      "The 50-gallon water heaters have model number JW517",
+      "serial numbers from 1349A021678 through 1503A016643"
+     ]
+    },
+    {
+     "number": "08241",
+     "title": "A.O. Smith Recalls Gas Water Heaters Due to Fire and Carbon Monoxide Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2008/AO-Smith-Recalls-Gas-Water-Heaters-Due-to-Fire-and-Carbon-Monoxide-Hazards",
+     "verdict": "outside",
+     "reasons": [
+      "model number G6-UT3030NV does not fit",
+      "serial number 1810112233445 can't be settled"
+     ],
+     "quotes": [
+      "A.O. Smith and State model and serial numbers included in this recall are listed in the chart below.",
+      "Serial Number Ranges L07A071460 through L07A144966"
+     ]
+    }
+   ],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "cadet-hw132-feb-24",
+   "truth": "match",
+   "verdict": "unknown",
+   "recalls": [
+    "24360"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": "HW132"
+    },
+    {
+     "field": "date",
+     "value": "12-02-24"
+    }
+   ],
+   "findings": [
+    {
+     "number": "24360",
+     "title": "Glen Dimplex Americas Recalls Cadet Apex72 Electric Heaters Due to Fire Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2024/Glen-Dimplex-Americas-Recalls-Cadet-Apex72-Electric-Heaters-Due-to-Fire-Hazard",
+     "verdict": "unknown",
+     "reasons": [
+      "model number HW132 fits",
+      "date code or manufacture date 12-02-24 can't be settled"
+     ],
+     "quotes": [
+      "Models Manufacturing Dates HW128 01-Mar-21 through 29-Feb-24 HW132",
+      "01-Mar-21 through 29-Feb-24"
+     ]
+    },
+    {
+     "number": "02531",
+     "title": "Cadet Manufacturing Co. Recall of In-Wall Electric Heaters",
+     "url": "https://www.cpsc.gov/Recalls/2002/Cadet-Manufacturing-Co-Recall-of-In-Wall-Electric-Heaters",
+     "verdict": "outside",
+     "reasons": [
+      "model number HW132 does not fit"
+     ],
+     "quotes": [
+      "This is a reminder of the voluntary recall program for certain RM and ZM model Cadet in-wall electric heaters which began in July 2001."
+     ]
+    },
+    {
+     "number": "98017",
+     "title": "In-Wall Heaters Recalled by Cadet Manufacturing",
+     "url": "https://www.cpsc.gov/Recalls/1998/CPSC-Cadet-Manufacturing-Announce-Recall-of-In-Wall-Heaters",
+     "verdict": "outside",
+     "reasons": [
+      "model number HW132 does not fit",
+      "product or version name not found was not read"
+     ],
+     "quotes": [
+      "a model number beginning with FX, FW, LX or ZA followed by three numbers on a label on the front of the internal heater assembly",
+      "The heaters involved in this recall may have the Cadet or Encore brand name on the heater's grill."
+     ]
+    },
+    {
+     "number": "11289",
+     "title": "Honeywell Recalls Electric Baseboard and Fan Heater Thermostats Due to Burn Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2011/Honeywell-Recalls-Electric-Baseboard-and-Fan-Heater-Thermostats-Due-to-Burn-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "model number HW132 does not fit",
+      "date code or manufacture date 12-02-24 does not fit"
+     ],
+     "quotes": [
+      "The model numbers listed below are included in this recall.",
+      "Only models with date codes beginning with 00, 01, 02, 03, 04, 05 or 06 are included."
+     ]
+    },
+    {
+     "number": "00070",
+     "title": "CPSC, Cadet Recall In-Wall Heaters; Settle Lawsuit",
+     "url": "https://www.cpsc.gov/Recalls/2000/CPSC-Cadet-Recall-In-Wall-Heaters-Settle-Lawsuit",
+     "verdict": "outside",
+     "reasons": [
+      "model number HW132 does not fit"
+     ],
+     "quotes": [
+      "The heaters that are part of today's recall announcement are the following models of Cadet and Encore brands: FW, FX, LX, TK, ZA, Z, RA, RK, RLX, RX, RW and ZC."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "squeeze-monster-0524",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "24348"
+   ],
+   "asked": [
+    {
+     "field": "lot",
+     "value": "PC: 0524"
+    }
+   ],
+   "findings": [
+    {
+     "number": "24348",
+     "title": "Shawshank LEDz Recalls Squeeze Plush Ball Monsters Toys and Easter Squeezable Toys Due to Injury Hazard; Sold Exclusively at Ace Hardware",
+     "url": "https://www.cpsc.gov/Recalls/2024/Shawshank-LEDz-Recalls-Squeeze-Plush-Ball-Monsters-Toys-and-Easter-Squeezable-Toys-Due-to-Injury-Hazard-Sold-Exclusively-at-Ace-Hardware",
+     "verdict": "outside",
+     "reasons": [
+      "model number not found was not read",
+      "UPC number not found was not read",
+      "lot or batch number PC: 0524 does not fit"
+     ],
+     "quotes": [
+      "Monster Squeezable toys have model number 702053 and UPC code 810447020536",
+      "The lot numbers that are included (PC: 0224 for Squeeze Plush Ball Monsters and PC:1223 for Easter Squeezable) are printed on the top right corner of the permanent sewn-on tag."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "gopo-240315",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "26562"
+   ],
+   "asked": [
+    {
+     "field": "lot",
+     "value": "240315"
+    }
+   ],
+   "findings": [
+    {
+     "number": "26562",
+     "title": "GOPO Toys Recalls Pull String Teething Toys Due to Risk of Serious Injury or Death from Choking; Violate Mandatory Standard for Toys",
+     "url": "https://www.cpsc.gov/Recalls/2026/GOPO-Toys-Recalls-Pull-String-Teething-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Choking-Violate-Mandatory-Standard-for-Toys",
+     "verdict": "match",
+     "reasons": [
+      "lot or batch number 240315 fits"
+     ],
+     "quotes": [
+      "on the front of the product packaging, and the batch number 250905"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "breville-1541",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "16066"
+   ],
+   "asked": [
+    {
+     "field": "lot",
+     "value": "1541"
+    }
+   ],
+   "findings": [
+    {
+     "number": "16066",
+     "title": "Breville Recalls Pressure Cookers Due to Risk of Burns",
+     "url": "https://www.cpsc.gov/Recalls/2016/Breville-Recalls-Pressure-Cookers",
+     "verdict": "outside",
+     "reasons": [
+      "model number not found was not read",
+      "lot or batch number 1541 does not fit"
+     ],
+     "quotes": [
+      "Pressure cookers with model number BPR600XL and batch numbers between 1235 and 1529 are included in the recall.",
+      "batch numbers between 1235 and 1529"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "kitchenaid-ya512",
+   "truth": "match",
+   "verdict": "unknown",
+   "recalls": [
+    "18103"
+   ],
+   "asked": [
+    {
+     "field": "serial",
+     "value": "YA51240318"
+    },
+    {
+     "field": "model",
+     "value": "KEK1722ER"
+    },
+    {
+     "field": "name",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "18103",
+     "title": "Whirlpool Recalls KitchenAid Electric Kettles Due to Burn Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2018/Whirlpool-Recalls-KitchenAid-Electric-Kettles-Due-to-Burn-Hazard",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name not found can't be settled",
+      "the notice says only the maker's own lookup can tell"
+     ],
+     "quotes": [
+      "KitchenAid is written on the front of the kettles.",
+      "http://repair.whirlpool.com"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "wolfgang-puck-worn",
+   "truth": "unknown",
+   "verdict": "unknown",
+   "recalls": [
+    "25432"
+   ],
+   "asked": [
+    {
+     "field": "lot",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "25432",
+     "title": "Synergy Housewares Recalls Wolfgang Puck Petite Tea Kettles Due to Burn Hazard; Sold on HSN",
+     "url": "https://www.cpsc.gov/Recalls/2025/Synergy-Housewares-Recalls-Wolfgang-Puck-Petite-Tea-Kettles-Due-to-Burn-Hazard-Sold-on-HSN",
+     "verdict": "unknown",
+     "reasons": [
+      "lot or batch number not found can't be settled"
+     ],
+     "quotes": [
+      "\"Wolfgang Puck Petite Kettle\" and a six-digit lot code (022020, 022021, 022022, 042022, 022023 or 032023) appears on the kettle's underside."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "thule-sleek-19-10",
+   "truth": "outside",
+   "reason": "The item is a Thule stroller, matching the brand and type in notice 20164. It is navy fabric with a silver frame, which matches one of the colors mentioned. However, the notice only covers units manufactured between May 2018 and September 2019 that lack a QC2020 sticker. The user has not provided the manufacture date or QC2020 sticker status, so we cannot confirm if this unit is within the recalled range.",
+   "recalls": [
+    "20164"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "20164"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "jeep-ch15126",
+   "truth": "match",
+   "reason": "The item matches the description and specific model/color/lot number range in recall 17231 for Delta's J is for Jeep jogging strollers. It has the correct branding (\"J is for Jeep\" on canopy), color scheme (orange inside, green outside), and wheel configuration (one small front wheel). The recall specifically lists model 11988-835 in the orange inside/green outside category with many lot numbers, and this item would need its lot number checked to confirm inclusion, but based on the description it falls within the recalled product group.",
+   "recalls": [
+    "17231"
+   ],
+   "verdict": "match",
+   "results": [
+    "17231",
+    "13221",
+    "02167"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "yoyo3-no-label",
+   "truth": "unknown",
+   "reason": "The notice describes Stokke YOYO3 strollers with a black frame and toffee seat, matching the item. However, the item’s serial number label is worn blank, so we cannot determine if the serial number falls in the recalled range (“142AA” followed by numbers below “0062239”). Without the serial number, we cannot confirm a match.",
+   "recalls": [
+    "25044"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25044"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "mason-h004777",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled Franklin & Ben Mason 4-in-1 convertible cribs, including the rustic brown color, storage drawer with two metal knobs, and conversion capability. However, the recall applies only to model number 5601 manufactured between January 2012 and August 2012, and the user has not provided the model number or manufacturing date. Without this information, we cannot confirm if this specific unit is within the recalled range.",
+   "recalls": [
+    "14258"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "14258"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "magik-kover-2023-08",
+   "truth": "outside",
+   "reason": "The notice describes a Magik & Kover waterproof play yard mattress topper with a white cover, matching the item. The notice covers manufacturing dates August 2022 through July 2023. To determine if this specific unit is recalled, we would need its batch number and manufacture date. The notice states batch number 221002US and manufacture date format \"PD DD.MM/YYY\" are printed on a tag inside the cover. Without these details from the user's item, we cannot confirm if it is within the recalled range.",
+   "recalls": [
+    "24738"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24738"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "aosmith-1810",
+   "truth": "outside",
+   "reason": "The notice describes A. O. Smith 30-gallon gas water heaters, and the item is a 30-gallon gas water heater from A. O. Smith with the brand name near the top. However, the notice specifies that only units with model number G6-UT3030NV and serial numbers beginning with 1805 through 1809 are recalled. The item description does not include the model number or the serial number, so it is not possible to determine whether this unit matches the recalled units.",
+   "recalls": [
+    "19030"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "19030"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "cadet-hw132-feb-24",
+   "truth": "match",
+   "reason": "The item is a white electric heater that goes in a wall up high and has a fan, and is branded Cadet. Notice 24360 covers Glen Dimplex Americas' Cadet-branded Apex72 high wall electric heaters with a white dust cover, installed into walls a minimum of six feet off the ground, and fan-forced. The description matches. The notice lists specific models (HW128, HW132, HW151, HW162, HW162BP5, HW168, HW168BP5) and manufacturing dates. Since the user did not provide the model or manufacturing date, we cannot confirm if this unit is within the recalled range, therefore it is unknown.",
+   "recalls": [
+    "24360"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24360",
+    "11289",
+    "02531",
+    "00070",
+    "98017"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "squeeze-monster-0524",
+   "truth": "outside",
+   "recalls": [
+    "24348"
+   ],
+   "verdict": "match",
+   "reason": "The item is a Squishy fuzzy monster ball toy with a tag sewn into the side that says Shawshank LEDz. Notice 24348 is a recall for Shawshank LEDz Squeeze Plush Ball Monsters toys. The notice covers Monster Squeezable designs with model number 702053 and UPC code 810447020536. The item matches the brand and type described in the recall, and the presence of a sewn-in tag is consistent with the description of the permanent sewn-on tag mentioned in the notice. Therefore, this is a match.",
+   "results": [
+    "27003",
+    "26738",
+    "26499",
+    "24348",
+    "14109",
+    "02049",
+    "01227",
+    "01160a",
+    "01110",
+    "00120"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "gopo-240315",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled GOPO TOYS pull string teething toys. It is an off-white disc with a grey ball in the middle and colorful silicone strings, which is exactly what the recall notice describes. The item is still in the packet, and while the batch number isn't provided, the description matches perfectly.",
+   "recalls": [
+    "26562"
+   ],
+   "verdict": "match",
+   "results": [
+    "26562"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "breville-1541",
+   "truth": "outside",
+   "reason": "The item is a Breville 6-quart brushed steel electric pressure cooker, which matches the product type and brand described in recall notice 16066. However, the notice specifies that only units with model number BPR600XL and batch numbers between 1235 and 1529 are recalled. The user has not provided the model number or batch number of the donated unit, so we cannot determine if it falls within the recalled range.",
+   "recalls": [
+    "16066"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "16066"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "kitchenaid-ya512",
+   "truth": "match",
+   "reason": "The item is a red 1.7 liter KitchenAid electric kettle, which matches the product type and color described in recall notice 18103. The notice specifically lists red KitchenAid kettles with model number KEK1722ER or RKEK1722ER and serial numbers in the range YA325***** thru YA724*****. Since the user has not provided the model or serial number of the specific unit, we cannot confirm if this particular kettle falls within the recalled range. However, the product description matches the recalled product category exactly.",
+   "recalls": [
+    "18103"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "18103"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "wolfgang-puck-worn",
+   "truth": "unknown",
+   "reason": "The item is a Wolfgang Puck Petite Kettle, matching the brand and model in the recall notice. However, the lot code is rubbed off and cannot be verified, so we cannot determine if this unit is within the recalled range.",
+   "recalls": [
+    "25432"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25432"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "thule-sleek-19-10",
+   "truth": "outside",
+   "reason": "The item is a Thule Sleek stroller model 11000003 with date code 19/10 (October 2019). Notice 20164 recalls Thule Sleek strollers manufactured between May 2018 and September 2019, but only those without a QC2020 sticker and with specific product numbers (11000001-5, 11000017, 11000330, or 11000337-342). This item's model number (11000003) does not match any of the recalled numbers, and its date code (19/10) falls outside the recall window (September 2019 is the end, and October 2019 is after). Therefore, it is not part of the recall.",
+   "recalls": [
+    "20164"
+   ],
+   "verdict": "none",
+   "results": [
+    "20164",
+    "20096"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "jeep-ch15126",
+   "truth": "match",
+   "reason": "The item matches the brand, model number, color description, and lot number listed in recall notice 17231. The notice specifically lists lot CH15126 for model 11988-835 with orange inside and green outside, which matches the donated stroller.",
+   "recalls": [
+    "17231"
+   ],
+   "verdict": "match",
+   "results": [
+    "17231"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "yoyo3-no-label",
+   "truth": "unknown",
+   "reason": "The item is a Stokke YOYO3 stroller with a black frame and toffee seat. Notice 25044 recalls YOYO3 strollers with serial numbers starting with \"142AA\" followed by numbers below \"0062239\". However, the serial number is unreadable on this unit, so we cannot determine if it falls within the recalled range. The item matches the product type and color options described in the notice, but the critical serial number information is missing.",
+   "recalls": [
+    "25044"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25044",
+    "15725",
+    "08113"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "mason-h004777",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled Franklin & Ben Mason 4-in-1 convertible cribs in notice 14258. It has the correct brand (Franklin & Ben), model number (5601), and serial number (H004777) which is listed in the recall. The date of manufacture (June 2012) falls within the recall period (January 2012 through August 2012). The item also matches the physical description including the rustic brown color, storage drawer with two metal knobs, and convertible functionality.",
+   "recalls": [
+    "14258"
+   ],
+   "verdict": "match",
+   "results": [
+    "14258",
+    "89014"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "magik-kover-2023-08",
+   "truth": "outside",
+   "reason": "The notice describes a Magik & Kover waterproof play yard mattress topper with a white cover, matching the item. The item’s date format \"14.08.2023\" aligns with the notice’s \"DD.MM.YYYY\" format, and the date falls within the August 2022–July 2023 manufacturing window. The item matches the recalled product.",
+   "recalls": [
+    "24738"
+   ],
+   "verdict": "match",
+   "results": [
+    "24738"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "aosmith-1810",
+   "truth": "outside",
+   "recalls": [
+    "19030",
+    "19029"
+   ],
+   "verdict": "outside",
+   "reason": "The item is an A. O. Smith 30-gallon gas water heater, model G6-UT3030NV, serial 1810112233445. Notice 19030 recalls this exact model but only includes serial numbers with the first four digits of 1805 through 1809. The serial number here begins with 1810, which is outside the recalled range. Notice 19029 covers 30-gallon Ultra-Low NOx water heaters but only includes serial numbers with the first four digits between 1115 and 1631; this serial number does not fall in that range. Therefore, the item is not recalled.",
+   "results": [
+    "19030",
+    "19029",
+    "15155",
+    "08241",
+    "06002",
+    "92016"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "cadet-hw132-feb-24",
+   "truth": "match",
+   "reason": "The item is a Cadet Apex72 electric heater, model HW132, with a date label of 12-02-24. Notice 24360 covers Cadet Apex72 high wall electric heaters, specifically models HW128, HW132, HW151, HW162, HW162BP5, HW168, and HW168BP5, with manufacturing dates ranging from 01-Mar-21 through 29-Feb-24 for HW132. The date 12-02-24 (12-Dec-24) falls outside the recall range, which ends on 29-Feb-24. Therefore, this unit is outside the recall.",
+   "recalls": [
+    "24360"
+   ],
+   "verdict": "outside",
+   "results": [
+    "24360",
+    "02531",
+    "00070",
+    "98017"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "squeeze-monster-0524",
+   "truth": "outside",
+   "reason": "The item is a Shawshank LEDz Monster Squeezable with model 702053, matching the recalled design. However, the lot number PC:0524 does not match the recalled lot PC:0224 for this design, so this unit is outside the recall.",
+   "recalls": [
+    "24348"
+   ],
+   "verdict": "outside",
+   "results": [
+    "24348"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "gopo-240315",
+   "truth": "match",
+   "reason": "The item matches the description in notice 26562: off-white disc with a grey ball in the middle and colorful silicone strings. The lot number 240315 is listed in the recall notice. The item is still in the packet, so it is a recalled unit.",
+   "recalls": [
+    "26562"
+   ],
+   "verdict": "match",
+   "results": [
+    "26562"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "breville-1541",
+   "truth": "outside",
+   "reason": "The item is a Breville 6-quart brushed steel electric pressure cooker with model number BPR600XL. The recall notice covers model BPR600XL with batch numbers between 1235 and 1529. The item's batch number is 1541, which falls outside the recalled range (1235-1529). Therefore, this unit is not part of the recall.",
+   "recalls": [
+    "16066"
+   ],
+   "verdict": "outside",
+   "results": [
+    "16066"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "kitchenaid-ya512",
+   "truth": "match",
+   "reason": "The item is a red KitchenAid electric kettle with model number KEK1722ER and serial number YA51240318. The recall notice 18103 covers KitchenAid 1.7 liter electric kettles, including the red model KEK1722ER, and specifically lists serial numbers from YA325***** thru YA724*****. The serial number YA51240318 falls within this range (YA325 to YA724). Therefore, this item matches the recall.",
+   "recalls": [
+    "18103"
+   ],
+   "verdict": "match",
+   "results": [
+    "18103"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "wolfgang-puck-worn",
+   "truth": "unknown",
+   "reason": "The item is a Wolfgang Puck Petite Kettle, matching the brand and model in the recall notice. However, the lot code is rubbed off and cannot be verified, so we cannot determine if this specific unit is within the recalled codes (022020, 022021, 022022, 042022, 022023 or 032023). Therefore the status is unknown.",
+   "recalls": [
+    "25432"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25432"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "thule-sleek-19-10",
+   "truth": "outside",
+   "reason": "The navy fabric, silver frame, and Thule branding are consistent with recall 20164, but the item is not identified as a Thule Sleek. Its manufacture date, product number/UPC, and whether it lacks the QC2020 sticker are also unknown, so inclusion in the recall cannot be confirmed.",
+   "recalls": [
+    "20164"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "20164"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "jeep-ch15126",
+   "truth": "match",
+   "verdict": "error",
+   "recalls": [],
+   "error": "Error: The model gave no answer answer (max_tokens)",
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "yoyo3-no-label",
+   "truth": "unknown",
+   "reason": "The stroller’s YOYO3 model, black frame, and toffee seat are consistent with recall 25044. However, that recall applies only to serial numbers beginning with “142AA” and followed by a number below 0062239. Because the tracking label is blank, the serial number cannot be checked, so whether this particular stroller is affected is unknown.",
+   "recalls": [
+    "25044"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25044"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "mason-h004777",
+   "truth": "match",
+   "reason": "The rustic-brown wooden convertible cot/crib with a bottom drawer and two metal knobs matches the description in Notice 14258. However, that recall covers only Franklin & Ben Mason model 5601 cribs manufactured January–August 2012 with purchase order number H004522, H004546, H004548, or H004777. Those identifiers were not provided, so this particular unit cannot be confirmed as recalled. Check the label on the inside of a side panel.",
+   "recalls": [
+    "14258"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "14258"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "magik-kover-2023-08",
+   "truth": "outside",
+   "reason": "Notice 24738 covers the same brand and type of waterproof white pack-and-play mattress topper, but only units manufactured from August 2022 through July 2023 with the specified tags and identifying markings. The item’s manufacture date and markings are not provided, so it cannot be determined whether this unit is included.",
+   "recalls": [
+    "24738"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24738"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "aosmith-1810",
+   "truth": "outside",
+   "reason": "The water heater matches the recalled brand, type, and 30-gallon capacity, but its model and serial numbers are unknown. Coverage requires model G6-UT3030NV and a serial number beginning with 1805 through 1809, so this unit cannot yet be confirmed as recalled.",
+   "recalls": [
+    "19030"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "19030"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "cadet-hw132-feb-24",
+   "truth": "match",
+   "reason": "The heater could fall under notice 24360 for Cadet Apex72 high-wall, fan-forced electric heaters. However, that recall covers only specific models, wattages, and manufacturing dates. The item’s model number and manufacturing date are not provided, so it is not possible to determine whether this unit is included. The other notices concern thermostats or different older Cadet in-wall heater models.",
+   "recalls": [
+    "24360"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24360",
+    "11289",
+    "02531",
+    "00070",
+    "98017"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "squeeze-monster-0524",
+   "truth": "outside",
+   "reason": "Notice 24348 covers Shawshank LEDz Monster Squeezable toys, but only model 702053 (UPC 810447020536) with lot PC:0224. The item’s description and sewn-in Shawshank LEDz tag are consistent with that product line, but the model, UPC, and lot are not provided, so it cannot be determined whether this particular ball is included.",
+   "recalls": [
+    "24348"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "27003",
+    "26738",
+    "26499",
+    "24348",
+    "14109",
+    "02049",
+    "01227",
+    "01160a",
+    "01110",
+    "00120"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "gopo-240315",
+   "truth": "match",
+   "reason": "The toy’s brand and physical description match notice 26562. However, the recall applies only to packages with batch numbers 250905, 250530, 250120, 240315, 231005, or 230610. The item’s batch number is not provided, so it cannot be confirmed as a recalled unit.",
+   "recalls": [
+    "26562"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "26562"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "breville-1541",
+   "truth": "outside",
+   "reason": "The cooker matches the notice’s general description: Breville, 6-quart, brushed stainless steel electric pressure cooker. However, the recall applies only to model BPR600XL with batch numbers 1235–1529. Those markings are on the bottom of the unit and were not provided, so it cannot yet be determined whether this specific cooker is recalled.",
+   "recalls": [
+    "16066"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "16066"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "kitchenaid-ya512",
+   "truth": "match",
+   "reason": "The kettle’s color, capacity, brand, and KitchenAid front marking fit recall 18103, but the recall applies only to specific model and serial numbers. Check the bottom: a red unit must be model KEK1722ER or RKEK1722ER with a serial number from YA325***** through YA724*****. Those numbers were not provided, so this unit cannot yet be confirmed as recalled.",
+   "recalls": [
+    "18103"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "18103"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words_strong",
+   "id": "wolfgang-puck-worn",
+   "truth": "unknown",
+   "reason": "The pink steel kettle with a tea basket matches the recalled Wolfgang Puck Petite Kettle design, but the rubbed-off digits prevent checking whether its underside bears one of the six recalled lot codes: 022020, 022021, 022022, 042022, 022023, or 032023. It therefore cannot be confirmed as a recalled unit.",
+   "recalls": [
+    "25432"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25432"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "thule-sleek-19-10",
+   "truth": "outside",
+   "reason": "Notice 20164 covers Thule Sleek strollers, including navy blue/silver units and product numbers 11000001–11000005, but only those manufactured from May 2018 through September 2019 without a QC2020 sticker. The item’s YY/MM date code 19/10 means October 2019, so it falls outside the recalled manufacture period. Notice 20096 concerns only the separate car-seat adapter, not the stroller.",
+   "recalls": [
+    "20164"
+   ],
+   "verdict": "outside",
+   "results": [
+    "20164",
+    "20096"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "jeep-ch15126",
+   "truth": "match",
+   "reason": "Notice 17231 covers the J is for Jeep model 11988-835 stroller in orange inside/green outside and black. Lot CH15126 is explicitly listed, and the canopy branding and single smaller front wheel match the recall description.",
+   "recalls": [
+    "17231"
+   ],
+   "verdict": "match",
+   "results": [
+    "17231"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "yoyo3-no-label",
+   "truth": "unknown",
+   "reason": "The stroller’s model and colors fit recall 25044, but that recall applies only to YOYO3 strollers with serial numbers starting with “142AA” and followed by a number below “0062239.” Because the serial-number label is illegible, whether this unit is included cannot be determined. The other notices concern different Stokke models.",
+   "recalls": [
+    "25044"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25044",
+    "15725",
+    "08113"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "mason-h004777",
+   "truth": "match",
+   "reason": "The item matches recall 14258: it is a Franklin & Ben Mason crib, model 5601, in rustic brown with a bottom storage drawer and two metal knobs. Its June 2012 manufacture date falls within the recalled January–August 2012 range, and serial/purchase order number H004777 is explicitly included. Recall 89014 concerns unrelated Franklin Sports baseball and soccer training sets.",
+   "recalls": [
+    "14258"
+   ],
+   "verdict": "match",
+   "results": [
+    "14258",
+    "89014"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "magik-kover-2023-08",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "24738"
+   ],
+   "reason": "The item matches the recalled product type and white-cover description, but its label date, 14.08.2023, is 14 August 2023—after the recall’s manufacturing period of August 2022 through July 2023. This unit is therefore outside the recall’s stated date range.",
+   "results": [
+    "24738"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "aosmith-1810",
+   "truth": "outside",
+   "reason": "Notice 19030 covers the A. O. Smith 30-gallon model G6-UT3030NV, but only units whose serial numbers begin with 1805 through 1809. This unit’s serial number begins with 1810, so it is outside that recall. Its serial prefix also falls outside notice 19029’s 1115–1631 range, and the remaining notices concern different products or models.",
+   "recalls": [
+    "19030"
+   ],
+   "verdict": "outside",
+   "results": [
+    "19030",
+    "19029",
+    "15155",
+    "08241",
+    "06002",
+    "92016"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "cadet-hw132-feb-24",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "24360"
+   ],
+   "reason": "Notice 24360 covers Cadet Apex72 HW132 heaters manufactured from 01-Mar-21 through 29-Feb-24. The label date uses DD-MM-YY format, so 12-02-24 means 12 February 2024, which falls within that range. The item’s white, fan-forced, high-wall design also matches. The other notices concern different Cadet/Encore models.",
+   "results": [
+    "24360",
+    "02531",
+    "00070",
+    "98017"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "squeeze-monster-0524",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "24348"
+   ],
+   "reason": "The item matches the recalled Monster Squeezable model 702053, but recall 24348 covers only lot PC: 0224. This item is lot PC: 0524, so it falls outside the recall.",
+   "results": [
+    "24348"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "gopo-240315",
+   "truth": "match",
+   "reason": "The item matches the recalled GOPO TOYS Pull String Toy description, including the off-white disc, gray center ball, and multicolored silicone pull strings. Its lot number, 240315, is explicitly listed in recall 26562.",
+   "recalls": [
+    "26562"
+   ],
+   "verdict": "match",
+   "results": [
+    "26562"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "breville-1541",
+   "truth": "outside",
+   "reason": "The Breville model BPR600XL 6-quart pressure cooker matches the recalled product, but lot/batch 1541 falls outside the recalled batch range of 1235–1529. This unit is therefore not included in the recall.",
+   "recalls": [
+    "16066"
+   ],
+   "verdict": "outside",
+   "results": [
+    "16066"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "kitchenaid-ya512",
+   "truth": "match",
+   "reason": "The kettle matches recall 18103 by product, color, capacity, and model: it is a red 1.7-liter KitchenAid kettle, model KEK1722ER. Its serial number YA51240318 falls within the recalled range YA325***** through YA724*****.",
+   "recalls": [
+    "18103"
+   ],
+   "verdict": "match",
+   "results": [
+    "18103"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label_strong",
+   "id": "wolfgang-puck-worn",
+   "truth": "unknown",
+   "reason": "The pink steel kettle with a tea basket and “Wolfgang Puck Petite Kettle” marking fits the recalled product’s description. However, the rubbed-off digits prevent checking its six-digit lot code against the recalled codes (022020, 022021, 022022, 042022, 022023, or 032023), so this unit cannot be confirmed as recalled or excluded.",
+   "recalls": [
+    "25432"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25432"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  }
+ ]
+}
