@@ -7,5 +7,5 @@
   },
   "spa_fallback": "/index.html",
   "routes": { "/how": { "to": "/how.html" } },
-  "backend": {}
+  "backend": { "auth": { "appName": "Secondrack", "emailAndPassword": { "enabled": false } } }
 }
