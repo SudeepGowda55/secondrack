@@ -66,7 +66,9 @@ function run(check: Check, card: Card, notice: Notice, known: Known): Result | "
   if (card.units.flatMap((u) => u.checks).some((c) => c.field === check.field && c.kind !== "range" && listed(c).some((v) => (c.kind === "one_of" ? textMatch(value, v) : startsWith(value, v))))) return "fail"
   // A likely misread, or a number the notice prints but the card missed: never call that outside
   if (listed(check).some((v) => nearMiss(value, v))) return "unclear"
-  return value.length >= 4 && notice.description.toLowerCase().includes(value.toLowerCase()) ? "unclear" : "fail"
+  const stems = card.units.flatMap((u) => u.checks).filter((c) => c.field === check.field && c.stem).map((c) => c.stem!)
+  const printed = [value, ...stems.filter((s) => value.startsWith(s)).map((s) => value.slice(s.length))]
+  return printed.some((v) => v.length >= 4 && notice.description.toLowerCase().includes(v.toLowerCase())) ? "unclear" : "fail"
 }
 
 type State = { unit: Unit; results: (Result | "open")[]; status: Result | "open" }

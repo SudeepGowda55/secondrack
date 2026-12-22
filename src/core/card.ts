@@ -179,6 +179,10 @@ export function verify(draft: Draft, notice: Notice): Card {
       if (lead && range && checks.length === 2) {
         const whole = (x: string | null) => (x && !x.startsWith(lead) ? lead + x : x)
         byField.set(field, [{ ...range, from: whole(range.from), to: whole(range.to) }])
+      } else if (lead) {
+        // "Begins with N00, followed by one of these": the beginning alone is not enough
+        const lists = checks.filter((c) => c.kind === "one_of")
+        if (lists.length) byField.set(field, lists.map((c) => (c.stem || c.values.every((v) => v.startsWith(lead)) ? c : { ...c, stem: lead })))
       }
     }
     // An item has one lot number, so two checks on the same field are alternatives, not both required
