@@ -88,7 +88,8 @@ async function step(notice: Notice, says: string, facts: Fact[], visitor: string
 
 async function route(req: IncomingMessage): Promise<unknown> {
   const url = new URL(req.url ?? "/", "http://x")
-  const visitor = visitorOf(String(req.headers["cloudfront-viewer-address"] ?? req.headers["x-forwarded-for"]?.toString().split(",").at(-1)?.trim() ?? req.socket.remoteAddress))
+  // On Amplify the caller is the fourth address from the end; anything before it was sent by the caller and can be made up
+  const visitor = visitorOf(String(req.headers["x-forwarded-for"] ?? "").split(",").at(-4)?.trim() || String(req.socket.remoteAddress))
   const at = `${req.method} ${url.pathname.replace(/\/$/, "")}`
   if (at === "GET /api/status") {
     await refresh()

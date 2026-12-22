@@ -35,7 +35,7 @@ export function How() {
         </dl>
 
         <h2>How well it does</h2>
-        <p>Twelve recall notices, drawn at random and frozen with their answers before any model saw them. The items and labels were made up, and the test always tapped the right picture.</p>
+        <p>Twelve recall notices that name a label fact, from a random draw, frozen with their answers before any model saw them. The items and labels were made up, and the test always tapped the right picture.</p>
         <dl class="numbers">
           <div><dt>11 of 12</dt><dd>answers right on the first and only run. The other one ran out of room and gave no answer, which the app shows as “can't tell”.</dd></div>
           <div><dt>0</dt><dd>recalled items called outside or not found.</dd></div>

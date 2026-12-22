@@ -25,7 +25,8 @@ async function must<T>(q: PromiseLike<unknown>): Promise<T> {
   return data as T
 }
 
-export const visitorOf = (ip: string) => createHmac("sha256", process.env.VISITOR_SALT ?? "local").update(ip).digest("hex").slice(0, 24)
+/** Kept as a keyed hash, never as an address. An IPv6 phone changes the end of its address, so only its network counts. */
+export const visitorOf = (ip: string) => createHmac("sha256", process.env.VISITOR_SALT ?? "local").update(ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip).digest("hex").slice(0, 24)
 
 const keyOf = (number: string, says: string, facts: Fact[]) =>
   createHash("sha256").update(JSON.stringify([number, says.toLowerCase().replace(/\s+/g, " ").trim(), facts.map((f) => [f.field, f.value?.toUpperCase().trim() ?? null])])).digest("hex")
