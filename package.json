@@ -1,0 +1,13 @@
+{
+  "name": "secondrack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1196.0"
+  }
+}
