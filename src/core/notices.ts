@@ -43,20 +43,24 @@ let seenIn = new Map<string, number>()
 let average = 1
 const byNumber = new Map<string, Notice>()
 
-export function addNotices(list: Notice[]) {
-  docs = [...docs, ...list.filter((n) => !byNumber.has(n.number)).map(index)]
-  for (const n of list) byNumber.set(n.number, n)
+/** Returns how many were new. */
+export function addNotices(list: Notice[]): number {
+  const fresh = list.filter((n) => !byNumber.has(n.number))
+  if (!fresh.length) return 0
+  docs = [...docs, ...fresh.map(index)]
+  for (const n of fresh) byNumber.set(n.number, n)
   seenIn = new Map()
   for (const d of docs) for (const t of d.counts.keys()) seenIn.set(t, (seenIn.get(t) ?? 0) + 1)
   average = docs.reduce((a, d) => a + d.length, 0) / docs.length
+  return fresh.length
 }
-export function loadSnapshot(path: string) {
+export function loadSnapshot(path: string | URL) {
   addNotices(JSON.parse(gunzipSync(readFileSync(path)).toString()))
 }
 export const getNotice = (number: string) => byNumber.get(number)
 export const countNotices = () => docs.length
 
-/** BM25 over title, product, maker and description. No model: this runs on every keystroke's worth of traffic for free. */
+/** BM25 over title, product, maker and description. No model, so looking is free. */
 export function search(text: string, limit: number): Notice[] {
   const terms = [...new Set(words(text))].filter((t) => !SKIP.has(t) && t.length > 1)
   const pairs = terms.slice(1).map((t, i) => terms[i] + t)
@@ -77,4 +81,20 @@ export function search(text: string, limit: number): Notice[] {
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.notice.date.localeCompare(a.notice.date))
   return ranked.filter((x) => x.score >= Math.max(5, ranked[0].score * 0.45)).slice(0, limit).map((x) => x.notice)
+}
+
+const KINDS: Record<string, string> = { stroller: "stroller", cot: "crib|bassinet|crib mattress|play ?yard", heater: "heater", toy: "toy|doll|playset|ride-on", kitchen: "cooker|blender|kettle|mug|toaster|fryer|coffee", lamp: "lamp|light" }
+/** Makers with the most notices for a kind of item, so a volunteer can tap a brand instead of typing it. */
+export function brandsFor(kind: string): string[] {
+  const re = KINDS[kind] && new RegExp(`\\b(${KINDS[kind]})s?\\b`, "i")
+  if (!re) return []
+  const count = new Map<string, { maker: string; n: number }>()
+  for (const { notice } of docs) {
+    // Titles read "Graco Recalls ..." or "Recall of ...". Only the first form names the maker cleanly.
+    const maker = re.test(notice.title) ? notice.title.match(/^([A-Z][\w.&'’é -]{1,22}?) (?:Expands |Voluntarily |Reannounces )?Recalls?\b/)?.[1] : null
+    if (!maker || maker.includes("CPSC")) continue
+    const id = maker.toLowerCase().replace(/[^a-z]/g, "")
+    count.set(id, { maker: count.get(id)?.maker ?? maker, n: (count.get(id)?.n ?? 0) + 1 })
+  }
+  return [...count.values()].sort((a, b) => b.n - a.n).slice(0, 9).map((c) => c.maker)
 }

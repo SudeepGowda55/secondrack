@@ -7,10 +7,10 @@ export type Field = keyof typeof FIELDS
 export type Question = { field: Field; where: string | null; limits: string | null }
 
 const NAMES: Record<Exclude<Field, "name">, RegExp> = {
-  lot: /\b(lot|batch|tracking|run) ?(number|code|no\b|#)|\blots?\b|\bPO number/i,
+  lot: /\b(lot|batch|tracking|run) ?(number|code|no\b|#)|\blots?\b|\bPO number|\bcodes? (on|within|in the range)\b/i,
   serial: /\bserial/i,
   date: /\bdate[- ]?(code|stamp|of manufacture|of production)|\b(manufactur\w*|production|made|produced) (dates?|on|between|from|in|before|after|during|prior|through)|\bdates? (between|of)|\bdate codes?\b|\bmanufactured\b/i,
-  model: /\b(model|item|style|article|part|product) ?(numbers?|nos?\b|#|codes?)|\bmodels?\b|\bSKU|\bstyle\b/i,
+  model: /\b(model|item|style|article|part|product) ?(numbers?|nos?\b|#|codes?)|\bidentification numbers?|\bmodels?\b|\bSKU|\bstyle\b/i,
   upc: /\bUPC/i,
 }
 const PLACE = /\b(printed|located|found|appears?|label\w*|sticker|stamped|engraved|embossed|molded|imprinted|etched|sewn|tag|hangtag|underside|bottom of|back of|inside)\b/i

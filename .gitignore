@@ -7,3 +7,7 @@ amplify_outputs.json
 *.mp4
 *.mov
 .secrets/
+dist/
+dist-server/
+*.tsbuildinfo
+amplify.local.json
