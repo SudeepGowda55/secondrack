@@ -7,7 +7,7 @@ So the useful part is **choosing the question**. The part that turns a notice in
 ## The check
 
 - 48 cases in four sets of 12, over strollers, cots, heaters, toys and kitchen goods. The notices are real CPSC recalls. The donated items are made up: a description in plain words, plus what its labels say.
-- Each set was committed with its answers, quoted from the notice, before any model saw it (`data/cases*.json`). `scripts/check-cases.mjs` checks every quote word for word.
+- Each set was committed with its answers, quoted from the notice, before any model saw it (`data/cases*.json`). One set 1 case was tried once on its own just before the full set 1 run, with no code change between. `scripts/check-cases.mjs` checks every quote word for word.
 - The volunteer is a lookup table, not a model. It answers a question from the label facts, or says it can't find that.
 - Search runs over all 10,144 CPSC recalls, pulled from the official API on 23 December 2026.
 - A case counts only if both the verdict and the notice are right. A **harmful** answer says "outside" or "no recall" for an item that matches, or "outside" when nobody can tell.
