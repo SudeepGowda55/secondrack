@@ -5,7 +5,8 @@ import { ask, MODEL, usage, user } from "../src/core/model.ts"
 import { textMatch } from "../src/core/compare.ts"
 
 const [repeat = "1", only] = process.argv.slice(2)
-const { cases } = JSON.parse(readFileSync("data/cases.json"))
+const FILE = process.env.CASES ?? "data/cases.json"
+const { cases } = JSON.parse(readFileSync(FILE))
 
 function volunteer(c, q) {
   const v = c.label[q.field] ?? null
@@ -74,4 +75,4 @@ for (const way of Object.keys(ways)) {
   console.log(`${way}: verdict ${n((r) => r.score.verdict)}/${l.length}, notice ${n((r) => r.score.notice)}, both ${n((r) => r.score.verdict && r.score.notice)}, harmful ${n((r) => r.score.harmful)}`, spent[way])
 }
 if (repeat !== "dev") mkdirSync("docs/runs", { recursive: true })
-if (!only && repeat !== "dev") writeFileSync(`docs/runs/run-${repeat}.json`, JSON.stringify({ at: new Date().toISOString(), model: MODEL, spent, rows }, null, 1))
+if (!only && repeat !== "dev") writeFileSync(`docs/runs/run-${repeat}.json`, JSON.stringify({ cases: FILE, at: new Date().toISOString(), model: MODEL, spent, rows }, null, 1))
