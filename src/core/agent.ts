@@ -1,5 +1,5 @@
 import { type Card, type Check, type Field, FIELDS, readNotice, type Unit } from "./card.ts"
-import { inRange, nearMiss, type Result, startsWith, textMatch } from "./compare.ts"
+import { inRange, nearMiss, type Result, sameDate, startsWith, textMatch } from "./compare.ts"
 import { ask, user } from "./model.ts"
 import { type Notice, search } from "./notices.ts"
 
@@ -53,7 +53,7 @@ function run(check: Check, card: Card, notice: Notice, known: Known): Result | "
   if (check.kind === "starts_with") {
     if (listed(check).some((v) => startsWith(value, v))) return "pass"
   } else {
-    const best = (c: Check) => Math.max(0, ...listed(c).map((v) => textMatch(value, v) || (c.field === "name" ? textMatch(v, value) - 0.5 : 0)))
+    const best = (c: Check) => Math.max(0, ...listed(c).map((v) => textMatch(value, v) || (["date", "dial_year", "dial_month"].includes(c.field) && sameDate(value, v, c.field as "date") ? 100 : 0) || (c.field === "name" ? textMatch(v, value) - 0.5 : 0)))
     const mine = best(check)
     if (mine > 0) {
       // "Flip XT" must beat "Flip" when both are on the card; a tie means the label can't tell them apart
@@ -62,11 +62,11 @@ function run(check: Check, card: Card, notice: Notice, known: Known): Result | "
       return rival > mine ? "fail" : rival === mine && mine < 100 ? "unclear" : "pass"
     }
   }
+  // Listed for another version on the same notice: a clear no for this one
+  if (card.units.flatMap((u) => u.checks).some((c) => c.field === check.field && c.kind !== "range" && listed(c).some((v) => (c.kind === "one_of" ? textMatch(value, v) : startsWith(value, v))))) return "fail"
+  // A likely misread, or a number the notice prints but the card missed: never call that outside
   if (listed(check).some((v) => nearMiss(value, v))) return "unclear"
-  // The number is printed somewhere in the notice but the card did not list it: never call that outside
-  const elsewhere = card.units.flatMap((u) => u.checks).some((c) => c.field === check.field && c.kind !== "range" && listed(c).some((v) => (c.kind === "one_of" ? textMatch(value, v) : startsWith(value, v))))
-  if (!elsewhere && value.length >= 4 && notice.description.toLowerCase().includes(value.toLowerCase())) return "unclear"
-  return "fail"
+  return value.length >= 4 && notice.description.toLowerCase().includes(value.toLowerCase()) ? "unclear" : "fail"
 }
 
 type State = { unit: Unit; results: (Result | "open")[]; status: Result | "open" }

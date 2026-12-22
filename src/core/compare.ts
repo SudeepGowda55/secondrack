@@ -33,7 +33,7 @@ export function readDate(raw: string): Span | null {
   return null
 }
 
-/** Read a code such as 16919 by a pattern such as DDDYY. Y M W D are digits, ? is any character. */
+/** Read a code such as 16919 by a pattern such as DDDYY. Y M W D are digits, ? and X are any character. */
 export function readPattern(raw: string, pattern: string): Span | null {
   const s = raw.trim().toUpperCase()
   const p = pattern.trim().toUpperCase()
@@ -44,7 +44,7 @@ export function readPattern(raw: string, pattern: string): Span | null {
     if (k in got) {
       if (!/\d/.test(s[i])) return null
       got[k as keyof typeof got] += s[i]
-    } else if (k !== "?" && k !== s[i]) return null
+    } else if (k !== "?" && k !== "X" && k !== s[i]) return null
   }
   if (got.Y.length !== 2 && got.Y.length !== 4) return null
   const y = fullYear(got.Y)
@@ -58,6 +58,8 @@ const PATTERNS = ["YYWW", "WWYY", "MMYY", "YYMM", "0MMYY", "DDDYY", "YYDDD", "YY
 const DATE_TEXT = new RegExp(`(?:${MONTHS.join("|")})[a-z]*\\.?\\s*(?:\\d{1,2},?\\s+)?\\d{4}|\\d{4}[/.-]\\d{1,2}(?:[/.-]\\d{1,2})?|\\d{1,2}[/.-](?:\\d{1,2}[/.-])?\\d{2,4}|\\d{1,2}-(?:${MONTHS.join("|")})[a-z]*-\\d{2,4}`, "gi")
 export const datesIn = (text: string) => text.match(DATE_TEXT) ?? []
 
+const lettersOf = (p: string) => p.replace(/[^A-Z?]/gi, "").toUpperCase()
+
 /**
  * Which date pattern a code range follows. Notices often spell out an example ("16919 represents June 18, 2019"),
  * so a pattern whose reading of both ends agrees with a date written in the notice wins over the model's guess.
@@ -65,7 +67,11 @@ export const datesIn = (text: string) => text.match(DATE_TEXT) ?? []
 export function settleFormat(r: Range, notice: string): Range {
   if (r.format === "date") return r
   if ([r.from, r.to].every((x) => x === null || readDate(x)) && rangeProblem(r)) return { ...r, format: "date" }
-  if (!r.from || !r.to) return r
+  if (!r.from || !r.to) {
+    // Same letters, only the dash or slash was left out: YYWW for 14-18
+    const near = rangeProblem(r) && PATTERNS.find((p) => lettersOf(p) === lettersOf(r.format) && !rangeProblem({ ...r, format: p }))
+    return near ? { ...r, format: near } : r
+  }
   const spelled = datesIn(notice).filter((d) => /[a-z]/i.test(d)).map(readDate).filter((x) => x !== null)
   const works = PATTERNS.filter((p) => !rangeProblem({ ...r, format: p }))
   const agrees = works.filter((p) => [r.from!, r.to!].every((x) => {
@@ -73,18 +79,29 @@ export function settleFormat(r: Range, notice: string): Range {
     return spelled.some((s) => s[0] <= v[0] && v[1] <= s[1])
   }))
   if (agrees.length) return agrees.includes(r.format) ? r : { ...r, format: agrees[0] }
-  return rangeProblem(r) && works.length === 1 ? { ...r, format: works[0] } : r
+  if (!rangeProblem(r)) return r
+  if (works.length === 1) return { ...r, format: works[0] }
+  const plain = { ...r, format: "number" }
+  return !works.length && !rangeProblem(plain) ? plain : r
 }
 
 const digits = (s: string) => s.replace(/\D/g, "")
+const tidy = (s: string) => s.toUpperCase().replace(/\s/g, "")
+const shape = (s: string) => s.replace(/\d/g, "0")
 
-export type Range = { from: string | null; to: string | null; format: string; first: number | null }
+export type Range = { from: string | null; to: string | null; format: string; first: number | null; below?: boolean }
 
 function readAs(raw: string, r: Range): Span | null {
-  const s = r.first ? raw.replace(/[\s-]/g, "").slice(0, r.first) : raw
-  if (r.format === "number") return digits(s) ? [+digits(s), +digits(s)] : null
-  if (r.format === "date") return readDate(s)
-  return readPattern(s, r.format)
+  if (r.format === "date") return readDate(raw)
+  if (r.format !== "number") return readPattern(r.first ? tidy(raw).slice(0, r.first) : raw, r.format)
+  const n = digits(r.first ? tidy(raw).slice(0, r.first) : raw)
+  return n ? [+n, +n] : null
+}
+
+/** "YA325*****" only fixes the first five characters. */
+export function settleLength(r: Range): Range {
+  const open = [r.from, r.to].map((x) => x?.match(/^(.+?)[*#]{2,}$/)?.[1])
+  return open[0] && open[1] && open[0].length === open[1].length ? { ...r, first: tidy(open[0]).length } : r
 }
 
 /** Why a range taken from a notice can't be used, or null when it reads correctly. */
@@ -99,14 +116,17 @@ export function rangeProblem(r: Range): string | null {
 }
 
 export function inRange(value: string, r: Range): Result | "unreadable" {
+  if (r.format === "number") {
+    // Letters must sit in the same places: K210JN is compared with K196JN, never with L001JN
+    const cut = (s: string) => (r.first ? tidy(s).slice(0, r.first) : tidy(s))
+    const ends = [r.from, r.to].filter((x) => x !== null).map(cut)
+    const v = cut(value)
+    if (!ends.some((e) => shape(e) === shape(v))) return ends.some((e) => e.length === v.length && /[A-Z]/.test(e) && /\d/.test(v)) ? "fail" : "unreadable"
+  }
   const v = readAs(value, r)
   if (!v) return "unreadable"
-  if (r.format === "number" && !r.first) {
-    const sizes = [r.from, r.to].filter((x) => x !== null).map((x) => digits(x).length)
-    if (!sizes.includes(digits(value).length)) return "unreadable"
-  }
   const low = r.from === null ? -Infinity : readAs(r.from, r)![0]
-  const high = r.to === null ? Infinity : readAs(r.to, r)![1]
+  const high = r.to === null ? Infinity : r.below ? readAs(r.to, r)![0] - 1 : readAs(r.to, r)![1]
   if (v[0] >= low && v[1] <= high) return "pass"
   if (v[1] < low || v[0] > high) return "fail"
   return "unclear"
@@ -118,11 +138,23 @@ const squash = (s: string) => tokens(s).join("")
 
 /** How well a label matches one listed value: 0 no, higher is closer. */
 export function textMatch(value: string, listed: string): number {
+  const both = listed.match(/^(.+?)\s*\((.+)\)$/)
+  if (both) return Math.max(textMatch(value, both[1]), textMatch(value, both[2]))
   const a = tokens(value)
   const b = tokens(listed)
   if (!a.length || !b.length) return 0
   if (a.join("") === b.join("")) return 100
   return b.every((t) => a.includes(t)) ? b.length : 0
+}
+
+/** "24", "2024" and "April", "4", "04" mean the same on a date dial or in a date code. */
+export function sameDate(value: string, listed: string, part: "date" | "dial_year" | "dial_month"): boolean {
+  if (part === "date") {
+    const [a, b] = [readDate(value), readDate(listed)]
+    return !!a && !!b && a[0] >= b[0] && a[1] <= b[1]
+  }
+  const read = (s: string) => part === "dial_year" ? digits(s).slice(-2) : String(MONTHS.indexOf(s.trim().slice(0, 3).toLowerCase()) + 1 || +digits(s) || "")
+  return !!read(value) && read(value) === read(listed)
 }
 
 /** Nearly the same characters, so probably a misread rather than a different product. */

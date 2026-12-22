@@ -1,6 +1,6 @@
 // Self-check for the code that decides: formats, ranges, label matching
 import assert from "node:assert"
-import { inRange, nearMiss, readDate, settleFormat, textMatch } from "../src/core/compare.ts"
+import { inRange, nearMiss, readDate, settleFormat, sameDate, settleLength, textMatch } from "../src/core/compare.ts"
 const range = (from, to, format, first = null) => ({ from, to, format, first })
 assert.equal(inRange("0830", range("0725", "1014", "YYWW")), "pass")
 assert.equal(inRange("1015", range("0725", "1014", "YYWW")), "fail")
@@ -17,4 +17,13 @@ assert.equal(settleFormat(range("25019", "03320", "number"), "25019 means Septem
 assert(textMatch("OP301 I07", "OP301") > 0)
 assert.equal(textMatch("HW162BP5", "HW162"), 0)
 assert(nearMiss("BM-l0", "BM-10"))
+assert.equal(inRange("B150Z", range("B100Z", "B199Z", "number")), "pass")
+assert.equal(inRange("C150Z", range("B100Z", "B199Z", "number")), "fail")
+assert.equal(inRange("07-14-21", range("06-XX-21", "09-XX-21", "MM-XX-YY")), "pass")
+assert.equal(inRange("QQ0500", { ...range(null, "QQ0500", "number"), below: true }), "fail")
+const wild = settleLength(range("ZB125*****", "ZB224*****", "number"))
+assert.equal(inRange("ZB13077777", wild), "pass")
+assert.equal(inRange("ZB30077777", wild), "fail")
+assert(sameDate("24", "2024", "dial_year") && sameDate("4", "April", "dial_month") && !sameDate("1", "December", "dial_month"))
+assert(sameDate("MAR21", "March 2021", "date"))
 console.log("core checks pass")

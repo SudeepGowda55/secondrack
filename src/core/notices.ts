@@ -38,13 +38,13 @@ const averageLength = docs.reduce((a, d) => a + d.length, 0) / docs.length
 const seenIn = new Map<string, number>()
 for (const d of docs) for (const t of d.counts.keys()) seenIn.set(t, (seenIn.get(t) ?? 0) + 1)
 
-/** Notices that name the brand and the kind of product, best first, dropping the long weak tail. */
+/** Best first, without the long weak tail. A known brand must be named; without one the kind of product must be. */
 export function search(query: string, product: string, brand: string | null, limit: number): Notice[] {
   const kind = words(product).map(stem)
   const terms = [...new Set([...kind, ...words(query).map(stem)])]
   const mustContain = brand && ` ${words(brand).join(" ")} `
   const ranked = docs
-    .filter((d) => (!mustContain || d.text.includes(mustContain)) && kind.some((k) => d.counts.has(k)))
+    .filter((d) => (mustContain ? d.text.includes(mustContain) : kind.some((k) => d.counts.has(k))))
     .map((d) => {
       let score = 0
       for (const t of terms) {

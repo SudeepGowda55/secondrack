@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
-import { ask, MODEL, user } from "./model.ts"
+import { ask, MODEL, READER, user } from "./model.ts"
 import { type Notice } from "./notices.ts"
-import { datesIn, type Range, rangeProblem, readDate, settleFormat } from "./compare.ts"
+import { datesIn, type Range, rangeProblem, readDate, settleFormat, settleLength } from "./compare.ts"
 
 export const FIELDS = ["name", "model", "lot", "serial", "date", "dial_year", "dial_month", "sku", "upc"] as const
 export type Field = (typeof FIELDS)[number]
@@ -34,7 +34,7 @@ field: name = product or version name. model = model, type or item number. lot =
 kind:
 - one_of: values lists every accepted value, copied exactly. Do not skip any.
 - starts_with: values lists accepted beginnings. If the notice gives a fixed first part and then a list, put the fixed part in stem.
-- range: from and to are copied exactly as the notice writes them, never reworded. Use null for an open end ("or earlier", "on or after").
+- range: from and to are copied exactly as the notice writes them, never reworded. Use null for an open end ("or earlier", "on or after", "below"). If every number starts with the same fixed part given separately, put it in stem.
 format, for ranges only:
 - "number" for plain counting numbers.
 - "date" for written dates such as "May 2019" or "3/1/2020".
@@ -94,7 +94,10 @@ const SCHEMA = {
 
 type Draft = { units: { product: string; checks: Partial<Check>[] }[]; where: Card["where"]; maker_decides: string | null }
 
-const EARLIER = /\b(or|and) (earlier|older|before|prior)\b|\b(before|prior to|older than|up to)\b/i
+const EARLIER = /\b(or|and) (earlier|older|before|prior)\b|\b(before|prior to|older than|up to|below|under|less than)\b/i
+// The notice says only some lots, serials or dates are included
+const LIMITED = /\b(serial|lot|batch|date code|date codes|manufactur\w+)( numbers?| dates?| codes?)?[^.]{0,60}?(between|begin|starting|start with|following|through|prior|before|on or after|or earlier|\bfrom \w+ \d{4}|: ?\w*\d{4})|\bonly\b[^.]{0,80}\b(date code|serial|lot|batch|manufactured)/i
+const BELOW = /\b(before|prior to|older than|below|under|less than)\W+$/i
 const LATER = /\b(or|and) (later|after|newer)\b/i
 
 /** Hold the model's reading against the notice. Whatever is not in the notice is thrown out and named. */
@@ -133,10 +136,15 @@ export function verify(draft: Draft, notice: Notice): Card {
       if ((from === to || !to) && EARLIER.test(quote)) [from, to] = [null, from ?? to]
       else if ((from === to || !from) && LATER.test(quote)) [from, to] = [from ?? to, null]
       if ([from, to].some((x) => x && !quote.includes(x))) return `from "${from}" or to "${to}" is not in its quote, copy them exactly`
-      const range = settleFormat({ from, to, format: c.format?.trim() || "number", first: c.first || null }, notice.description)
+      // "142AA followed by numbers below 0062239": compare whole serials
+      const lead = c.stem?.trim()
+      if (lead && inText(lead)) [from, to] = [from, to].map((x) => (x && !x.startsWith(lead) ? lead + x : x))
+      const below = !!to && BELOW.test(quote.slice(0, quote.lastIndexOf(to.slice(lead && to.startsWith(lead) ? lead.length : 0))))
+      const range = settleFormat(settleLength({ from, to, format: c.format?.trim() || "number", first: c.first || null, below }), notice.description)
       return rangeProblem(range) ?? { field: c.field!, kind: "range", quote, values: [], stem: null, ...range }
     }
     let stem = c.stem?.trim() || null
+    if (stem && !c.values?.length) [c.values, stem] = [[stem], null]
     const values = (c.values ?? []).map((v) => v.trim()).filter(Boolean).map((v) => {
       if (inText(v)) return v
       const known = stem ?? (v.match(/^[A-Z]+0*/)?.[0] || null)
@@ -149,7 +157,8 @@ export function verify(draft: Draft, notice: Notice): Card {
     const missing = values.find((v) => !inText(v))
     if (missing) return `"${missing}" is not in the notice`
     if (!inText(quote)) quote = cut([values[0]])
-    return { field: c.field!, kind: c.kind!, quote, values, stem, from: null, to: null, format: "text", first: null }
+    const field = c.field === "model" && /\bSKUs?\b/i.test(quote) && !/model/i.test(quote) ? "sku" : c.field!
+    return { field, kind: c.kind!, quote, values, stem, from: null, to: null, format: "text", first: null }
   }
 
   const units: Unit[] = []
@@ -163,21 +172,36 @@ export function verify(draft: Draft, notice: Notice): Card {
         rejected.push(`${u.product}, ${c.field}: ${check}`)
       } else byField.set(check.field, [...(byField.get(check.field) ?? []), check])
     }
+    // "Starts with 142AA, then below 0062239" is one range on whole serials
+    for (const [field, checks] of byField) {
+      const lead = checks.find((c) => c.kind === "starts_with" && c.values.length === 1 && !c.stem)?.values[0]
+      const range = checks.find((c) => c.kind === "range" && c.format === "number")
+      if (lead && range && checks.length === 2) {
+        const whole = (x: string | null) => (x && !x.startsWith(lead) ? lead + x : x)
+        byField.set(field, [{ ...range, from: whole(range.from), to: whole(range.to) }])
+      }
+    }
     // An item has one lot number, so two checks on the same field are alternatives, not both required
     let sets: Check[][] = [[]]
     for (const checks of byField.values()) sets = sets.flatMap((set) => checks.map((c) => [...set, c]))
     units.push(...sets.map((checks) => ({ product: u.product, checks, incomplete })))
   }
-  const same = (a: Check, b: Check) => a.field === b.field && a.values.join() === b.values.join() && a.from === b.from && a.to === b.to
-  for (const u of units)
-    if (u.checks.length && units.some((o) => o.checks.length > u.checks.length && u.checks.every((c) => o.checks.some((d) => same(c, d))))) {
-      u.incomplete = true
-      rejected.push(`${u.product}: one unit repeats another with fewer checks, so it would let items through. Drop it unless the notice recalls every one of them`)
-    }
+  // A unit that only sums up stricter units would let items through, so the stricter ones stand
+  const values = (c: Check) => (c.kind === "range" ? [`${c.from}|${c.to}`] : c.values)
+  const kept = units.filter((u) => {
+    const stricter = units.filter((o) => o.checks.length > u.checks.length && u.checks.every((c) => o.checks.some((d) => d.field === c.field && values(d).every((v) => values(c).includes(v)))))
+    return !u.checks.length || !u.checks.every((c) => values(c).every((v) => stricter.some((o) => o.checks.some((d) => d.field === c.field && values(d).includes(v)))))
+  })
+  if (LIMITED.test(notice.description))
+    for (const u of kept)
+      if (!u.incomplete && !u.checks.some((c) => !["name", "model"].includes(c.field))) {
+        u.incomplete = true
+        rejected.push(`${u.product}: the notice limits the recall by a number or date on the item, but this unit has no such check`)
+      }
   const maker = draft.maker_decides
   if (maker && !inText(maker)) rejected.push(`maker_decides is not word for word in the notice: "${maker}"`)
   return {
-    units,
+    units: kept,
     where: (draft.where ?? []).filter((w) => inText(w.quote)).map((w) => ({ field: w.field, quote: w.quote.trim() })),
     makerDecides: maker && inText(maker) ? maker.trim() : maker ? "unreadable" : null,
     rejected,
@@ -187,7 +211,7 @@ export function verify(draft: Draft, notice: Notice): Card {
 const memory = new Map<string, Promise<Card>>()
 const DIR = process.env.CARD_DIR
 
-/** Read a notice once. If the check throws something out, the model gets the reasons and one more try. */
+/** Read a notice once. The quick model goes first. If the checks refuse its card, a reasoning model reads again with the reasons. */
 export function readNotice(notice: Notice): Promise<Card> {
   let card = memory.get(notice.number)
   if (!card) {
@@ -199,16 +223,16 @@ export function readNotice(notice: Notice): Promise<Card> {
 }
 
 async function read(notice: Notice): Promise<Card> {
-  const file = DIR && `${DIR}/${notice.number}.${MODEL.replace(/\W/g, "_")}.json`
+  const file = DIR && `${DIR}/${notice.number}.json`
   if (file && existsSync(file)) return JSON.parse(readFileSync(file, "utf8"))
   const question = `Title: ${notice.title}\n\nNotice: ${notice.description.slice(0, 6000)}`
-  let card = verify(await ask<Draft>(SYSTEM, [user(question)], "label_checks", SCHEMA, 3000), notice)
+  const first = await ask<Draft>(SYSTEM, [user(question)], "label_checks", SCHEMA, 3000, MODEL).catch(() => null)
+  let card: Card = first ? verify(first, notice) : { units: [], where: [], makerDecides: null, rejected: ["the answer was not valid JSON"] }
   if (card.rejected.length) {
-    const again = verify(
-      await ask<Draft>(SYSTEM, [user(`${question}\n\nAn earlier reading was refused by a checker for these reasons:\n- ${card.rejected.join("\n- ")}\nRead the notice again and avoid them.`)], "label_checks", SCHEMA, 3000),
-      notice,
-    )
-    if (again.rejected.length <= card.rejected.length) card = again
+    const reasons = `${question}\n\nAn earlier reading was refused by a checker for these reasons:\n- ${card.rejected.slice(0, 6).join("\n- ")}\nRead the notice again and avoid them.`
+    // If the second reader fails too, the first card stays and its gaps lead to "can't tell"
+    const again = await ask<Draft>(SYSTEM, [user(reasons)], "label_checks", SCHEMA, 6000, READER).then((d) => verify(d, notice)).catch(() => null)
+    if (again && again.rejected.length <= card.rejected.length) card = again
   }
   if (file) {
     mkdirSync(DIR, { recursive: true })
