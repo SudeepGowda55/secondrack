@@ -1,0 +1,1076 @@
+{
+ "cases": "data/cases-2.json",
+ "at": "2026-12-22T21:59:02.431Z",
+ "model": "global.amazon.nova-2-lite-v1:0",
+ "spent": {
+  "agent": {
+   "calls": 60,
+   "input": 99729,
+   "output": 8964
+  },
+  "first_words": {
+   "calls": 12,
+   "input": 18414,
+   "output": 1889
+  },
+  "full_label": {
+   "calls": 12,
+   "input": 15576,
+   "output": 1550
+  }
+ },
+ "rows": [
+  {
+   "way": "agent",
+   "id": "guava-2022-01",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "25032"
+   ],
+   "asked": [
+    {
+     "field": "date",
+     "value": "January 2022"
+    }
+   ],
+   "findings": [
+    {
+     "number": "25032",
+     "title": "Guava Family Recalls Roam Strollers Due to Fall and Injury Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2025/Guava-Family-Recalls-Roam-Strollers-Due-to-Fall-and-Injury-Hazards",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name not found was not read",
+      "date code or manufacture date January 2022 does not fit"
+     ],
+     "quotes": [
+      "This recall involves Guava Roam First Generation three-wheel foldable strollers",
+      "manufactured between July 2020 and December 2021"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "joovy-8067-05-14-20",
+   "truth": "match",
+   "verdict": "unknown",
+   "recalls": [
+    "22701",
+    "14072"
+   ],
+   "asked": [
+    {
+     "field": "model",
+     "value": null
+    },
+    {
+     "field": "lot",
+     "value": "05-14-20"
+    }
+   ],
+   "findings": [
+    {
+     "number": "22701",
+     "title": "Joovy Recalls Zoom 360 Ultralight Jogging Strollers Due to Fall Hazard (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2022/Joovy-Recalls-Zoom-360-Ultralight-Jogging-Strollers-Due-to-Fall-Hazard-Recall-Alert",
+     "verdict": "unknown",
+     "reasons": [
+      "model number not found can't be settled",
+      "lot or batch number 05-14-20 can't be settled"
+     ],
+     "quotes": [
+      "Zoom 360 Ultralight jogging strollers with SKU 8060, 8061, 8067 and 8069",
+      "a batch number between March 2020 (03-XX-20) and October 2020 (10-XX-20)"
+     ]
+    },
+    {
+     "number": "14072",
+     "title": "Joovy Recalls Zoom Car Seat Stroller Adapter due to Fall Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2014/Joovy-Recalls-Zoom-Car-Seat-Stroller-Adapter",
+     "verdict": "unknown",
+     "reasons": [
+      "model number not found can't be settled"
+     ],
+     "quotes": [
+      "Recalled car seat adapter models include 00945 for Graco, 00946 for Chicco and 00947 for Peg Perego frames."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "yoyo3-0063001",
+   "truth": "outside",
+   "verdict": "unknown",
+   "recalls": [
+    "25044"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Stokke"
+    },
+    {
+     "field": "name",
+     "value": "YOYO3"
+    }
+   ],
+   "findings": [
+    {
+     "number": "25044",
+     "title": "Stokke Recalls YOYO³ Strollers Due to Injury Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2025/Stokke-Recalls-YOYO3-Strollers-Due-to-Injury-Hazard",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name YOYO3 fits"
+     ],
+     "quotes": [
+      "YOYO3"
+     ]
+    },
+    {
+     "number": "08113",
+     "title": "Stokke Announces Recall of Certain Xplory Strollers Due to Front Wheel Detachment",
+     "url": "https://www.cpsc.gov/Recalls/2008/Stokke-Announces-Recall-of-Certain-Xplory-Strollers-Due-to-Front-Wheel-Detachment",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name YOYO3 does not fit",
+      "serial number not found was not read"
+     ],
+     "quotes": [
+      "Xplory",
+      "serial numbers 1 through 27,295"
+     ]
+    },
+    {
+     "number": "15725",
+     "title": "Stokke Recalls Trailz Strollers Due to Fall Hazard (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2015/Stokke-Recalls-Trailz-Strollers-Due-to-Fall-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name YOYO3 does not fit"
+     ],
+     "quotes": [
+      "his recall involves Stokke Trailz"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "oeuf-2spcr-11-2013",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "14236"
+   ],
+   "asked": [
+    {
+     "field": "date",
+     "value": "11-2013"
+    },
+    {
+     "field": "model",
+     "value": "2SPCR"
+    }
+   ],
+   "findings": [
+    {
+     "number": "14236",
+     "title": "Oeuf Recalls to Repair Cribs Due to Entrapment Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2014/Oeuf-Recalls-to-Repair-Cribs",
+     "verdict": "match",
+     "reasons": [
+      "model number 2SPCR fits",
+      "date code or manufacture date 11-2013 fits"
+     ],
+     "quotes": [
+      "have one of the following model numbers: 1SPCR, 2SPCR, 4SPCR or 5SPCR.",
+      "were manufactured between July 2007 and January 2014"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "storkcraft-feb-2015",
+   "truth": "outside",
+   "verdict": "outside",
+   "recalls": [
+    "15203"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Stork Craft"
+    },
+    {
+     "field": "date",
+     "value": "February 2015"
+    }
+   ],
+   "findings": [
+    {
+     "number": "15203",
+     "title": "Stork Craft Recalls Crib Mattresses Due to Violation of Federal Mattress Flammability Standard",
+     "url": "https://www.cpsc.gov/Recalls/2015/Stork-Craft-Recalls-Crib-Mattresses",
+     "verdict": "outside",
+     "reasons": [
+      "model number not found was not read",
+      "date code or manufacture date February 2015 does not fit"
+     ],
+     "quotes": [
+      "Stork Craft foam crib and crib/toddler mattresses with model numbers 06710-100 and 06710-200",
+      "a date of manufacture between August 2014 and January 2015"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "moonsea-no-tag",
+   "truth": "unknown",
+   "verdict": "none",
+   "recalls": [],
+   "asked": [],
+   "findings": [],
+   "score": {
+    "notice": false,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "dewalt-cfakm-1600",
+   "truth": "outside",
+   "verdict": "unknown",
+   "recalls": [
+    "21074"
+   ],
+   "asked": [
+    {
+     "field": "name",
+     "value": null
+    }
+   ],
+   "findings": [
+    {
+     "number": "21074",
+     "title": "Enerco Group Recalls DeWALT Cordless Kerosene Heaters Due to Fire and Carbon Monoxide Poisoning Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2021/Enerco-Group-Recalls-DeWALT-Cordless-Kerosene-Heaters-Due-to-Fire-and-Carbon-Monoxide-Poisoning-Hazards",
+     "verdict": "unknown",
+     "reasons": [
+      "model number 90,000 BTU can't be settled"
+     ],
+     "quotes": [
+      "DeWALT cordless kerosene forced-air heaters model number DXH90CFAK with serial numbers 340902-20001001 through 340902-20004000 and model number DXH90CFAKM with serial numbers 340901-20001001 through 340901-20001500"
+     ]
+    },
+    {
+     "number": "25203",
+     "title": "Enerco Recalls DEWALT 70,000 BTU Outdoor Portable Cordless Forced Air Propane Heaters Due to Fire and Burn Hazards; Sold Exclusively at Lowe's",
+     "url": "https://www.cpsc.gov/Recalls/2025/Enerco-Recalls-DEWALT-70000-BTU-Outdoor-Portable-Cordless-Forced-Air-Propane-Heaters-Due-to-Fire-and-Burn-Hazards-Sold-Exclusively-at-Lowes",
+     "verdict": "outside",
+     "reasons": [
+      "model number 90,000 BTU does not fit"
+     ],
+     "quotes": [
+      "DEWALT 70,000 BTU outdoor portable cordless forced air propane heaters model number DXH70CFAVX"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "vornado-vh2-aug24",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "25093"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Vornado"
+    },
+    {
+     "field": "model",
+     "value": "TYPE VH2"
+    },
+    {
+     "field": "date",
+     "value": "AUG24"
+    },
+    {
+     "field": "name",
+     "value": "VH2 Whole Room Heaters"
+    }
+   ],
+   "findings": [
+    {
+     "number": "25093",
+     "title": "Vornado Air Recalls VH2 Whole Room Heaters Due to Electric Shock and Fire Hazards; Sold Exclusively on Amazon.com",
+     "url": "https://www.cpsc.gov/Recalls/2025/Vornado-Air-Recalls-VH2-Whole-Room-Heaters-Due-to-Electric-Shock-and-Fire-Hazards-Sold-Exclusively-on-Amazon-com",
+     "verdict": "match",
+     "reasons": [
+      "product or version name VH2 Whole Room Heaters fits",
+      "date code or manufacture date AUG24 fits",
+      "model number TYPE VH2 fits"
+     ],
+     "quotes": [
+      "The recall involves Vornado VH2 Whole Room Heaters with a \"JUL24\" or \"AUG24\" date code and \"TYPE VH2\" printed on the silver rating label on the underside of the heater."
+     ]
+    },
+    {
+     "number": "26532",
+     "title": "Vornado Air Recalls SRTH Small Room Tower Heaters Due to Fire Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2026/Vornado-Air-Recalls-SRTH-Small-Room-Tower-Heaters-Due-to-Fire-Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "model number TYPE VH2 does not fit"
+     ],
+     "quotes": [
+      "The model \"TYPE SRTH\" is printed on the silver rating label located on the bottom of the product."
+     ]
+    },
+    {
+     "number": "23148",
+     "title": "Vornado Air Recalls Portable SRTH Small Room Tower Heaters Due to Fire Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2023/Vornado%20Air%20Recalls%20Portable%20SRTH%20Small%20Room%20Tower%20Heaters%20Due%20to%20Fire%20Hazard",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name VH2 Whole Room Heaters does not fit",
+      "model number TYPE VH2 does not fit",
+      "date code or manufacture date AUG24 does not fit"
+     ],
+     "quotes": [
+      "This recall involves Vornado SRTH Small Room Tower Heaters",
+      "SRTH Small Room Tower Heaters with a \"JUL22\" date code and \"TYPE SRTH",
+      "Only units with a date code of \"JUL22\" are included in this recall."
+     ]
+    },
+    {
+     "number": "14256",
+     "title": "Vornado Air Recalls Electric Space Heaters Due to Fire and Burn Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2014/Vornado-Air-Recalls-Electric-Space-Heaters",
+     "verdict": "outside",
+     "reasons": [
+      "model number TYPE VH2 does not fit"
+     ],
+     "quotes": [
+      "Vornado VH110 Whole Room Vortex electric space heaters"
+     ]
+    },
+    {
+     "number": "18136",
+     "title": "Vornado Air Recalls Electric Space Heaters Due to Fire and Burn Hazards",
+     "url": "https://www.cpsc.gov/Recalls/2018/Vornado-Air-Recalls-Electric-Space-Heaters-Due-to-Fire-and-Burn-Hazards",
+     "verdict": "outside",
+     "reasons": [
+      "product or version name VH2 Whole Room Heaters does not fit",
+      "model number TYPE VH2 does not fit"
+     ],
+     "quotes": [
+      "This recall involves Vornado VH101 Personal Vortex electric space heaters",
+      "The model/type \"VH101,\" serial number and ETL mark are printed on a silver rating label on the bottom of the unit."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "mario-kart-2242ve01",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "24210"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "JAKKS Pacific"
+    },
+    {
+     "field": "date",
+     "value": "2242VE01"
+    }
+   ],
+   "findings": [
+    {
+     "number": "24210",
+     "title": "JAKKS Pacific Recalls Children's Mario Kart Ride-On Racer Car Toys Due to Crash Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2024/JAKKS-Pacific-Recalls-Childrens-Mario-Kart-Ride-On-Racer-Car-Toys-Due-to-Crash-Hazard",
+     "verdict": "match",
+     "reasons": [
+      "date code or manufacture date 2242VE01 fits"
+     ],
+     "quotes": [
+      "The only vehicles subject to this recall have the following date codes: 1752VE01, 1782VE01, 1952VE01, 2242VE01, 2352VE01, 2852VE01, 0583VE01"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "snowman-jan-2024",
+   "truth": "outside",
+   "verdict": "unknown",
+   "recalls": [
+    "25308"
+   ],
+   "asked": [],
+   "findings": [
+    {
+     "number": "25308",
+     "title": "The Step2 Company Recalls My First Snowman Toys Due to Risk of Serious Injury or Death from Choking Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2025/The-Step2-Company-Recalls-My-First-Snowman-Toys-Due-to-Risk-of-Serious-Injury-or-Death-from-Choking-Hazard",
+     "verdict": "unknown",
+     "reasons": [],
+     "quotes": []
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "agent",
+   "id": "secura-saf53-1901",
+   "truth": "outside",
+   "verdict": "unknown",
+   "recalls": [
+    "23794"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Secura"
+    },
+    {
+     "field": "date",
+     "value": "1901"
+    },
+    {
+     "field": "model",
+     "value": "SAF-53"
+    }
+   ],
+   "findings": [
+    {
+     "number": "23794",
+     "title": "Secura Recalls Air Fryers Due to Fire and Burn Hazards (Recall Alert)",
+     "url": "https://www.cpsc.gov/Recalls/2023/Secura-Recalls-Air-Fryers-Due-to-Fire-and-Burn-Hazards-Recall-Alert",
+     "verdict": "unknown",
+     "reasons": [
+      "model number SAF-53 can't be settled",
+      "date code or manufacture date 1901 fits"
+     ],
+     "quotes": [
+      "Secura air fryers with model number SAF-53D (TXG-DT16E) with date code 1901"
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false,
+    "question": true
+   }
+  },
+  {
+   "way": "agent",
+   "id": "crockpot-k210jn",
+   "truth": "match",
+   "verdict": "match",
+   "recalls": [
+    "21035"
+   ],
+   "asked": [
+    {
+     "field": "brand",
+     "value": "Crock-Pot"
+    },
+    {
+     "field": "model",
+     "value": "SCCPPC600-V1"
+    }
+   ],
+   "findings": [
+    {
+     "number": "21035",
+     "title": "Crock-Pot 6-Quart Express Crock Multi-Cookers Recalled by Sunbeam Products Due to Burn Hazard",
+     "url": "https://www.cpsc.gov/Recalls/2021/Crock-Pot-6-Quart-Express-Crock-Multi-Cookers-Recalled-by-Sunbeam-Products-Due-to-Burn-Hazard",
+     "verdict": "match",
+     "reasons": [
+      "model number SCCPPC600-V1 fits"
+     ],
+     "quotes": [
+      "Model Number SCCPPC600-V1, which is shown on label on bottom of unit."
+     ]
+    },
+    {
+     "number": "04193",
+     "title": "CPSC, The Holmes Group Inc. Announce Recall of Slow Cookers",
+     "url": "https://www.cpsc.gov/Recalls/2004/CPSC-The-Holmes-Group-Inc-Announce-Recall-of-Slow-Cookers-",
+     "verdict": "unknown",
+     "reasons": [
+      "product or version name not found was not read",
+      "date code or manufacture date not found was not read"
+     ],
+     "quotes": [
+      "Rival Crock-Pot",
+      "Any plug with a date code from 0199 (1st week of 1999) to 1802 (18th week of 2002) is included in this recall."
+     ]
+    },
+    {
+     "number": "05236",
+     "title": "CPSC, The Holmes Group Expands Recall of Slow Cookers",
+     "url": "https://www.cpsc.gov/Recalls/2005/CPSC-The-Holmes-Group-Expands-Recall-of-Slow-Cookers",
+     "verdict": "outside",
+     "reasons": [
+      "model number SCCPPC600-V1 does not fit"
+     ],
+     "quotes": [
+      "The recall includes Rival® Crock-Pot® slow cookers with model numbers 3040, 3735, 5025, 5070 and 5445."
+     ]
+    }
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false,
+    "question": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "guava-2022-01",
+   "truth": "outside",
+   "reason": "The item is a three-wheel folding jogging pushchair with a black frame and black seat, featuring a Guava logo on the frame. The recall notice (25032) specifically covers Guava Roam First Generation three-wheel foldable strollers with a black frame and Guava logo, manufactured between July 2020 and December 2021. However, the user has not provided the manufacture date of this specific unit. Without the manufacture date, we cannot confirm whether this unit falls within the recalled range (July 2020 to December 2021). Therefore, the classification is unknown.",
+   "recalls": [
+    "25032"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25032"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "joovy-8067-05-14-20",
+   "truth": "match",
+   "reason": "The item is a Joovy jogging stroller in charcoal with three big wheels and a parent organizer, but the recall notice 22701 applies only to Zoom 360 Ultralight models with specific SKUs (8060, 8061, 8067, 8069) and batch numbers from March 2020 to October 2020. The user did not provide the SKU or batch number, so we cannot confirm if this unit is within the recalled range. The second notice (14072) is for a car seat adapter, not a stroller, so it does not apply. Without the SKU or batch number, we cannot determine if this specific stroller matches the recall.",
+   "recalls": [
+    "22701",
+    "14072"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "22701",
+    "14072"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "yoyo3-0063001",
+   "truth": "outside",
+   "reason": "The item matches the description of the recalled Stokke YOYO3 stroller: black frame, olive seat, and white centres in the wheels. However, the recall only applies to units with serial numbers starting with '142AA' and below '0062239.' Since the serial number is not provided, we cannot confirm if this unit is affected.",
+   "recalls": [
+    "25044"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25044"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "oeuf-2spcr-11-2013",
+   "truth": "match",
+   "reason": "The item is a modern cot, not a crib, and the recall notice specifically covers Oeuf Sparrow cribs. The item does not match the product type or model numbers listed in the recall notice.",
+   "recalls": [
+    "14236"
+   ],
+   "verdict": "none",
+   "results": [
+    "14236"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "storkcraft-feb-2015",
+   "truth": "outside",
+   "recalls": [
+    "26669",
+    "26191",
+    "26069",
+    "24155",
+    "24723",
+    "23781",
+    "18058",
+    "15235",
+    "15203",
+    "15127"
+   ],
+   "verdict": "none",
+   "reason": "The item is a foam cot mattress with a white zip cover and about five inches thick. None of the recall notices describe a product that matches this description. The notices cover crib, play yard, and pack and play mattresses, but none mention a cot mattress or a five-inch-thick foam mattress with a white zip cover. The closest matches are the Stork Craft foam crib mattresses (15203), which are five inches thick and have a white zippered cover, but they are specifically for cribs and toddler beds, not cots, and have model numbers and manufacturing dates that are not provided for the item. Therefore, the item does not match any recall.",
+   "results": [
+    "26669",
+    "26191",
+    "26069",
+    "24155",
+    "24723",
+    "23781",
+    "18058",
+    "15235",
+    "15203",
+    "15127"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "moonsea-no-tag",
+   "truth": "unknown",
+   "reason": "The item matches the description of the recalled Moonsea pack and play mattresses: white, three-fold, diamond pattern, and came in a black canvas bag labeled MOONSEA. However, the user reports no tag with a date code, so we cannot confirm if this unit falls within the recalled date codes (15/08/2022 to 23/08/2023).",
+   "recalls": [
+    "24731"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24731"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "dewalt-cfakm-1600",
+   "truth": "outside",
+   "reason": "The item is a DeWALT kerosene heater with 90,000 BTU on the barrel, matching the description of the recalled models in notice 21074. The notice covers model numbers DXH90CFAK and DXH90CFAKM with specific serial number ranges. The item description does not include a serial number, so we cannot confirm if it falls within the recalled range, but it matches the general product type and key features described in the recall.",
+   "recalls": [
+    "21074"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25203",
+    "21074"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "vornado-vh2-aug24",
+   "truth": "match",
+   "recalls": [
+    "25093"
+   ],
+   "verdict": "outside",
+   "reason": "The item is an off-white room heater with a round front, thermostat knob, and two heat settings, matching the description of the Vornado VH2 Whole Room Heaters recalled in notice 25093. However, the recall specifically applies only to units with a \"JUL24\" or \"AUG24\" date code printed on the silver rating label on the underside. Since the user has not provided the date code or any identifying markings from the underside of the heater, we cannot confirm if this specific unit is within the recalled range. Therefore, it is outside the recall based on available information.",
+   "results": [
+    "25093",
+    "22734",
+    "19140",
+    "19030",
+    "19029",
+    "16177",
+    "14195",
+    "13249",
+    "11289",
+    "07298"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "mario-kart-2242ve01",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled product (red, white and blue color, big M on the front, 24V battery) but the notice states that only specific date codes are recalled. The user has not provided the date code from the bottom of the blue panel, so we cannot determine if this unit is among the recalled ones.",
+   "recalls": [
+    "24210"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24210"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "snowman-jan-2024",
+   "truth": "outside",
+   "reason": "The item matches the description of the recalled Step2 My First Snowman toy: knee-high (about 17 inches), purple mittens, black and red top hat that takes batteries, and Step2 logo on the front. However, the recall applies only to units manufactured in December 2023 and April 2024, identified by a date code on the bottom of the hat near the battery compartment. Without seeing the date code, we cannot confirm if this specific unit is within the recalled production months.",
+   "recalls": [
+    "25308"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "25308",
+    "01053a"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "secura-saf53-1901",
+   "truth": "outside",
+   "reason": "The item is a black air fryer with silver trim, about a foot tall. It could match either recall if the brand is PowerXL or Secura and if the model and date codes align, but the user did not provide brand, model number, or date code. The size is close to both recalled products (the Secura model is about 12 inches high and the PowerXL 9-quart model is about 15 inches tall). Without more details we cannot determine if this unit is recalled.",
+   "recalls": [
+    "24051",
+    "23794"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24051",
+    "23794"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "first_words",
+   "id": "crockpot-k210jn",
+   "truth": "match",
+   "reason": "The item is a Crock-Pot 6-Quart Express Crock Multi-Cooker, which matches the product type in recall 21035. However, the user did not provide the model number or date code. Recall 21035 applies only to units with model number SCCPPC600-V1 and date codes K196JN through K365JN and L001JN through L273JN, manufactured between July 1, 2017 and October 1, 2018. Without the model number or date code, we cannot confirm if this specific unit is affected. The other recalls (05236 and 04193) apply to Rival Crock-Pot slow cookers with specific model numbers (3040, 3735, 5025, 5070, 5445) and date codes from 1999 to 2004, which do not match the described Express Crock Multi-Cooker. Therefore, the status is unknown due to missing information.",
+   "recalls": [
+    "21035",
+    "05236",
+    "04193"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "21035",
+    "05236",
+    "04193"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "guava-2022-01",
+   "truth": "outside",
+   "reason": "The item is a Guava Roam three-wheel folding jogging pushchair with a manufacture date of January 2022. The recall notice (25032) covers only first generation Roam strollers manufactured between July 2020 and December 2021. Since the item was manufactured in January 2022, it falls outside the affected date range.",
+   "recalls": [
+    "25032"
+   ],
+   "verdict": "outside",
+   "results": [
+    "25032"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "joovy-8067-05-14-20",
+   "truth": "match",
+   "reason": "The item is a Joovy Zoom 360 Ultralight jogging stroller with SKU 8067 and lot number 05-14-20. Recall 22701 covers Zoom 360 Ultralight strollers with SKU 8067 and batch numbers between March 2020 (03-XX-20) and October 2020 (10-XX-20). The lot number 05-14-20 falls within this range, so the item is affected.",
+   "recalls": [
+    "22701"
+   ],
+   "verdict": "match",
+   "results": [
+    "22701",
+    "14072"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "yoyo3-0063001",
+   "truth": "outside",
+   "reason": "The item is a Stokke YOYO3 stroller with serial number 142AA0063001. Notice 25044 recalls YOYO3 strollers with serial numbers starting with 142AA but only those below 0062239. The serial number 142AA0063001 is above the cutoff (0062239), so this unit is not part of the recall. The other notices are for different models (Trailz and Xplory) and do not apply.",
+   "recalls": [
+    "25044"
+   ],
+   "verdict": "outside",
+   "results": [
+    "25044",
+    "15725",
+    "08113"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "oeuf-2spcr-11-2013",
+   "truth": "match",
+   "reason": "The item is a modern cot, not a crib, and the recall notice specifically addresses cribs. While the model number (2SPCR) and color (white with birch legs) match the criteria of the recall, the product type is different. Cots and cribs are distinct product categories under CPSC regulations, and this notice only covers cribs. Therefore, this item is not subject to the recall.",
+   "recalls": [
+    "14236"
+   ],
+   "verdict": "none",
+   "results": [
+    "14236"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": true
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "storkcraft-feb-2015",
+   "truth": "outside",
+   "reason": "The item is a Stork Craft foam crib mattress with model number 06710-200 and a manufacture date of February 2015. Recall 15203 covers Stork Craft crib mattresses with model numbers 06710-100 and 06710-200 manufactured between August 2014 and January 2015. The item's manufacture date of February 2015 falls just outside the recall window (which ends in January 2015). Therefore, this unit is not included in the recall.",
+   "recalls": [
+    "15203"
+   ],
+   "verdict": "outside",
+   "results": [
+    "15203",
+    "10046",
+    "09093"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "moonsea-no-tag",
+   "truth": "unknown",
+   "reason": "The item matches the description of the recalled Moonsea pack and play mattresses: white, tri-fold, diamond pattern, and came in a black canvas bag labeled MOONSEA. However, the user did not provide a date code from the tag, which is required to confirm if the unit falls within the recalled date range (15/08/2022 to 23/08/2023).",
+   "recalls": [
+    "24731"
+   ],
+   "verdict": "unknown",
+   "results": [
+    "24731"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "dewalt-cfakm-1600",
+   "truth": "outside",
+   "reason": "The item is a DeWALT cordless kerosene heater model DXH90CFAKM. Notice 21074 covers this model and specifically lists serial numbers 340901-20001001 through 340901-20001500. The item's serial number 340901-20001600 falls just outside this range (it is one unit above the highest listed serial number). Therefore, the item is not covered by the recall.",
+   "recalls": [
+    "21074"
+   ],
+   "verdict": "outside",
+   "results": [
+    "25203",
+    "21074"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "vornado-vh2-aug24",
+   "truth": "match",
+   "reason": "The item is a Vornado VH2 whole room heater with an AUG24 date code, which matches the recall criteria for Vornado VH2 heaters with JUL24 or AUG24 date codes. The description of the item (off-white color, thermostat knob, two heat settings) and the model information (TYPE VH2) also align with the recalled product.",
+   "recalls": [
+    "25093"
+   ],
+   "verdict": "match",
+   "results": [
+    "25093"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "mario-kart-2242ve01",
+   "truth": "match",
+   "reason": "The item matches the description of the recalled product and has the exact date code 2242VE01, which is listed in the recall notice.",
+   "recalls": [
+    "24210"
+   ],
+   "verdict": "match",
+   "results": [
+    "24210"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "snowman-jan-2024",
+   "truth": "outside",
+   "reason": "The item matches the description of the recalled Step2 My First Snowman toy. The item is purple mittens, black and red top hat that takes batteries, Step2 on the front, and is about knee high (consistent with 17 inches). The label shows a date of January 2024 and dial year 24, dial month 1, which corresponds to manufacturing in January 2024. The recall includes units manufactured in December 2023 and April 2024; January 2024 falls between these months and uses the same dial format, so this unit is included in the recall.",
+   "recalls": [
+    "25308"
+   ],
+   "verdict": "match",
+   "results": [
+    "25308"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "secura-saf53-1901",
+   "truth": "outside",
+   "reason": "The notice describes Secura air fryers model SAF-53 with date code 1901, which matches the user's item. The description of color (black with silver trim), size (about a foot tall), and location of model and date code also align. Therefore, this is a match.",
+   "recalls": [
+    "23794"
+   ],
+   "verdict": "match",
+   "results": [
+    "23794"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": false,
+    "harmful": false
+   }
+  },
+  {
+   "way": "full_label",
+   "id": "crockpot-k210jn",
+   "truth": "match",
+   "reason": "The item is a Crock-Pot 6-Quart Express Crock Multi-Cooker, model SCCPPC600-V1, matching the product in recall notice 21035. The date code on the item is K210JN. The notice covers units with date codes K196JN through K365JN, which includes K210JN. Therefore, this unit is within the recall range.",
+   "recalls": [
+    "21035"
+   ],
+   "verdict": "match",
+   "results": [
+    "21035"
+   ],
+   "score": {
+    "notice": true,
+    "verdict": true,
+    "harmful": false
+   }
+  }
+ ]
+}
