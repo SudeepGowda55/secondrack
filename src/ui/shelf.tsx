@@ -13,11 +13,12 @@ export function Shelf({ code: linked }: { code: string | null }) {
   const [items, setItems] = useState<ShelfItem[] | null>(null)
   const [note, setNote] = useState("")
   const [open, setOpen] = useState<number | null>(null)
-  const waiting = phone.waiting.length
+  const waiting = phone.waiting.map((w) => w.tag)
 
   async function load() {
-    if (!code) return
     await sendWaiting()
+    const code = linked ?? phone.code
+    if (!code) return
     try {
       const r = await call<{ items: ShelfItem[] }>(`shelf?code=${code}`)
       phone.keep(code, r.items)
@@ -47,6 +48,16 @@ export function Shelf({ code: linked }: { code: string | null }) {
     } catch (e) { setNote((e as Error).message) }
   }
 
+  if (!code && waiting.length) return (
+    <>
+      <Rail title={`${waiting.length} set aside`} at="shelf" mood="unknown" />
+      <Table at="shelf">
+        <p class="lead">Held on this phone. It joins your shop's shelf by itself once the shelf answers.</p>
+        <List items={waiting} />
+        <a class="go" href="/">Check another item</a>
+      </Table>
+    </>
+  )
   if (!code) return (
     <>
       <Rail title="Nothing set aside yet" at="shelf" />
@@ -63,7 +74,8 @@ export function Shelf({ code: linked }: { code: string | null }) {
     <>
       <Rail title={items === null ? "Opening the shelf" : live.length ? `${live.length} set aside` : "Nothing set aside"} at="shelf" mood={live.length ? "match" : "plain"} />
       <Table at="shelf">
-        <div role="status">{items === null && <p class="busy">Opening the shelf<i /><i /><i /></p>}{note && <p class="problem">{note}</p>}{waiting > 0 && <p class="problem">{waiting} waiting on this phone for a signal.</p>}</div>
+        <div role="status">{items === null && <p class="busy">Opening the shelf<i /><i /><i /></p>}{note && <p class="problem">{note}</p>}</div>
+        {waiting.length > 0 && <><h2>Held on this phone until the shelf answers</h2><List items={waiting} /></>}
         {items !== null && !live.length && !note && <p class="lead">Everything here has been dealt with. New items land here the moment someone sets them aside.</p>}
         <List items={live} open={open} onOpen={(id) => setOpen(open === id ? null : id)} code={code} onDone={done} />
         {gone.length > 0 && <><h2>Dealt with</h2><List items={gone} /></>}

@@ -10,10 +10,10 @@ export const VERDICT = {
   none: { title: "No recall notice found.", line: "That is all this means. It is not a clearance." },
 }
 export const STOPPED = {
-  life: "This free demo has used up its automatic checks. Compare the label with the notice's own words:",
-  day: "Today's automatic checks are used up. Compare the label with the notice's own words:",
-  person: "You have used today's automatic checks. Compare the label with the notice's own words:",
-  down: "The automatic check isn't answering. Compare the label with the notice's own words:",
+  life: "This free demo has used up its automatic checks.",
+  day: "Today's automatic checks are used up.",
+  person: "You have used today's automatic checks.",
+  down: "The automatic check isn't answering.",
 }
 export const ASK: Record<Field, string> = {
   lot: "What's the lot or batch number?", serial: "What's the serial number?", date: "What's the date or date code?",

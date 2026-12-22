@@ -42,7 +42,9 @@ export function step(number: string, says: string, facts: Fact[]): Promise<StepR
   return call("step", { number, says, facts })
 }
 
-type Waiting = { number: string; says: string; facts: Fact[]; item: string; by: string }
+type Entry = { number: string; says: string; facts: Fact[]; item: string; by: string }
+/** `tag` is what the volunteer already printed, so the shelf page can show it before the server has it. */
+type Waiting = Entry & { tag: ShelfItem }
 const read = <T,>(key: string, other: T): T => { try { return JSON.parse(localStorage.getItem(key) ?? "") as T } catch { return other } }
 const write = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)) } catch {} }
 
@@ -57,21 +59,24 @@ export const phone = {
   keep: (code: string, items: ShelfItem[]) => write(`copy-${code}`, { at: new Date().toISOString(), items }),
 }
 
-/** Put an item on the shelf, or hold it on this phone until there is signal. */
-export async function setAside(w: Waiting): Promise<{ code: string; item: ShelfItem } | null> {
-  try {
-    const saved = await call<{ code: string; item: ShelfItem }>("shelf", { ...w, code: phone.code })
-    phone.code = saved.code
-    return saved
-  } catch (e) {
-    if (!(e instanceof Failed) || (e.status !== 0 && e.status !== 503)) throw e
-    phone.waiting = [...phone.waiting, w]
+async function put({ number, says, facts, item, by }: Entry) {
+  const saved = await call<{ code: string; item: ShelfItem }>("shelf", { number, says, facts, item, by, code: phone.code })
+  phone.code = saved.code
+  return saved
+}
+/** Put an item on the shelf, or hold it on this phone until the shelf answers. */
+export async function setAside(entry: Entry, tag: ShelfItem) {
+  try { return await put(entry) } catch (e) {
+    if (!(e instanceof Failed) || (e.status !== 0 && e.status < 500)) throw e
+    phone.waiting = [...phone.waiting, { ...entry, tag }]
     return null
   }
 }
-export async function sendWaiting() {
-  const all = phone.waiting
-  if (!all.length || !navigator.onLine) return
-  phone.waiting = []
-  for (const w of all) await setAside(w).catch(() => {})
-}
+let sending: Promise<void> | null = null
+/** An item leaves this phone only once the shelf has it. */
+export const sendWaiting = () => (sending ??= (async () => {
+  for (const w of navigator.onLine ? phone.waiting : []) {
+    try { await put(w) } catch { continue }
+    phone.waiting = phone.waiting.filter((o) => o.tag.id !== w.tag.id)
+  }
+})().finally(() => { sending = null }))

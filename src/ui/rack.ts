@@ -48,7 +48,8 @@ void main() {
   float stitch = step(abs(seam - 3.), .7) * step(.35, fract(y / 7. + step(seam, 3.) * .5));
   cloth = mix(cloth, mix(vec3(.93, .6, .34), dye * 1.25, wet * .6), stitch * .85 * step(.35, seed));
   cloth *= 1. - .35 * smoothstep(2.4, .4, seam) * step(.35, seed);
-  color = vec4(cloth * light, 1.);
+  // Pale cloth carries dark words, so its folds stay shallow
+  color = vec4(cloth * mix(light, .62 + light * .42, wet * step(.5, dye.g)), 1.);
 }`
 const RAIL = `#version 300 es
 in vec2 corner; uniform vec2 size; uniform float rail; out float v; out float u;

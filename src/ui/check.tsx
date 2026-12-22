@@ -15,7 +15,7 @@ type View =
   | ({ at: "look"; facts: Fact[]; question: Question } & Item)
   | ({ at: "answer"; facts: Fact[]; result: Result } & Item)
   | { at: "none"; says: string }
-  | ({ at: "tag"; item: ShelfItem | null; code: string | null; facts: Fact[]; result: Result } & Item)
+  | ({ at: "tag"; item: ShelfItem; code: string | null; facts: Fact[]; result: Result } & Item)
 
 type Status = { notices: number; snapshot: string; up: boolean | null; added: number }
 const KINDS = [["stroller", "Stroller"], ["cot", "Cot or crib"], ["heater", "Heater"], ["toy", "Toy"], ["kitchen", "Kitchen"], ["lamp", "Lamp"]]
@@ -138,7 +138,7 @@ export function Check() {
       <>
         <Rail title={result.stopped ? "Compare it by eye" : v.title} at={at} mood={result.verdict} />
         <Table at={at}>
-          <p class="lead">{result.stopped ? STOPPED[result.stopped] : v.line}</p>
+          <p class="lead">{result.stopped ? `${STOPPED[result.stopped]} ${result.limits ? "Compare the label with the notice's own words:" : "We couldn't pick out the affected numbers in this notice. Open it, compare the label with it, and keep the item back until you have."}` : v.line}</p>
           <div class="two">
             <section class="proof">
               {view.facts.map((f) => <p key={f.field}><span>On the item</span><b>{cap(LABEL[f.field])} {f.value ?? "not found"}</b></p>)}
@@ -154,8 +154,12 @@ export function Check() {
                     {isSample(card.number, view.says) && <button class="plain" onClick={practise}>Try another label</button>}
                   </>
                 : <PutAside sample={isSample(card.number, view.says)} busy={!!busy} onPut={(item, by) => work("Writing the tag", async () => {
-                    const saved = await setAside({ number: card.number, says: view.says, facts: view.facts, item, by })
-                    go({ ...view, at: "tag", item: saved?.item ?? null, code: saved?.code ?? null })
+                    const tag: ShelfItem = {
+                      id: Date.now(), item, number: card.number, verdict: result.verdict === "match" ? "match" : "unknown", field: result.fact?.field ?? null, value: result.fact?.value ?? null,
+                      passage: result.passage, put_by: by || null, created_at: new Date().toISOString(), gone_at: null, gone_by: null, outcome: null, notice: card,
+                    }
+                    const saved = await setAside({ number: card.number, says: view.says, facts: view.facts, item, by }, tag)
+                    go({ ...view, at: "tag", item: saved?.item ?? tag, code: saved?.code ?? null })
                   })} name={isSample(card.number, view.says) ? "Mockingbird stroller, pale blue hood" : view.says} />}
               {talk}
               {result.verdict === "match" && card.remedy && <details><summary>What the notice tells owners to do</summary><p>{card.remedy}</p></details>}
@@ -183,7 +187,7 @@ export function Check() {
       <Rail title="Tag it and put it aside" at={at} mood={view.result.verdict} />
       <Table at={at}>
         <div class="two">
-          <Tag item={view.item ?? waitingItem(view)} code={view.code} />
+          <Tag item={view.item} code={view.code} />
           <section>
             {view.code
               ? <><h2>The next shift can see it</h2><p>It's on this shop's shelf, with the reason. Send the link to anyone who covers the table.</p><ShareShelf code={view.code} /></>
@@ -197,11 +201,6 @@ export function Check() {
     </>
   )
 }
-
-const waitingItem = (v: Extract<View, { at: "tag" }>): ShelfItem => ({
-  id: 0, item: v.says, number: v.card.number, verdict: v.result.verdict === "match" ? "match" : "unknown", field: v.result.fact?.field ?? null, value: v.result.fact?.value ?? null,
-  passage: v.result.passage, put_by: phone.by || null, created_at: new Date().toISOString(), gone_at: null, gone_by: null, outcome: null, notice: v.card,
-})
 
 function Fresh({ status }: { status: Status }) {
   return status.up === false
