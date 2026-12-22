@@ -28,7 +28,7 @@
    ],
    "decision": {
     "verdict": "match",
-    "passage": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+    "passage": "Mockingbird Single Strollers with a lot number between 18322 and 22278",
     "fact": {
      "field": "lot",
      "value": "20115"
@@ -62,7 +62,7 @@
    ],
    "decision": {
     "verdict": "match",
-    "passage": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+    "passage": "lot numbers 23174 and 23175 only",
     "fact": {
      "field": "lot",
      "value": "23174"
