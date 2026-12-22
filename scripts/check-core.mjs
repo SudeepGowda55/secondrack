@@ -1,6 +1,6 @@
 // Self-check for the code that decides: formats, ranges, label matching
 import assert from "node:assert"
-import { inRange, nearMiss, readDate, settleFormat, sameDate, settleLength, textMatch } from "../src/core/compare.ts"
+import { byStatedFormat, inRange, inShorthand, nearMiss, readDate, settleFormat, sameDate, settleLength, textMatch } from "../src/core/compare.ts"
 const range = (from, to, format, first = null) => ({ from, to, format, first })
 assert.equal(inRange("0830", range("0725", "1014", "YYWW")), "pass")
 assert.equal(inRange("1015", range("0725", "1014", "YYWW")), "fail")
@@ -26,4 +26,6 @@ assert.equal(inRange("ZB13077777", wild), "pass")
 assert.equal(inRange("ZB30077777", wild), "fail")
 assert(sameDate("24", "2024", "dial_year") && sameDate("4", "April", "dial_month") && !sameDate("1", "December", "dial_month"))
 assert(sameDate("MAR21", "March 2021", "date"))
+assert(inShorthand("22000004", "22000002-6") && !inShorthand("22000007", "22000002-6") && !inShorthand("9", "HW-12"))
+assert.equal(byStatedFormat("03-04-22", "date in DD-MM-YY format"), "2022-04-03")
 console.log("core checks pass")

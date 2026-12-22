@@ -3,7 +3,7 @@ import assert from "node:assert"
 import { readFileSync } from "node:fs"
 import { gunzipSync } from "node:zlib"
 const notices = new Map(JSON.parse(gunzipSync(readFileSync("data/recalls.json.gz"))).map((r) => [r.number, r]))
-for (const file of ["data/cases.json", "data/cases-2.json", "data/cases-3.json"]) {
+for (const file of ["data/cases.json", "data/cases-2.json", "data/cases-3.json", "data/cases-4.json"]) {
   const { cases } = JSON.parse(readFileSync(file))
   assert.equal(cases.length, 12)
   for (const c of cases) assert(notices.get(c.recall)?.description.includes(c.quote), `${c.id}: quote not in ${c.recall}`)

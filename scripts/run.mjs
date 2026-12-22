@@ -52,13 +52,15 @@ function score(c, r) {
 }
 
 const labelText = (c) => `${c.says} Label: ${Object.entries(c.label).map(([k, v]) => `${k.replace("_", " ")} ${v}`).join("; ")}.`
-const ways = process.env.ONLY === "agent" ? { agent } : {
+const every = {
   agent: agent,
   first_words: (c) => rival(c, c.search_first, c.says, MODEL),
   full_label: (c) => rival(c, c.search_label, labelText(c), MODEL),
   first_words_strong: (c) => rival(c, c.search_first, c.says, READER),
   full_label_strong: (c) => rival(c, c.search_label, labelText(c), READER),
 }
+// ONLY=agent or ONLY=first_words_strong,full_label_strong runs just those
+const ways = Object.fromEntries(Object.entries(every).filter(([w]) => !process.env.ONLY || process.env.ONLY.split(",").includes(w)))
 const rows = []
 const spent = {}
 for (const [way, go] of Object.entries(ways)) {

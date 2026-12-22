@@ -202,7 +202,8 @@ export function verify(draft: Draft, notice: Notice): Card {
         u.incomplete = true
         rejected.push(`${u.product}: the notice limits the recall by a number or date on the item, but this unit has no such check`)
       }
-  const maker = draft.maker_decides
+  // A bare web address is where to claim, not a statement that only the maker can tell
+  const maker = /\s/.test(draft.maker_decides?.trim() ?? "") ? draft.maker_decides : null
   if (maker && !inText(maker)) rejected.push(`maker_decides is not word for word in the notice: "${maker}"`)
   return {
     units: kept,
@@ -210,6 +211,40 @@ export function verify(draft: Draft, notice: Notice): Card {
     makerDecides: maker && inText(maker) ? maker.trim() : maker ? "unreadable" : null,
     rejected,
   }
+}
+
+type Claim = { product: string; checks: Partial<Check>[]; maker_decides: string | null }
+
+const POINT = `You get one donated item and one recall notice. Copy out the tests that decide whether THIS item is included. If the notice is about a different kind of product, give no tests.
+Use only the row or sentence for this item's version or model. Give every test the notice demands: name or model, then its lot, serial, or date. Leave out colours, sizes, shops and packaging.
+If the item has no such row, give the closest one. Never say whether the item is recalled, and never change a number.
+values: the accepted value, or the accepted beginning with kind starts_with. If a long list applies, give the listed value equal to the item's, or, if none is equal, the three closest.
+from, to: the ends of a range, copied exactly as written. null for an open end.
+format, for ranges: "number", "date" for written dates, or a pattern for a coded date, one letter per character: Y year, M month, W week, D day (DDD day of the year), ? any letter.
+first: how many leading characters count, if not all.
+quote: the unbroken passage from the notice, copied exactly, that holds these values.
+maker_decides: copy the passage only if the notice says items that pass still can't be known without asking the company. Otherwise null.`
+
+/**
+ * With the label in hand, the reasoning model points at this item's row in each notice.
+ * The same checks as for a card then run on what it copied, and code does the comparing.
+ */
+export async function pointAt(item: string, notice: Notice): Promise<Card> {
+  const text = { type: ["string", "null"] }
+  const claim = await ask<Claim>(
+    POINT, [user(`Item: ${item}\n\nTitle: ${notice.title}\nNotice: ${notice.description.slice(0, 6000)}`)], "tests",
+    {
+      type: "object", required: ["product", "checks", "maker_decides"],
+      properties: {
+        product: { type: "string" }, maker_decides: text,
+        checks: { type: "array", items: {
+          type: "object", required: ["field", "kind", "quote"],
+          properties: { field: { type: "string", enum: FIELDS }, kind: { type: "string", enum: ["one_of", "starts_with", "range"] }, values: { type: "array", items: { type: "string" } }, from: text, to: text, format: text, first: { type: ["integer", "null"] }, quote: { type: "string" } },
+        } },
+      },
+    }, 4000, READER,
+  )
+  return verify({ units: [{ product: claim.product, checks: claim.checks }], where: [], maker_decides: claim.maker_decides }, notice)
 }
 
 const memory = new Map<string, Promise<Card>>()

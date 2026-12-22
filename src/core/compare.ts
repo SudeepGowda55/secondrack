@@ -147,6 +147,21 @@ export function textMatch(value: string, listed: string): number {
   return b.every((t) => a.includes(t)) ? b.length : 0
 }
 
+/** "11000001-5" is short for 11000001 to 11000005. It may also be one odd code, so a hit is only ever a doubt. */
+export function inShorthand(value: string, listed: string): boolean {
+  const m = listed.trim().match(/^(\d{4,})-(\d+)$/)
+  if (!m || m[2].length >= m[1].length || !/^\d+$/.test(value.trim())) return false
+  const end = m[1].slice(0, -m[2].length) + m[2]
+  return +end > +m[1] && +value >= +m[1] && +value <= +end
+}
+
+/** Rewrite a label date by the format the notice says the label uses, such as DD-MM-YY. */
+export function byStatedFormat(value: string, notice: string): string {
+  const format = notice.match(/\b(?:YYYY|YY|MM|DD)(?:[-/.](?:YYYY|YY|MM|DD)){1,2}\b/)?.[0]
+  const read = format && readPattern(value, format)
+  return read ? new Date(read[0] * 86_400_000).toISOString().slice(0, format.includes("DD") ? 10 : 7) : value
+}
+
 /** "24", "2024" and "April", "4", "04" mean the same on a date dial or in a date code. */
 export function sameDate(value: string, listed: string, part: "date" | "dial_year" | "dial_month"): boolean {
   if (part === "date") {

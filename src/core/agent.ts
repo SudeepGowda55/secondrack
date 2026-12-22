@@ -1,5 +1,5 @@
-import { type Card, type Check, type Field, FIELDS, readNotice, type Unit } from "./card.ts"
-import { inRange, nearMiss, type Result, sameDate, startsWith, textMatch } from "./compare.ts"
+import { type Card, type Check, type Field, FIELDS, pointAt, readNotice, type Unit } from "./card.ts"
+import { byStatedFormat, inRange, inShorthand, nearMiss, type Result, sameDate, startsWith, textMatch } from "./compare.ts"
 import { ask, user } from "./model.ts"
 import { type Notice, search } from "./notices.ts"
 
@@ -48,7 +48,7 @@ function run(check: Check, card: Card, notice: Notice, known: Known): Result | "
   if (!known.has(check.field)) return "open"
   const value = known.get(check.field)
   if (!value) return "unclear"
-  if (check.kind === "range") return inRange(value, check)
+  if (check.kind === "range") return inRange(check.format === "date" ? byStatedFormat(value, notice.description) : value, check)
   const listed = (c: Check) => c.values.map((v) => (c.stem ?? "") + v)
   if (check.kind === "starts_with") {
     if (listed(check).some((v) => startsWith(value, v))) return "pass"
@@ -64,6 +64,7 @@ function run(check: Check, card: Card, notice: Notice, known: Known): Result | "
   }
   // Listed for another version on the same notice: a clear no for this one
   if (card.units.flatMap((u) => u.checks).some((c) => c.field === check.field && c.kind !== "range" && listed(c).some((v) => (c.kind === "one_of" ? textMatch(value, v) : startsWith(value, v))))) return "fail"
+  if (listed(check).some((v) => inShorthand(value, v))) return "unclear"
   // A likely misread, or a number the notice prints but the card missed: never call that outside
   if (listed(check).some((v) => nearMiss(value, v))) return "unclear"
   const stems = card.units.flatMap((u) => u.checks).filter((c) => c.field === check.field && c.stem).map((c) => c.stem!)
@@ -104,6 +105,22 @@ export function bestQuestion(candidates: Candidate[], known: Known): Field | nul
   return scored[0]?.field ?? null
 }
 
+type Judged = Candidate & ReturnType<typeof judge>
+
+function question(field: Field, judged: Judged[]): Step {
+  const open = judged.filter((j) => j.units.some((u) => u.status === "open" && u.unit.checks.some((c, i) => c.field === field && u.results[i] === "open")))
+  const checks = open.flatMap((j) => j.card.units.flatMap((u) => u.checks.filter((c) => c.field === field)))
+  return {
+    type: "ask", candidates: judged.filter((j) => j.status !== "fail").map((j) => ({ number: j.notice.number, title: j.notice.title })),
+    question: {
+      field, text: `What is the ${LABEL[field]}?`,
+      where: open.flatMap((j) => j.card.where.filter((w) => w.field === field).map((w) => w.quote))[0] ?? null,
+      options: field === "name" ? [...new Set(checks.flatMap((c) => c.values))] : [],
+      from: open.map((j) => j.notice.number),
+    },
+  }
+}
+
 export async function next(says: string, answers: Answer[]): Promise<Step> {
   const item = await describe(says)
   const brandAnswer = answers.find((a) => a.field === "brand")
@@ -129,22 +146,34 @@ export async function next(says: string, answers: Answer[]): Promise<Step> {
         : { ...u, checks: [{ field: "name", kind: "one_of", values: [u.product], stem: null, from: null, to: null, format: "text", first: null, quote: u.product }, ...u.checks] })) }
   const known: Known = new Map(item.label.map((l) => [l.field, l.value]))
   for (const a of answers) if (a.field !== "brand") known.set(a.field, a.value)
-  const judged = candidates.map((c) => ({ ...c, ...judge(c, known) }))
+  const settle = (c: Candidate) => ({ ...c, ...judge(c, known) })
+  const asking = answers.length < MAX_QUESTIONS
+  // The cards choose what to ask. They don't decide.
+  const early = candidates.map(settle)
+  const field = asking && !early.some((j) => j.status === "pass") ? bestQuestion(candidates, known) : null
+  if (field) return question(field, early)
+
+  // Now the reasoning model points at this item's row in each notice, and the same code compares again
+  const facts = [...known].map(([f, v]) => `${LABEL[f]}: ${v ?? "not found on the item"}`).join("; ")
+  const labelled = `${brand ? `${brand}. ` : ""}${says} ${facts}`
+  const read = await Promise.all(early.map(async (e, i) => {
+    // shortcut: only the three best notices get the second reading, raise it if recall-heavy brands need more
+    if (i > 2) return e
+    const card = await pointAt(labelled, e.notice).catch(() => null)
+    if (card && !card.units[0].checks.length && !card.units[0].incomplete) return null // a different product
+    if (!card) return e.status === "fail" ? e : { ...e, status: "unclear" as const }
+    return settle({ notice: e.notice, card: { ...card, where: e.card.where } })
+  }))
+  const missed = asking ? bestQuestion(read.filter((r) => r !== null), known) : null
+  if (missed) return question(missed, read.filter((r) => r !== null))
+  const judged = read.flatMap((r, i) => {
+    if (!r) return []
+    // Two readings of one notice that disagree firmly settle nothing
+    const before = early[i].status
+    return [(r.status === "pass" && before === "fail") || (r.status === "fail" && before === "pass") ? { ...r, status: "unclear" as const } : r]
+  })
+  if (!judged.length) return { type: "done", verdict: "unknown", note: "Can't tell. Set it aside.", findings: early.map((e) => ({ number: e.notice.number, title: e.notice.title, url: e.notice.url, verdict: "unknown", reasons: ["no passage about this item could be verified"], quotes: [] })) }
   const matched = judged.some((j) => j.status === "pass")
-  const field = matched || answers.length >= MAX_QUESTIONS ? null : bestQuestion(candidates, known)
-  if (field) {
-    const open = judged.filter((j) => j.units.some((u) => u.status === "open" && u.unit.checks.some((c, i) => c.field === field && u.results[i] === "open")))
-    const checks = open.flatMap((j) => j.card.units.flatMap((u) => u.checks.filter((c) => c.field === field)))
-    return {
-      type: "ask", candidates: judged.filter((j) => j.status !== "fail").map((j) => ({ number: j.notice.number, title: j.notice.title })),
-      question: {
-        field, text: `What is the ${LABEL[field]}?`,
-        where: open.flatMap((j) => j.card.where.filter((w) => w.field === field).map((w) => w.quote))[0] ?? null,
-        options: field === "name" ? [...new Set(checks.flatMap((c) => c.values))] : [],
-        from: open.map((j) => j.notice.number),
-      },
-    }
-  }
 
   const findings: Finding[] = judged.map((j) => {
     const shown = j.units.find((u) => u.status === j.status) ?? j.units[0]
