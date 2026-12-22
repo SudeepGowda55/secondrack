@@ -1,0 +1,26 @@
+
+│
+●   claude-code_2-1-354_agent  Agent detected — installing non-interactively
+│
+◇  Source: https://github.com/aws/agent-toolkit-for-aws.git (skills)
+│
+◇  Repository cloned
+│
+◇  Found 141 skills
+│
+●  Selected 1 skill: aws-amplify
+│
+◇  Installation Summary
+│    ~/projects/secondrack/.claude/skills
+│      aws-amplify
+│
+│    copy: Claude Code
+│
+◇  Installation complete
+│
+◆  Installed 1 skill
+│    ✓ aws-amplify (copied)
+│      → ~/projects/secondrack/.claude/skills/aws-amplify
+│
+└  Done! Review skills before use; they run with full agent permissions.
+

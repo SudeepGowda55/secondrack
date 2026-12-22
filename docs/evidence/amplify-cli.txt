@@ -1,0 +1,11 @@
+$ aws --version        (the CLI already on this Mac)
+aws-cli/2.35.11 Python/3.14.5 Darwin/27.2.0 exe/arm64
+$ aws amplifygen3 app list
+
+aws: [ERROR]: An error occurred (ParamValidation): argument command: Found invalid choice 'amplifygen3'
+
+$ aws --version        (current CLI, unpacked inside the project)
+aws-cli/2.44.7 Python/3.14.10 Darwin/27.2.0 exe/arm64
+$ aws amplifygen3 app list --region ap-southeast-2
+No apps found in this account and region.
+Create one with 'aws amplifygen3 create'.
