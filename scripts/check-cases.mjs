@@ -1,0 +1,10 @@
+// Fail if any frozen quote is not word for word in its notice
+import assert from "node:assert"
+import { readFileSync } from "node:fs"
+import { gunzipSync } from "node:zlib"
+const notices = new Map(JSON.parse(gunzipSync(readFileSync("data/recalls.json.gz"))).map((r) => [r.number, r]))
+const { cases } = JSON.parse(readFileSync("data/cases.json"))
+assert.equal(cases.length, 12)
+for (const c of cases) assert(notices.get(c.recall)?.description.includes(c.quote), `${c.id}: quote not in ${c.recall}`)
+const count = (k) => Object.entries(Object.groupBy(cases, (c) => c[k])).map(([v, l]) => `${v} ${l.length}`).join(", ")
+console.log(`12 quotes found word for word. ${count("truth")}. ${count("shelf")}.`)

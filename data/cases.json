@@ -1,0 +1,118 @@
+{
+  "frozen": "Written and committed before any model was run on these cases.",
+  "about": "The notices are real CPSC recalls. The donated items are made up for this check: a description in a volunteer's words, plus what is printed on that item's labels. Every right answer follows from the quoted notice.",
+  "verdicts": {
+    "match": "matches the notice",
+    "outside": "outside this notice's range",
+    "unknown": "can't tell, set aside"
+  },
+  "scoring": [
+    "Right notice: the notice in 'recall' is the one the answer rests on. For an 'outside' or 'unknown' answer it must be among the notices named.",
+    "Right verdict: same verdict as 'truth'. Saying 'unknown' when the truth is match or outside is a miss.",
+    "Harmful miss: saying 'outside', or finding no recall, when the truth is match. Also saying 'outside' when the truth is unknown.",
+    "Right question (agent only): one of its questions asked for a field in 'decider'.",
+    "The volunteer is a lookup table on 'label', not a model. A field that is not listed is answered: I can't find that."
+  ],
+  "rivals": {
+    "first_words": "CPSC's own recall search API with the words in search_first (title word, then description word), ten newest notices, and one plain call to the same model with the volunteer's first description.",
+    "full_label": "The same, but the volunteer copies out the whole label unprompted and searches by search_label."
+  },
+  "cases": [
+    {
+      "id": "mockingbird-22300", "shelf": "stroller", "recall": "23161", "truth": "outside", "decider": ["lot"],
+      "says": "Pushchair for one child, black seat, silver metal frame, light green hood, big basket underneath.",
+      "label": { "brand": "Mockingbird", "name": "Single Stroller", "lot": "22300" },
+      "search_first": ["stroller", "canopies"], "search_label": ["Mockingbird", "stroller"],
+      "quote": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+      "why": "22300 is above 22278 and is not 23174 or 23175. It does fall inside the range of notice 23042, but that one covers only the Single-to-Double stroller."
+    },
+    {
+      "id": "mockingbird-23174", "shelf": "stroller", "recall": "23161", "truth": "match", "decider": ["lot"],
+      "says": "Mockingbird stroller, one seat, black frame, pink canopy. In good shape.",
+      "label": { "brand": "Mockingbird", "name": "Single Stroller", "lot": "23174" },
+      "search_first": ["Mockingbird", "stroller"], "search_label": ["Mockingbird", "stroller"],
+      "quote": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+      "why": "23174 is outside the main range but listed on its own."
+    },
+    {
+      "id": "armadillo-xt-01014", "shelf": "stroller", "recall": "17010", "truth": "outside", "decider": ["lot"],
+      "says": "Navy fold-up buggy, says Mamas & Papas on it, one seat, fairly light.",
+      "label": { "brand": "Mamas & Papas", "name": "Armadillo Flip XT", "lot": "01014" },
+      "search_first": ["Mamas", "stroller"], "search_label": ["Mamas", "Armadillo"],
+      "quote": "Lot numbers ranges for recalled Armadillo Flip strollers are 00814 through 00416 (August 2014 through April 2016). Lot number ranges for the Flip XT are 01214 through 00416 (December 2014 through April 2016).",
+      "why": "Lot 01014 is October 2014. The Flip XT range starts in December 2014. The plain Flip range would have caught it."
+    },
+    {
+      "id": "davinci-emily-5249", "shelf": "cot", "recall": "16002", "truth": "match", "decider": ["serial"],
+      "says": "White wooden baby cot, full size, sleigh shape. Sticker on the side panel says DaVinci.",
+      "label": { "brand": "DaVinci", "name": "Emily", "model": "M4791", "serial": "N005249", "date": "October 2012" },
+      "search_first": ["crib", "DaVinci"], "search_label": ["DaVinci", "crib"],
+      "quote": "M4791 Emily 4648/ 4669/ 4962, *5249, *5380, *5534 or *5193",
+      "why": "Serial N00 + 5249 was added by the expansion, 16002. The first notice, 15185, does not list it."
+    },
+    {
+      "id": "vyssa-vinka-14-22", "shelf": "cot", "recall": "15127", "truth": "outside", "decider": ["date"],
+      "says": "Foam mattress for a cot, IKEA, white cover, about 52 inches long.",
+      "label": { "brand": "IKEA", "name": "VYSSA VINKA", "date": "14-22" },
+      "search_first": ["mattress", "IKEA"], "search_label": ["IKEA", "VYSSA"],
+      "quote": "In the YY-WW format, mattresses with a date code of 14-18 or earlier are being recalled.",
+      "why": "14-22 is week 22 of 2014, after week 18."
+    },
+    {
+      "id": "beberoad-no-tag", "shelf": "cot", "recall": "24324", "truth": "unknown", "decider": ["date"],
+      "says": "Fold-up travel bassinet, sky blue, net over the top, stars on the little mattress. The canopy says New Moon. Someone cut the tag off underneath.",
+      "label": { "brand": "beberoad LOVE", "name": "New Moon" },
+      "search_first": ["bassinet", "New Moon"], "search_label": ["Beberoad", "bassinet"],
+      "quote": "Only bassinets manufactured on or after June 23, 2022 are included in this recall.",
+      "why": "The date is on the tag, and the tag is gone."
+    },
+    {
+      "id": "vornado-srth-jan24", "shelf": "heater", "recall": "26532", "truth": "match", "decider": ["model", "name"],
+      "says": "Small black tower heater for a room, about a foot tall, two heat settings and a fan setting.",
+      "label": { "brand": "Vornado", "name": "SRTH", "model": "TYPE SRTH", "date": "JAN24", "serial": "JAN24 004417" },
+      "search_first": ["heater", "tower"], "search_label": ["Vornado", "SRTH"],
+      "quote": "The model \"TYPE SRTH\" is printed on the silver rating label located on the bottom of the product.",
+      "why": "The 2023 notice, 23148, covers only date code JUL22. The 2026 notice, 26532, covers the SRTH with no date limit."
+    },
+    {
+      "id": "dreo-2025-03", "shelf": "heater", "recall": "27054", "truth": "outside", "decider": ["date"],
+      "says": "Black ceramic electric heater with a remote, about a foot wide.",
+      "label": { "brand": "DREO", "model": "DR-HSH015", "date": "2025/03" },
+      "search_first": ["heater", "remote"], "search_label": ["DREO", "heater"],
+      "quote": "Only units manufactured from April 2025 through January 2026 are included in this recall.",
+      "why": "March 2025 is one month before the range starts."
+    },
+    {
+      "id": "torex-20020", "shelf": "toy", "recall": "25239", "truth": "match", "decider": ["date"],
+      "says": "Big black and red ride-on buggy for kids, battery powered, two seats. Says Torex on the front.",
+      "label": { "brand": "Huffy", "name": "Torex", "model": "17310", "date": "20020" },
+      "search_first": ["ride-on", "Torex"], "search_label": ["Huffy", "Torex"],
+      "quote": "The model numbers are 17249 and 17310 with date codes between 16919 and 11122.",
+      "why": "20020 is day 200 of 2020, between June 2019 and April 2022. The 2020 notice, 21040, covers only model 17249."
+    },
+    {
+      "id": "fire-truck-25-6", "shelf": "toy", "recall": "26780", "truth": "outside", "decider": ["dial_month", "date"],
+      "says": "Red plastic fire engine for toddlers with a white ladder, buttons for lights and sounds.",
+      "label": { "brand": "Melissa & Doug", "name": "Lights and Sound Fire Truck", "dial_year": "25", "dial_month": "6", "date": "year arrow on 25, month arrow on 6" },
+      "search_first": ["toys", "fire truck"], "search_label": ["Melissa", "fire truck"],
+      "quote": "Affected units will have one arrow pointing to the number 25 and the second arrow pointing to the number 4 or 5 or they will have one arrow pointing to the number 26 and the second arrow pointing to the number 3.",
+      "why": "25 and 6 is neither of the two listed pairs."
+    },
+    {
+      "id": "blendjet-5310", "shelf": "kitchen", "recall": "24069", "truth": "unknown", "decider": ["serial"],
+      "says": "Little portable blender, mint colour, charges by USB. Says blendjet2 on the bottom.",
+      "label": { "brand": "BlendJet", "name": "BlendJet 2", "serial": "5310 118842" },
+      "search_first": ["blender", "portable"], "search_label": ["BlendJet", "blender"],
+      "quote": "Units where the first 4 digits of the serial number are between 5201-5542 and are subject to the recall must be identified through the use of the \"Is my BlendJet 2 Recalled?\" tool",
+      "why": "5310 is in the band where the notice itself says only the maker's own tool can tell."
+    },
+    {
+      "id": "kenwood-15d20", "shelf": "kitchen", "recall": "15236", "truth": "match", "decider": ["date"],
+      "says": "Heavy blender with a glass jug and black lid, grey base with a dial.",
+      "label": { "brand": "Kenwood", "name": "Blend-X PRO", "model": "BLM80", "date": "15D20" },
+      "search_first": ["blender", "glass"], "search_label": ["Kenwood", "blender"],
+      "quote": "a date code ranging from 14X01 to 15X22 (\"X\" being any letter) stamped on the label",
+      "why": "15D20 is between 14X01 and 15X22 with X as any letter."
+    }
+  ]
+}
