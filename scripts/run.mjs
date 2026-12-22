@@ -51,7 +51,7 @@ function score(c, r) {
 }
 
 const labelText = (c) => `${c.says} Label: ${Object.entries(c.label).map(([k, v]) => `${k.replace("_", " ")} ${v}`).join("; ")}.`
-const ways = {
+const ways = process.env.ONLY === "agent" ? { agent } : {
   agent: agent,
   first_words: (c) => rival(c, c.search_first, c.says),
   full_label: (c) => rival(c, c.search_label, labelText(c)),
@@ -73,5 +73,5 @@ for (const way of Object.keys(ways)) {
   const n = (f) => l.filter(f).length
   console.log(`${way}: verdict ${n((r) => r.score.verdict)}/${l.length}, notice ${n((r) => r.score.notice)}, both ${n((r) => r.score.verdict && r.score.notice)}, harmful ${n((r) => r.score.harmful)}`, spent[way])
 }
-mkdirSync("docs/runs", { recursive: true })
-if (!only) writeFileSync(`docs/runs/run-${repeat}.json`, JSON.stringify({ at: new Date().toISOString(), model: MODEL, spent, rows }, null, 1))
+if (repeat !== "dev") mkdirSync("docs/runs", { recursive: true })
+if (!only && repeat !== "dev") writeFileSync(`docs/runs/run-${repeat}.json`, JSON.stringify({ at: new Date().toISOString(), model: MODEL, spent, rows }, null, 1))

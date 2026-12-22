@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { ask, MODEL, user } from "./model.ts"
 import { type Notice } from "./notices.ts"
-import { type Range, rangeProblem } from "./compare.ts"
+import { datesIn, type Range, rangeProblem, readDate, settleFormat } from "./compare.ts"
 
 export const FIELDS = ["name", "model", "lot", "serial", "date", "dial_year", "dial_month", "sku", "upc"] as const
 export type Field = (typeof FIELDS)[number]
@@ -23,22 +23,34 @@ export type Card = {
 
 const SYSTEM = `You turn one product recall notice into a list of label checks. You only copy what the notice says. You never judge an item.
 
-A unit is one product version with the checks that ALL must hold for it to be recalled. Make a separate unit when versions have different numbers, or when the notice joins alternatives with "or" or "and also". Include only checks the notice uses to say which items are included: names of the version, model, lot or batch, serial, date or date code, date dial, SKU, UPC. Leave out colours, sizes, materials and where it was sold. Leave out numbers that are only on the packaging or receipt when the item itself has its own mark.
+If the notice says what is printed on the item's label, use that wording for the values.
+A unit is one product version. ALL checks in a unit must hold for an item to be recalled. ANY unit that holds is enough. So:
+- Each version or model with its own numbers gets its own unit.
+- "lot 10 to 20, and lot 35" is two units: one with the range, one with lot 35. Never put two checks of the same field in one unit.
+- When a table lists numbers per model, make one unit per model with only that model's numbers.
+Each unit has a name check when the notice names the version, a model check when it gives model numbers, and then its lot, serial or date check. Leave out colours, sizes, shops, and numbers found only on packaging or receipts.
 
-field: name = product or version name. model = model or type or item number. lot = lot or batch number. serial = serial number. date = manufacture date or date code. dial_year and dial_month = the two hands of a moulded date dial.
+field: name = product or version name. model = model, type or item number. lot = lot or batch number. serial = serial number. date = manufacture date or date code. dial_year and dial_month = the two arrows of a moulded date dial.
 kind:
 - one_of: values lists every accepted value, copied exactly. Do not skip any.
-- starts_with: values lists the accepted beginnings. If the notice gives a fixed first part and then a list, put the fixed part in stem.
-- range: from and to are copied exactly from the notice. Use null for an open end ("or earlier", "on or after").
+- starts_with: values lists accepted beginnings. If the notice gives a fixed first part and then a list, put the fixed part in stem.
+- range: from and to are copied exactly as the notice writes them, never reworded. Use null for an open end ("or earlier", "on or after").
 format, for ranges only:
 - "number" for plain counting numbers.
 - "date" for written dates such as "May 2019" or "3/1/2020".
-- otherwise a pattern with one letter for each character of the code: Y year digit, M month digit, W week digit, D day digit (DDD is the day of the year), ? for any letter, and any fixed character as itself. Codes that hold a date must use a pattern, not "number". Example: a code 0725 that means year 07 week 25 is YYWW.
-first: when only the first few characters count, how many. Otherwise null.
+- otherwise a pattern with one letter for each character of the code: Y year digit, M month digit, W week digit, D day digit (DDD is the day of the year), ? for any letter, and any fixed character as itself. A code that holds a date must use a pattern, not "number".
+first: when only the first few characters of the number count, how many. Otherwise null.
 quote: one unbroken passage copied character for character from the notice that states this check. A range's from and to must both be inside its quote.
 
 where: for each field, the unbroken passage that says where on the item it is printed.
-maker_decides: only if the notice says that items passing these checks must still be looked up with the company to know, copy that passage. Otherwise null.`
+maker_decides: only if the notice says that items passing these checks must still be looked up with the company to know, copy that passage. Otherwise null.
+
+Example notice: This recall involves Acme Breeze and Breeze Max fans. Breeze fans have a lot number between 1000 and 1999, or lot number 2500. Breeze Max fans have model numbers BM-1 or BM-2 and date codes 1903 through 2107 (YYWW). The lot number and date code are on a silver label under the base.
+Example answer: {"units":[
+{"product":"Breeze","checks":[{"field":"name","kind":"one_of","values":["Breeze"],"quote":"Acme Breeze and Breeze Max fans"},{"field":"lot","kind":"range","from":"1000","to":"1999","format":"number","quote":"Breeze fans have a lot number between 1000 and 1999"}]},
+{"product":"Breeze","checks":[{"field":"name","kind":"one_of","values":["Breeze"],"quote":"Acme Breeze and Breeze Max fans"},{"field":"lot","kind":"one_of","values":["2500"],"quote":"or lot number 2500"}]},
+{"product":"Breeze Max","checks":[{"field":"name","kind":"one_of","values":["Breeze Max"],"quote":"Acme Breeze and Breeze Max fans"},{"field":"model","kind":"one_of","values":["BM-1","BM-2"],"quote":"model numbers BM-1 or BM-2"},{"field":"date","kind":"range","from":"1903","to":"2107","format":"YYWW","quote":"date codes 1903 through 2107 (YYWW)"}]}],
+"where":[{"field":"lot","quote":"The lot number and date code are on a silver label under the base."},{"field":"date","quote":"The lot number and date code are on a silver label under the base."}],"maker_decides":null}`
 
 const SCHEMA = {
   type: "object",
@@ -82,35 +94,86 @@ const SCHEMA = {
 
 type Draft = { units: { product: string; checks: Partial<Check>[] }[]; where: Card["where"]; maker_decides: string | null }
 
+const EARLIER = /\b(or|and) (earlier|older|before|prior)\b|\b(before|prior to|older than|up to)\b/i
+const LATER = /\b(or|and) (later|after|newer)\b/i
+
 /** Hold the model's reading against the notice. Whatever is not in the notice is thrown out and named. */
 export function verify(draft: Draft, notice: Notice): Card {
   const text = `${notice.title}\n${notice.description}`
   const rejected: string[] = []
   const inText = (s: unknown) => typeof s === "string" && s.trim() !== "" && text.includes(s.trim())
-  const units = (draft.units ?? []).map((u) => {
-    const checks: Check[] = []
+
+  /** Cut the passage around these words out of the notice itself. */
+  const cut = (parts: string[]) => {
+    const at = notice.description.indexOf(parts[0])
+    if (at < 0) return ""
+    const last = parts.at(-1)!
+    const end = notice.description.indexOf(last, at) + last.length
+    if (end < at || end - at > 400) return ""
+    const start = Math.max(notice.description.lastIndexOf(". ", at) + 2, notice.description.lastIndexOf(" ", at - 60) + 1, 0)
+    const stop = notice.description.slice(end, end + 60).search(/\.(\s|$)/)
+    return notice.description.slice(start, stop < 0 ? end : end + stop + 1).trim()
+  }
+
+  /** A date may be reworded by the model. Put back the notice's own words for the same day or month. */
+  const original = (value: string | null, quote: string) => {
+    if (!value || quote.includes(value)) return value
+    const span = readDate(value)
+    return datesIn(quote).find((d) => span && String(readDate(d)) === String(span)) ?? value
+  }
+
+  const read = (c: Partial<Check>): Check | string => {
+    let quote = (c.quote ?? "").trim()
+    if (!FIELDS.includes(c.field!)) return `unknown field ${c.field}`
+    if (c.kind === "range") {
+      if (!inText(quote)) quote = cut([c.from, c.to].filter((x) => !!x) as string[])
+      if (!quote) return `quote is not word for word in the notice: "${c.quote}"`
+      let from = original(c.from?.trim() || null, quote)
+      let to = original(c.to?.trim() || null, quote)
+      if ((from === to || !to) && EARLIER.test(quote)) [from, to] = [null, from ?? to]
+      else if ((from === to || !from) && LATER.test(quote)) [from, to] = [from ?? to, null]
+      if ([from, to].some((x) => x && !quote.includes(x))) return `from "${from}" or to "${to}" is not in its quote, copy them exactly`
+      const range = settleFormat({ from, to, format: c.format?.trim() || "number", first: c.first || null }, notice.description)
+      return rangeProblem(range) ?? { field: c.field!, kind: "range", quote, values: [], stem: null, ...range }
+    }
+    let stem = c.stem?.trim() || null
+    const values = (c.values ?? []).map((v) => v.trim()).filter(Boolean).map((v) => {
+      if (inText(v)) return v
+      const known = stem ?? (v.match(/^[A-Z]+0*/)?.[0] || null)
+      if (!known || !v.startsWith(known) || !inText(known) || !inText(v.slice(known.length))) return v
+      stem = known
+      return v.slice(known.length)
+    })
+    if (!values.length) return `no values for ${c.field}`
+    if (stem && !inText(stem)) return `"${stem}" is not in the notice`
+    const missing = values.find((v) => !inText(v))
+    if (missing) return `"${missing}" is not in the notice`
+    if (!inText(quote)) quote = cut([values[0]])
+    return { field: c.field!, kind: c.kind!, quote, values, stem, from: null, to: null, format: "text", first: null }
+  }
+
+  const units: Unit[] = []
+  for (const u of draft.units ?? []) {
+    const byField = new Map<Field, Check[]>()
     let incomplete = false
     for (const c of u.checks ?? []) {
-      const full: Check = {
-        field: c.field!, kind: c.kind!, quote: (c.quote ?? "").trim(),
-        values: (c.values ?? []).map((v) => v.trim()).filter(Boolean),
-        stem: c.stem?.trim() || null, from: c.from?.trim() || null, to: c.to?.trim() || null,
-        format: c.format?.trim() || "number", first: c.first || null,
-      }
-      const problem = !FIELDS.includes(full.field) ? `unknown field ${full.field}`
-        : !inText(full.quote) ? `quote is not word for word in the notice: "${full.quote}"`
-        : full.kind === "range"
-          ? [full.from, full.to].some((x) => x && !full.quote.includes(x)) ? `from "${full.from}" or to "${full.to}" is not in its quote` : rangeProblem(full)
-          : !full.values.length ? `no values for ${full.field}`
-          : full.stem && !inText(full.stem) ? `"${full.stem}" is not in the notice`
-          : full.values.filter((v) => !inText(v)).map((v) => `"${v}" is not in the notice`)[0] ?? null
-      if (problem) {
+      const check = read(c)
+      if (typeof check === "string") {
         incomplete = true
-        rejected.push(`${u.product}, ${full.field}: ${problem}`)
-      } else checks.push(full)
+        rejected.push(`${u.product}, ${c.field}: ${check}`)
+      } else byField.set(check.field, [...(byField.get(check.field) ?? []), check])
     }
-    return { product: u.product, checks, incomplete }
-  })
+    // An item has one lot number, so two checks on the same field are alternatives, not both required
+    let sets: Check[][] = [[]]
+    for (const checks of byField.values()) sets = sets.flatMap((set) => checks.map((c) => [...set, c]))
+    units.push(...sets.map((checks) => ({ product: u.product, checks, incomplete })))
+  }
+  const same = (a: Check, b: Check) => a.field === b.field && a.values.join() === b.values.join() && a.from === b.from && a.to === b.to
+  for (const u of units)
+    if (u.checks.length && units.some((o) => o.checks.length > u.checks.length && u.checks.every((c) => o.checks.some((d) => same(c, d))))) {
+      u.incomplete = true
+      rejected.push(`${u.product}: one unit repeats another with fewer checks, so it would let items through. Drop it unless the notice recalls every one of them`)
+    }
   const maker = draft.maker_decides
   if (maker && !inText(maker)) rejected.push(`maker_decides is not word for word in the notice: "${maker}"`)
   return {

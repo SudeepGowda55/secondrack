@@ -54,6 +54,28 @@ export function readPattern(raw: string, pattern: string): Span | null {
   return span(y, got.M ? +got.M : undefined, got.D ? +got.D : undefined)
 }
 
+const PATTERNS = ["YYWW", "WWYY", "MMYY", "YYMM", "0MMYY", "DDDYY", "YYDDD", "YY-WW", "YY/WW", "WW-YY", "WW/YY", "MM-YY", "MM/YY", "YY-MM", "YY/MM", "YY?WW", "YY?MM", "MMDDYY", "DDMMYY", "YYMMDD", "YYYYMM", "MMYYYY", "YYYYWW", "YYYYMMDD", "MMDDYYYY"]
+const DATE_TEXT = new RegExp(`(?:${MONTHS.join("|")})[a-z]*\\.?\\s*(?:\\d{1,2},?\\s+)?\\d{4}|\\d{4}[/.-]\\d{1,2}(?:[/.-]\\d{1,2})?|\\d{1,2}[/.-](?:\\d{1,2}[/.-])?\\d{2,4}|\\d{1,2}-(?:${MONTHS.join("|")})[a-z]*-\\d{2,4}`, "gi")
+export const datesIn = (text: string) => text.match(DATE_TEXT) ?? []
+
+/**
+ * Which date pattern a code range follows. Notices often spell out an example ("16919 represents June 18, 2019"),
+ * so a pattern whose reading of both ends agrees with a date written in the notice wins over the model's guess.
+ */
+export function settleFormat(r: Range, notice: string): Range {
+  if (r.format === "date") return r
+  if ([r.from, r.to].every((x) => x === null || readDate(x)) && rangeProblem(r)) return { ...r, format: "date" }
+  if (!r.from || !r.to) return r
+  const spelled = datesIn(notice).filter((d) => /[a-z]/i.test(d)).map(readDate).filter((x) => x !== null)
+  const works = PATTERNS.filter((p) => !rangeProblem({ ...r, format: p }))
+  const agrees = works.filter((p) => [r.from!, r.to!].every((x) => {
+    const v = readPattern(x, p)!
+    return spelled.some((s) => s[0] <= v[0] && v[1] <= s[1])
+  }))
+  if (agrees.length) return agrees.includes(r.format) ? r : { ...r, format: agrees[0] }
+  return rangeProblem(r) && works.length === 1 ? { ...r, format: works[0] } : r
+}
+
 const digits = (s: string) => s.replace(/\D/g, "")
 
 export type Range = { from: string | null; to: string | null; format: string; first: number | null }

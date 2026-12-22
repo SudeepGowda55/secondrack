@@ -38,11 +38,13 @@ const averageLength = docs.reduce((a, d) => a + d.length, 0) / docs.length
 const seenIn = new Map<string, number>()
 for (const d of docs) for (const t of d.counts.keys()) seenIn.set(t, (seenIn.get(t) ?? 0) + 1)
 
-export function search(query: string, brand: string | null, limit: number): Notice[] {
-  const terms = [...new Set(words(query).map(stem))]
+/** Notices that name the brand and the kind of product, best first, dropping the long weak tail. */
+export function search(query: string, product: string, brand: string | null, limit: number): Notice[] {
+  const kind = words(product).map(stem)
+  const terms = [...new Set([...kind, ...words(query).map(stem)])]
   const mustContain = brand && ` ${words(brand).join(" ")} `
-  return docs
-    .filter((d) => !mustContain || d.text.includes(mustContain))
+  const ranked = docs
+    .filter((d) => (!mustContain || d.text.includes(mustContain)) && kind.some((k) => d.counts.has(k)))
     .map((d) => {
       let score = 0
       for (const t of terms) {
@@ -50,12 +52,11 @@ export function search(query: string, brand: string | null, limit: number): Noti
         if (!f) continue
         const df = seenIn.get(t)!
         const idf = Math.log(1 + (docs.length - df + 0.5) / (df + 0.5))
-        score += (idf * f * 2.2) / (f + 1.2 * (0.25 + (0.75 * d.length) / averageLength))
+        score += (kind.includes(t) ? 2 : 1) * (idf * f * 2.2) / (f + 1.2 * (0.25 + (0.75 * d.length) / averageLength))
       }
       return { n: d.n, score }
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.n.date.localeCompare(a.n.date))
-    .slice(0, limit)
-    .map((x) => x.n)
+  return ranked.filter((x) => x.score >= ranked[0].score * 0.5).slice(0, limit).map((x) => x.n)
 }

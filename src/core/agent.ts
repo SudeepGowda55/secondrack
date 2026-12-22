@@ -41,17 +41,6 @@ label: names or numbers the volunteer read off the item, copied exactly. Leave e
   return { ...item, brand: said(item.brand) ? item.brand : null, label: (item.label ?? []).filter((l) => said(l.value)) }
 }
 
-/** The model may only strike out notices about a different kind of product. */
-async function sameKind(says: string, product: string, brand: string | null, notices: Notice[]): Promise<Notice[]> {
-  if (!notices.length) return []
-  const { different } = await ask<{ different: string[] }>(
-    `You compare a donated item with recall notices. List in "different" the numbers of notices that are about a different kind of product, or a product the description clearly rules out. When unsure, leave the notice out of the list. Never judge whether the item is recalled.`,
-    [user(`Item: ${brand ? `${brand} ` : ""}${product}. ${says}\n\n${notices.map((n) => `${n.number}: ${n.title}. ${n.description.slice(0, 350)}`).join("\n\n")}`)],
-    "sort", { type: "object", required: ["different"], properties: { different: { type: "array", items: { type: "string" } } } }, 300,
-  )
-  return notices.filter((n) => !different.includes(n.number))
-}
-
 type Candidate = { notice: Notice; card: Card }
 type Known = Map<Field, string | null>
 
@@ -64,9 +53,9 @@ function run(check: Check, card: Card, notice: Notice, known: Known): Result | "
   if (check.kind === "starts_with") {
     if (listed(check).some((v) => startsWith(value, v))) return "pass"
   } else {
-    const best = (c: Check) => Math.max(0, ...listed(c).map((v) => textMatch(value, v)))
+    const best = (c: Check) => Math.max(0, ...listed(c).map((v) => textMatch(value, v) || (c.field === "name" ? textMatch(v, value) - 0.5 : 0)))
     const mine = best(check)
-    if (mine) {
+    if (mine > 0) {
       // "Flip XT" must beat "Flip" when both are on the card; a tie means the label can't tell them apart
       const others = card.units.flatMap((u) => u.checks).filter((c) => c !== check && c.field === check.field && c.kind === "one_of" && listed(c).join() !== listed(check).join())
       const rival = Math.max(0, ...others.map(best))
@@ -117,13 +106,11 @@ export async function next(says: string, answers: Answer[]): Promise<Step> {
   const item = await describe(says)
   const brandAnswer = answers.find((a) => a.field === "brand")
   const brand = brandAnswer ? brandAnswer.value : item.brand
-  const query = [item.product, item.product, ...item.other_words, says, ...item.label.map((l) => l.value)].join(" ")
-  const found = search(query, brand, 8)
+  const said = [...item.label.map((l) => l.value), ...(brand ? [] : answers.map((a) => a.value ?? ""))]
+  const found = search([says, ...item.other_words, ...said].join(" "), item.product, brand, 8)
   const none = (note: string): Step => ({ type: "done", verdict: "none", note, findings: [] })
   if (!found.length) return none(`No CPSC recall notice names ${brand ?? "this item"}. That is all this means: it is not a clearance.`)
-  const kept = await sameKind(says, item.product, brand, found)
-  if (!kept.length) return none(`No CPSC recall notice found for a ${brand ?? ""} ${item.product}. That is all this means: it is not a clearance.`.replace("  ", " "))
-  const names = kept.map((n) => ({ number: n.number, title: n.title }))
+  const names = found.map((n) => ({ number: n.number, title: n.title }))
 
   if (!brand && !brandAnswer)
     return {
@@ -131,7 +118,13 @@ export async function next(says: string, answers: Answer[]): Promise<Step> {
       question: { field: "brand", text: "What brand name is on it?", where: "Look on the front, then on any label underneath or inside.", options: [], from: names.map((n) => n.number) },
     }
 
-  const candidates = await Promise.all(kept.slice(0, 5).map(async (notice) => ({ notice, card: await readNotice(notice) })))
+  const candidates = await Promise.all(found.slice(0, 5).map(async (notice) => ({ notice, card: await readNotice(notice) })))
+  // When notices cover different products, a notice that gives no name or model must still ask which one it is
+  const products = new Set(candidates.flatMap((c) => c.card.units.map((u) => u.product)))
+  if (products.size > 1)
+    for (const c of candidates)
+      c.card = { ...c.card, units: c.card.units.map((u) => (u.checks.some((k) => k.field === "name" || k.field === "model") || !`${c.notice.title} ${c.notice.description}`.includes(u.product) ? u
+        : { ...u, checks: [{ field: "name", kind: "one_of", values: [u.product], stem: null, from: null, to: null, format: "text", first: null, quote: u.product }, ...u.checks] })) }
   const known: Known = new Map(item.label.map((l) => [l.field, l.value]))
   for (const a of answers) if (a.field !== "brand") known.set(a.field, a.value)
   const judged = candidates.map((c) => ({ ...c, ...judge(c, known) }))
