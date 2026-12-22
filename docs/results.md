@@ -2,7 +2,9 @@
 
 Partly. When both start from what a volunteer would type, the agent answers far more items, because it asks for the number that decides. When the rival is handed the whole label, the agent loses, and a reasoning model with the whole label got every case right.
 
-So the useful part is **choosing the question**. The part that turns a notice into rules and compares in code is not more accurate than the model it was meant to police.
+So **the label facts decide the answer**. Asking for them is what puts the agent ahead of a plain search. We have not shown that picking one question at a time beats a fixed "copy everything on the label": the best rival is exactly that. The part that turns a notice into rules and compares in code is less accurate than the reasoning model it was meant to police.
+
+The code as committed should not go public yet. On set 4 it called a recalled heater "outside this notice's range".
 
 ## The check
 
@@ -40,7 +42,9 @@ Raw output: `docs/runs/`. Later reruns on a set that had already been used for f
 
 ## The question
 
-The agent asked for the field that decides in 5, 7, 11 and 12 of 12 cases, with 1.3, 1.8, 2.1 and 2.7 questions per case. Code picks the question: it tries every value the notices name for each field and takes the field that leaves the fewest versions standing.
+The agent asked for the field that decides in 5, 7, 11 and 12 of 12 cases, with 1.3, 1.8, 2.1 and 2.7 questions per case. Those counts include every question asked. The **first** question after the brand was the deciding one in 5 of 7, 5 of 10, 7 of 12 and 6 of 12 cases; in the others no such question was asked. So the picker gets there, but often on the second try. Nobody checked how often "where to look" was right.
+
+Code picks the question: it tries every value the notices name for each field and takes the field that leaves the fewest versions standing.
 
 ## What went wrong
 
@@ -66,7 +70,9 @@ This needs a fresh frozen set before anyone claims it works. A match must also n
 
 ## Cost
 
-About $2.55 of Bedrock use for everything here, from CloudWatch token counts (Nova 2 Lite 1.64M in and 0.18M out, Ergo 0.05M in, 0.15M cache writes and 0.43M out) and the Sydney price list. The cache-write price is assumed to be 1.25 times input. The counts cover the whole AWS account for that evening, so they may include other use of the same two models.
+About $2.55 of Bedrock use for everything here, from CloudWatch token counts (Nova 2 Lite 1.64M in and 0.18M out, Ergo 0.05M in, 0.15M cache writes and 0.43M out) and the Sydney price list. Ergo cache writes are $1.25 per 1M. The Ergo prices are listed for Bedrock's "mantle" endpoint, and we assume the same for the calls made here. The counts cover the whole AWS account for that evening, so they may include other use of the same two models.
+
+On set 4 the agent cost about 2.3 cents an item, and the reasoning model with the whole label about 0.2 cents. With notices already read once, 12 set 3 items took 4 min 13 s, about 21 s each. The project's limit is $3 in total, so about $0.45 is left for the rest of the build and the public app: about 20 items at the agent's price, or about 230 at the cheaper one. Raising it is the owner's decision.
 
 ## Prior art, checked 23 December 2026
 
@@ -79,4 +85,4 @@ About $2.55 of Bedrock use for everything here, from CloudWatch token counts (No
 
 "Matching in code" and "quotes checked word for word" are therefore not new, and RecallCheck already says both to the same judges. What none of the four READMEs describe is starting from a plain description of a donated item and working out the one thing to look for next.
 
-GitHub searches for other entries to this competition found no thrift or donation recall checker. Entries that are private, or do not name the competition, would not show up.
+GitHub searches for other entries to this competition, by name, description and README, found no thrift or donation recall checker. The README search returned 279 repos, filtered by words in their names and descriptions only. The AWS Builder Center site was not searched, and entries that are private or do not name the competition would not show up.
