@@ -1,1 +1,74 @@
-{ "at": null, "notice": "23161", "says": "Pushchair for one child, black seat, silver metal frame, light green hood, big basket underneath. Mockingbird.", "answers": [] }
+{
+ "at": "2026-12-22",
+ "notice": "23161",
+ "says": "Mockingbird stroller for one child, black seat, silver frame, pale blue hood, big basket underneath.",
+ "card": {
+  "number": "23161",
+  "date": "2023-03-17",
+  "title": "Mockingbird Expands Recall to Include Single Strollers Due to Fall Hazard",
+  "url": "https://www.cpsc.gov/Recalls/2023/Mockingbird-Expands-Recall-to-Include-Single-Strollers-Due-to-Fall-Hazard",
+  "product": "Mockingbird Single Strollers",
+  "image": "/mockingbird.jpg",
+  "hazard": "The lower side of the stroller frame can crack, posing a fall risk to children in the stroller.",
+  "remedy": "Consumers should immediately stop using the recalled Single strollers and contact Mockingbird to receive a free frame reinforcement kit, which includes two frame clamps that attach to the sides of the stroller to reinforce the frame. Mockingbird is contacting all known purchasers directly."
+ },
+ "question": {
+  "field": "lot",
+  "where": "The lot number is a five-digit number that can be found on the white product label located on the inner left side of the stroller frame near the top of the basket.",
+  "limits": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only."
+ },
+ "limits": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+ "answers": [
+  {
+   "facts": [
+    {
+     "field": "lot",
+     "value": "20115"
+    }
+   ],
+   "decision": {
+    "verdict": "match",
+    "passage": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+    "fact": {
+     "field": "lot",
+     "value": "20115"
+    },
+    "veto": null
+   }
+  },
+  {
+   "facts": [
+    {
+     "field": "lot",
+     "value": "22300"
+    }
+   ],
+   "decision": {
+    "verdict": "outside",
+    "passage": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+    "fact": {
+     "field": "lot",
+     "value": "22300"
+    },
+    "veto": null
+   }
+  },
+  {
+   "facts": [
+    {
+     "field": "lot",
+     "value": "23174"
+    }
+   ],
+   "decision": {
+    "verdict": "match",
+    "passage": "The recall expansion includes Mockingbird Single Strollers with a lot number between 18322 and 22278, and lot numbers 23174 and 23175 only.",
+    "fact": {
+     "field": "lot",
+     "value": "23174"
+    },
+    "veto": null
+   }
+  }
+ ]
+}
