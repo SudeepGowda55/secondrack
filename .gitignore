@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+.env*
+amplify_outputs.json
+/.amplify/
+.next/
+*.mp4
+*.mov
+.secrets/
