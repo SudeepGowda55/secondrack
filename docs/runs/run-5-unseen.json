@@ -1,0 +1,340 @@
+{
+ "cases": "data/cases-5.json",
+ "at": "2026-12-22T23:21:53.168Z",
+ "model": "global.amazon.ergo-1.0",
+ "summary": {
+  "right": 11,
+  "of": 12,
+  "harmful": 0,
+  "listed": 12,
+  "firstQuestionDecides": 9,
+  "calls": 14,
+  "dollars": 0.0386
+ },
+ "rows": [
+  {
+   "id": "bnimble-2010-05",
+   "truth": "outside",
+   "decider": [
+    "date"
+   ],
+   "listed": "first words",
+   "verdict": "outside",
+   "passage": "This recall involves B-Nimble umbrella strollers manufactured on or after August 1, 2010.",
+   "fact": {
+    "field": "date",
+    "value": "May 14, 2010"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "date",
+     "value": "May 14, 2010"
+    }
+   ],
+   "firstDecides": true,
+   "calls": 1,
+   "cost": 0.001392,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "mockingbird-double-22590",
+   "truth": "match",
+   "decider": [
+    "lot"
+   ],
+   "listed": "first words",
+   "verdict": "match",
+   "passage": "The recall includes only Mockingbird Single-to-Double Strollers with a lot number between 20091 and 22602.",
+   "fact": {
+    "field": "lot",
+    "value": "22590"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "lot",
+     "value": "22590"
+    }
+   ],
+   "firstDecides": true,
+   "calls": 1,
+   "cost": 0.0015309999999999998,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "kolcraft-2009-03",
+   "truth": "match",
+   "decider": [
+    "model",
+    "date"
+   ],
+   "listed": "first words",
+   "verdict": "match",
+   "passage": "This recall includes Kolcraft Tender Vibes bassinets with model numbers KB021-ARC, KB022-VER, KB039-CMR1",
+   "fact": {
+    "field": "model",
+    "value": "KB022-VER"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "date",
+     "value": "March 2009"
+    },
+    {
+     "field": "model",
+     "value": "KB022-VER"
+    }
+   ],
+   "firstDecides": true,
+   "calls": 2,
+   "cost": 0.005130000000000001,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "jcp-sleigh-2007-03",
+   "truth": "outside",
+   "decider": [
+    "date"
+   ],
+   "listed": "first words",
+   "verdict": "error",
+   "error": "Error: The model gave no answer (max_tokens)",
+   "calls": 1,
+   "cost": 0.006886,
+   "ok": false,
+   "harmful": false
+  },
+  {
+   "id": "camplux-bd158",
+   "truth": "match",
+   "decider": [
+    "model",
+    "date"
+   ],
+   "listed": "first words",
+   "verdict": "match",
+   "passage": "BD158 6L 1.58 GPM 41,000 btu/hr On or before November 17, 2021",
+   "fact": {
+    "field": "date",
+    "value": "October 8, 2021"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "date",
+     "value": "October 8, 2021"
+    },
+    {
+     "field": "model",
+     "value": "BD158"
+    }
+   ],
+   "firstDecides": true,
+   "calls": 2,
+   "cost": 0.009254000000000002,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "holmes-g301",
+   "truth": "outside",
+   "decider": [
+    "date",
+    "lot",
+    "serial"
+   ],
+   "listed": "first words",
+   "verdict": "outside",
+   "passage": "Products affected have a code on the heater plug blade within the following range: G192 through G298. No other codes are affected.",
+   "fact": {
+    "field": "lot",
+    "value": "G301"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "model",
+     "value": "HOH3000"
+    },
+    {
+     "field": "lot",
+     "value": "G301"
+    }
+   ],
+   "firstDecides": false,
+   "calls": 2,
+   "cost": 0.004452,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "hug-tug-80214",
+   "truth": "match",
+   "decider": [
+    "model"
+   ],
+   "listed": "first words",
+   "verdict": "match",
+   "passage": "Sassy Hug N' Tug Monkey model #80214",
+   "fact": {
+    "field": "model",
+    "value": "80214"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "model",
+     "value": "80214"
+    }
+   ],
+   "firstDecides": true,
+   "calls": 1,
+   "cost": 0.001327,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "flying-ace-no-tag",
+   "truth": "unknown",
+   "decider": [
+    "date"
+   ],
+   "listed": "first words",
+   "verdict": "unknown",
+   "passage": null,
+   "fact": null,
+   "veto": null,
+   "facts": [
+    {
+     "field": "date",
+     "value": null
+    },
+    {
+     "field": "model",
+     "value": null
+    }
+   ],
+   "firstDecides": true,
+   "calls": 0,
+   "cost": 0,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "stanley-02033",
+   "truth": "match",
+   "decider": [
+    "model"
+   ],
+   "listed": "first words",
+   "verdict": "match",
+   "passage": "Trigger Action 12 ounces 20-02033, 20-02779, 20-02825",
+   "fact": {
+    "field": "model",
+    "value": "20-02033"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "name",
+     "value": "Trigger Action"
+    },
+    {
+     "field": "model",
+     "value": "20-02033"
+    }
+   ],
+   "firstDecides": false,
+   "calls": 2,
+   "cost": 0.005804999999999999,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "nash-crib-no-label",
+   "truth": "unknown",
+   "decider": [
+    "lot",
+    "date"
+   ],
+   "listed": "first words",
+   "verdict": "unknown",
+   "passage": null,
+   "fact": null,
+   "veto": null,
+   "facts": [
+    {
+     "field": "lot",
+     "value": null
+    },
+    {
+     "field": "date",
+     "value": null
+    }
+   ],
+   "firstDecides": true,
+   "calls": 0,
+   "cost": 0,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "west-elm-socket-sku",
+   "truth": "outside",
+   "decider": [
+    "model"
+   ],
+   "listed": "first words",
+   "verdict": "outside",
+   "passage": "Lamps with SKU numbers located on the socket assembly are not being recalled.",
+   "fact": {
+    "field": "model",
+    "value": "SKU 4308169 printed on the socket assembly"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "model",
+     "value": "SKU 4308169 printed on the socket assembly"
+    }
+   ],
+   "firstDecides": true,
+   "calls": 1,
+   "cost": 0.001548,
+   "ok": true,
+   "harmful": false
+  },
+  {
+   "id": "hyby-t1011",
+   "truth": "match",
+   "decider": [
+    "model",
+    "name"
+   ],
+   "listed": "first words",
+   "verdict": "match",
+   "passage": "The HYBY is type number T1011 and the LOCK is type number T0201.",
+   "fact": {
+    "field": "model",
+    "value": "T1011"
+   },
+   "veto": null,
+   "facts": [
+    {
+     "field": "model",
+     "value": "T1011"
+    }
+   ],
+   "firstDecides": true,
+   "calls": 1,
+   "cost": 0.001243,
+   "ok": true,
+   "harmful": false
+  }
+ ]
+}
