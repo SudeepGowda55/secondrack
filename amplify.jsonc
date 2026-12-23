@@ -5,7 +5,11 @@
     "build": "npx adapter-nodejs build --entrypoint dist-server/index.js --route /api --static-dir dist",
     "output_directory": ".amplify"
   },
-  "spa_fallback": "/index.html",
-  "routes": { "/how": { "to": "/how.html" } },
+  // spa_fallback does nothing on a build that also has a Node server, so each page is listed
+  "routes": {
+    "/how": { "to": "/how.html" },
+    "/shelf": { "to": "/index.html" },
+    "/shelf/*": { "to": "/index.html" }
+  },
   "backend": { "auth": { "appName": "Secondrack", "emailAndPassword": { "enabled": false } } }
 }
