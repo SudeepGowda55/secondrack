@@ -42,7 +42,7 @@ export function How() {
           <div><dt>10 of 12</dt><dd>first questions asked for the fact that decides.</dd></div>
           <div><dt>0.3 cents</dt><dd>of model use per item, about.</dd></div>
         </dl>
-        <p>Twelve is a small set, and no shop has used this yet. An earlier design that turned notices into rules for code to apply did worse, so it was dropped.</p>
+        <p>Twelve is a small set, and no shop has used this yet. Since that run the model no longer sees your description, only the notice and the label, and has more room to finish. The twelve were not run again. An earlier design that turned notices into rules for code to apply did worse, so it was dropped.</p>
 
         <h2>What it won't do</h2>
         <ul class="plainlist">
