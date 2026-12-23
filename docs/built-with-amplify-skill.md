@@ -51,7 +51,7 @@ Departures:
 ## Found by testing the live app
 
 - **The per-visitor cap wasn't holding.** The server read the wrong address header, so every request looked like a new visitor. The adapter's README gives the rule: the caller is fourth from the end of `X-Forwarded-For`. After the fix, three requests with different made-up headers counted as one visitor. The daily and total caps held throughout. Two deployments made before the fix, `aodzrntg6r` and `pjq31p2i6u`, kept answering at their own addresses with the old count. A deployment can't be deleted, and `access-control` needs an identity provider. So a migration renamed the database function that every call must reserve through. Those two and the three deployments after them were each tried once afterwards: all gave "compare it by eye", and the ledger did not move.
-- With the browser's public key, reading `shelf_items`, `model_calls` and `checks` is refused, and so is calling `reserve_call`. Sign-up answers `EMAIL_PASSWORD_SIGN_UP_DISABLED`.
+- With the browser's public key, reading `shelf_items`, `model_calls` and `checks` is refused, and so is calling `reserve_check`, the function that reserves a model call. Sign-up answers `EMAIL_PASSWORD_SIGN_UP_DISABLED`.
 - **The running server does not get the wide role.** The roles Amplify made for the app's two environments carry the AWS managed `PowerUserAccess` policy, and the skill says the build runs with it. The environment is in the default `Scoped` mode, so each deployment's server is held to its own session policy: logs, this app's cache, its own database, and one model. The Bedrock part that can run a model, as deployed:
 
   ```json
