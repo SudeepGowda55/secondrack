@@ -2,11 +2,11 @@ import { createServer, type IncomingMessage } from "node:http"
 import samples from "../data/samples.json" with { type: "json" }
 import { decide, type Decision, type Fact } from "../src/core/decide.ts"
 import { nextStep } from "../src/core/flow.ts"
-import { brandsFor, countNotices, getNotice, loadSnapshot, type Notice, search, SNAPSHOT } from "../src/core/notices.ts"
+import { alsoFor, brandsFor, countNotices, getNotice, LISTED, loadSnapshot, type Notice, search, SNAPSHOT } from "../src/core/notices.ts"
 import { FIELDS, type Field, pickQuestion } from "../src/core/question.ts"
 import type { Card, StepReply } from "../src/shared.ts"
 import { cpsc, refresh } from "./cpsc.ts"
-import { getShelf, isCode, putOnShelf, type Refusal, reserve, settle, storeDecision, storedDecision, takeOff, visitorOf } from "./store.ts"
+import { getShelf, isCode, putOnShelf, type Refusal, reserve, settle, storeDecision, storedDecision, takeOff, UNFINISHED, visitorOf } from "./store.ts"
 
 loadSnapshot(new URL("../data/recalls.json.gz", import.meta.url))
 
@@ -46,18 +46,20 @@ const card = (n: Notice): Card => ({ number: n.number, date: n.date, title: n.ti
 
 const same = (a: Fact[], b: Fact[]) => a.length === b.length && a.every((f, i) => f.field === b[i].field && f.value?.toUpperCase() === b[i].value?.toUpperCase())
 
+const sampleFor = (notice: Notice, facts: Fact[]) => notice.number === samples.notice && (samples.answers as { facts: Fact[]; decision: Decision }[]).find((a) => same(a.facts, facts))
+
 /** Stored answer, then a capped model call, then "compare it yourself". It never guesses. */
 async function step(notice: Notice, says: string, facts: Fact[], visitor: string): Promise<StepReply> {
   let from: "code" | "stored" | "model" = "code"
   let stopped: Refusal | "down" | null = null
   const result = await nextStep(notice, facts, async (canAsk): Promise<Decision> => {
     const cannot: Decision = { verdict: "unknown", passage: null, fact: null, veto: null }
-    const sample = notice.number === samples.notice && says === samples.says && (samples.answers as { facts: Fact[]; decision: Decision }[]).find((a) => same(a.facts, facts))
+    const sample = sampleFor(notice, facts)
     from = "stored"
     if (sample) return sample.decision
     let id: number
     try {
-      const stored = await storedDecision(notice.number, says, facts)
+      const stored = await storedDecision(notice.number, facts)
       if (stored) return stored
       const slot = await reserve(visitor)
       if (!slot.id) { stopped = slot.refused ?? "down"; return cannot }
@@ -70,20 +72,23 @@ async function step(notice: Notice, says: string, facts: Fact[], visitor: string
     }
     from = "model"
     try {
-      const { decision, cost } = await decide(says, notice, facts, canAsk)
+      const { decision, cost } = await decide(notice, facts, canAsk)
       await settle(id, cost).catch((e) => console.error("settle failed:", String(e)))
-      await storeDecision(notice.number, says, facts, decision).catch((e) => console.error("store failed:", String(e)))
+      await storeDecision(notice.number, facts, decision).catch((e) => console.error("store failed:", String(e)))
       return decision
     } catch (e) {
       console.error("model failed:", String(e))
       const cost = (e as { cost?: number }).cost
-      if (cost) await settle(id, cost).catch(() => {})
-      return { ...cannot, veto: "The check did not finish." }
+      const unfinished = { ...cannot, veto: UNFINISHED }
+      // A cost means the model ran and gave no answer. A timeout or refusal has none, and may work next time.
+      if (cost) await Promise.all([settle(id, cost), storeDecision(notice.number, facts, unfinished)]).catch((e) => console.error("store failed:", String(e)))
+      return unfinished
     }
   })
   if ("question" in result) return { question: result.question, from }
   const limits = pickQuestion(notice)?.limits ?? null
-  return { ...result, limits, from, stopped }
+  const also = result.verdict === "outside" ? alsoFor(says, notice, facts.flatMap((f) => (f.value && f.field !== "date" && f.field !== "name" ? [f.value] : []))) : []
+  return { ...result, limits, from, stopped, also }
 }
 
 async function route(req: IncomingMessage): Promise<unknown> {
@@ -100,7 +105,7 @@ async function route(req: IncomingMessage): Promise<unknown> {
     const q = text(url.searchParams.get("q"), 200)
     if (q.length < 2) throw new Bad(400, "Say what the item is")
     await refresh()
-    return { cards: search(q, 8).map(card), up: cpsc.up, snapshot: SNAPSHOT }
+    return { cards: search(q, LISTED).map(card), up: cpsc.up, snapshot: SNAPSHOT }
   }
   if (at === "POST /api/step") {
     const b = await body(req)
@@ -118,7 +123,7 @@ async function route(req: IncomingMessage): Promise<unknown> {
     const says = text(b.says, 300)
     const facts = readFacts(b.facts)
     // The reason on the tag comes from the server's own answer, never from what the browser claims
-    const answer = facts.length ? await stored(notice, says, facts) : null
+    const answer = facts.length ? await stored(notice, facts) : null
     if (answer?.verdict === "outside") throw new Bad(409, "This notice does not cover the item")
     const saved = await putOnShelf(isCode(b.code) ? b.code : null, visitor, {
       item: text(b.item, 120) || notice.products[0]?.slice(0, 120) || notice.title.slice(0, 120), number: notice.number,
@@ -138,10 +143,10 @@ async function route(req: IncomingMessage): Promise<unknown> {
 }
 
 /** The answer already given for these facts, without another model call. */
-async function stored(notice: Notice, says: string, facts: Fact[]) {
+async function stored(notice: Notice, facts: Fact[]) {
   const r = await nextStep(notice, facts, async () => {
-    const sample = notice.number === samples.notice && (samples.answers as { facts: Fact[]; decision: Decision }[]).find((a) => same(a.facts, facts))
-    return (sample ? sample.decision : await storedDecision(notice.number, says, facts)) ?? { verdict: "unknown", passage: null, fact: null, veto: null }
+    const sample = sampleFor(notice, facts)
+    return (sample ? sample.decision : await storedDecision(notice.number, facts)) ?? { verdict: "unknown", passage: null, fact: null, veto: null }
   })
   return "verdict" in r ? r : null
 }

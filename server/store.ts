@@ -28,19 +28,22 @@ async function must<T>(q: PromiseLike<unknown>): Promise<T> {
 /** Kept as a keyed hash, never as an address. An IPv6 phone changes the end of its address, so only its network counts. */
 export const visitorOf = (ip: string) => createHmac("sha256", process.env.VISITOR_SALT ?? "local").update(ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip).digest("hex").slice(0, 24)
 
-const keyOf = (number: string, says: string, facts: Fact[]) =>
-  createHash("sha256").update(JSON.stringify([number, says.toLowerCase().replace(/\s+/g, " ").trim(), facts.map((f) => [f.field, f.value?.toUpperCase().trim() ?? null])])).digest("hex")
+const keyOf = (number: string, facts: Fact[]) =>
+  createHash("sha256").update(JSON.stringify([number, facts.map((f) => [f.field, f.value?.toUpperCase().replace(/\s+/g, " ").trim() ?? null])])).digest("hex")
 
-export async function storedDecision(number: string, says: string, facts: Fact[]): Promise<Decision | null> {
-  const row = await must<{ decision: Decision } | null>(db().from("checks").select("decision").eq("key", keyOf(number, says, facts)).maybeSingle())
-  return row?.decision ?? null
+export const UNFINISHED = "The check did not finish."
+/** A check that ran out of room is kept for a day, so trying again at once costs nothing. */
+export async function storedDecision(number: string, facts: Fact[]): Promise<Decision | null> {
+  const row = await must<{ decision: Decision; created_at: string } | null>(db().from("checks").select("decision,created_at").eq("key", keyOf(number, facts)).maybeSingle())
+  if (!row || ("veto" in row.decision && row.decision.veto === UNFINISHED && Date.now() - Date.parse(row.created_at) > 86_400_000)) return null
+  return row.decision
 }
-export const storeDecision = (number: string, says: string, facts: Fact[], decision: Decision) =>
-  must(db().from("checks").upsert({ key: keyOf(number, says, facts), number, says, decision }, { onConflict: "key" }))
+export const storeDecision = (number: string, facts: Fact[], decision: Decision) =>
+  must(db().from("checks").upsert({ key: keyOf(number, facts), number, decision, created_at: new Date().toISOString() }, { onConflict: "key" }))
 
 export type Refusal = "life" | "day" | "person"
 export const reserve = (visitor: string) =>
-  must<{ id?: number; refused?: Refusal }>(db().rpc("reserve_call", { p_visitor: visitor, p_worst: micros(WORST_CALL), p_day: CAPS.day, p_person: CAPS.person, p_life: micros(CAPS.dollars) }))
+  must<{ id?: number; refused?: Refusal }>(db().rpc("reserve_check", { p_visitor: visitor, p_worst: micros(WORST_CALL), p_day: CAPS.day, p_person: CAPS.person, p_life: micros(CAPS.dollars) }))
 export const settle = (id: number, dollars: number) => must(db().from("model_calls").update({ micros: micros(dollars), settled: true }).eq("id", id))
 export async function spent() {
   const rows = await must<{ micros: number }[]>(db().from("model_calls").select("micros").limit(1000))

@@ -5,7 +5,8 @@ const client = new BedrockRuntimeClient({ region: process.env.BEDROCK_REGION ?? 
 
 // US dollars per token, Sydney, read 23 December 2026
 const PRICE = { input: 1e-6, cacheWrite: 1.25e-6, output: 3e-6 }
-export const MAX_TOKENS = 2000
+// Ergo always reasons at one fixed effort, and its reasoning counts here
+export const MAX_TOKENS = 4000
 /** The most one call can cost: prompt text is capped at 12,000 characters, about 4,000 tokens. */
 export const WORST_CALL = 4000 * PRICE.cacheWrite + MAX_TOKENS * PRICE.output
 

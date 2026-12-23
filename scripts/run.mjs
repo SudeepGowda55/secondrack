@@ -23,7 +23,7 @@ for (const c of cases.filter((c) => !only || c.id === only)) {
       const notice = getNotice(c.recall)
       for (;;) {
         const step = await nextStep(notice, facts, async (canAsk) => {
-          const r = await decide(c.says, notice, facts, canAsk)
+          const r = await decide(notice, facts, canAsk)
           cost += r.cost
           calls++
           return r.decision
