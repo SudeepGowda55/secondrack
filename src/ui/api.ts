@@ -73,7 +73,10 @@ export async function setAside(entry: Entry, tag: ShelfItem) {
   }
 }
 let sending: Promise<void> | null = null
-/** An item leaves this phone only once the shelf has it. */
+/**
+ * An item leaves this phone only once the shelf has it.
+ * shortcut: a page closed between the save and the reply sends the item twice. Give each item an id with a unique index if shops see doubles.
+ */
 export const sendWaiting = () => (sending ??= (async () => {
   for (const w of navigator.onLine ? phone.waiting : []) {
     try { await put(w) } catch { continue }

@@ -8,5 +8,5 @@ self.addEventListener("fetch", (e) => {
   const page = e.request.mode === "navigate"
   // Pages: newest first, saved copy when offline. Built files have a hash in the name, so the saved one is right.
   const fresh = () => fetch(e.request).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(KEEP).then((c) => c.put(page && url.pathname !== "/how" ? "/" : e.request, copy)) } return r })
-  e.respondWith(page ? fresh().catch(() => caches.match(url.pathname === "/how" ? e.request : "/").then((r) => r ?? caches.match("/"))) : caches.match(e.request).then((r) => r ?? fresh()))
+  e.respondWith(page ? fresh().catch(() => caches.match(url.pathname === "/how" ? e.request : "/").then((r) => r ?? caches.match("/"))) : caches.match(e.request, { ignoreVary: true }).then((r) => r ?? fresh()))
 })

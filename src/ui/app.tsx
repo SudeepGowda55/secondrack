@@ -1,6 +1,5 @@
 import type { ComponentChildren } from "preact"
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks"
-import { sendWaiting } from "./api.ts"
 import { Check } from "./check.tsx"
 import { How } from "./how.tsx"
 import { hangRack, type Mood } from "./rack.ts"
@@ -47,8 +46,7 @@ export function App() {
   useLayoutEffect(() => {
     try { rack = hangRack(canvas.current!) } catch (e) { console.warn("The rail needs WebGL2:", e) }
     if (!rack) document.documentElement.classList.add("no-rack")
-    const set = () => { setOnline(navigator.onLine); sendWaiting() }
-    sendWaiting()
+    const set = () => setOnline(navigator.onLine)
     addEventListener("online", set)
     addEventListener("offline", set)
   }, [])
