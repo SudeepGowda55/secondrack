@@ -1,0 +1,67 @@
+$ aws amplifygen3 deployment list
+DEPLOYMENT ID        ENVIRONMENT  STATUS     CREATED AT            URL
+95e036opzg (ACTIVE)  preview      SUCCEEDED  2026-12-23 05:32 IST  https://95e036opzg--secondrack.amplify.app
+d6vmmlqrk2           preview      SUCCEEDED  2026-12-23 05:28 IST  https://d6vmmlqrk2--secondrack.amplify.app
+w1rhbvbjl1           preview      SUCCEEDED  2026-12-23 05:25 IST  https://w1rhbvbjl1--secondrack.amplify.app
+pjq31p2i6u           preview      SUCCEEDED  2026-12-23 05:11 IST  https://pjq31p2i6u--secondrack.amplify.app
+aodzrntg6r           preview      SUCCEEDED  2026-12-23 04:58 IST  https://aodzrntg6r--secondrack.amplify.app
+
+$ aws amplifygen3 app get
+App overview
+  App name:         secondrack
+  ARN:              arn:aws:amplifygen3:ap-southeast-2:<account>:app/secondrack
+  Install command:  npm ci
+  Build command:    npx adapter-nodejs build --entrypoint dist-server/index.js --route /api --static-dir dist
+  Output dir:       .amplify
+  CreatedAt:        2026-12-23 04:57 IST
+  UpdatedAt:        2026-12-23 04:57 IST
+
+Backend
+  Status:  READY
+
+  Database usage:
+    BCU-hours this month: 0.00
+    Last used:            2026-12-23 05:35 IST
+
+  Applied settings, from the branch of each environment's active deployment:
+  ENVIRONMENT  BRANCH         MAX CAPACITY (BCU)  BACKUP RETENTION DAYS  AUTH
+  preview      source-upload  1                   1                      set
+  production   -              -                   -                      -
+
+Security
+  Firewall:  Secured by default
+
+Environments
+  NAME        TYPE        URL
+  preview     PREVIEW     https://preview-3xuc--secondrack.amplify.app
+  production  PRODUCTION  -
+
+$ aws amplifygen3 integration get -n secondrack-ergo
+Integration 'secondrack-ergo'
+  Type:       aws:bedrock:model
+  Model:      global.amazon.ergo-1.0
+  CreatedAt:  2026-12-23 04:58 IST
+  UpdatedAt:  2026-12-23 04:58 IST
+
+Environment variables (resolved at deploy time):
+  BEDROCK_REGION   = ap-southeast-2
+  BEDROCK_MODEL_ID = global.amazon.ergo-1.0
+
+Referenced by:
+  secondrack (current)
+    preview
+
+$ aws amplifygen3 var list -e preview
+2 variables provided by connected integrations not shown. Pass --all to list them.
+CALLS_PER_DAY=25
+CALLS_PER_PERSON=8
+MODEL_BUDGET_DOLLARS=0.30
+SITE_URL=https://preview-3xuc--secondrack.amplify.app
+VISITOR_SALT=******
+
+$ aws amplifygen3 migration list
+Migrations for environment 'preview' of app 'secondrack': 1 applied, 0 pending
+  Latest migration run: SUCCEEDED (deployment 95e036opzg)
+
+  MIGRATION                         STATUS   APPLIED AT            DEPLOYMENT
+  20261223060000_shelves_and_spend  applied  2026-12-23 05:00 IST  aodzrntg6r
