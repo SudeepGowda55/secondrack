@@ -1,10 +1,47 @@
-# Does the agent beat a search and one model call?
+# Results
+
+Two parts: the design that ships, then the earlier one it replaced and why.
+
+## What ships: set 5
+
+Code finds the notice and picks the question. One reasoning-model call (Ergo 1.0) gives the verdict from that notice. Code can only object, which turns an answer into "can't tell".
+
+Twelve new cases (`data/cases-5.json`) were frozen with their answers, then run once through that code. No model had seen them. Raw run: `docs/runs/run-5-unseen.json`.
+
+| | |
+|---|---|
+| Right notice and right verdict | 11 of 12 |
+| Harmful answers | 0 |
+| Right notice in the list from the volunteer's first words | 12 of 12 |
+| First question asked for the deciding fact | 10 of 12 |
+| Model calls, cost | 14, $0.0386 |
+
+How the set was made, and what it can't tell you:
+
+- The notices came from a seeded random draw (`scripts/draw-5.mjs`) over notices after 2009 with a longer description and at least one digit in it. We kept twelve of the 18 drawn, by hand, passing over those that name no usable label fact. Those are therefore not measured.
+- Items and labels are made up. The simulated volunteer always taps the right picture, so tapping the wrong one is not measured.
+- The free steps, search and first question, were run on these cases before the freeze, with no code change between.
+- The miss is `jcp-sleigh-2007-03`. The model used up its tokens and gave no answer. The app shows that as "can't tell, set it aside".
+- The run file's summary says 9 for the first question. It leaves out the case with no answer, whose first question was right. `scripts/free.mjs` on the code of that day gives 10.
+- The question picker was widened after this run and now gets 12 of 12 here. That is no longer an unseen result, so it is not claimed.
+- No rival was run on this set. On sets 3 and 4 a search plus one Ergo call, given the whole label at once, scored 12 of 12. What this adds is asking for the right line of the label, not better judgement.
+- Twelve cases, run once. One case either way is noise.
+
+On the 48 older cases, all seen before, the free steps list the right notice for 47 from the first words (48 once the brand is given), and the first question decides in 47.
+
+---
+
+# The earlier design
+
+*Written before the design above. "The agent" here is code that is no longer in the app.*
+
+## Does the agent beat a search and one model call?
 
 Partly. When both start from what a volunteer would type, the agent answers far more items, because it asks for the number that decides. When the rival is handed the whole label, the agent loses, and a reasoning model with the whole label got every case right.
 
 So **the label facts decide the answer**. Asking for them is what puts the agent ahead of a plain search. We have not shown that picking one question at a time beats a fixed "copy everything on the label": the best rival is exactly that. The part that turns a notice into rules and compares in code is less accurate than the reasoning model it was meant to police.
 
-The code as committed should not go public yet. On set 4 it called a recalled heater "outside this notice's range".
+That code never went public. On set 4 it called a recalled heater "outside this notice's range".
 
 ## The check
 
@@ -58,21 +95,21 @@ Code picks the question: it tries every value the notices name for each field an
 
 Set 3 was frozen without first reading every other notice for each brand. One was checked afterwards: notice 19029 also covers A. O. Smith, with serials 1115 to 1631, so 1810 is outside both and the answer stands. Some notices in sets 2 to 4 had been skimmed while choosing cases, before the code was finished.
 
-## What this supports next
+## What this led to
 
-Not tested yet:
+The design that ships, tested on set 5 above:
 
 1. Keep the question picker and the "where to look" quote.
 2. Let the reasoning model give the verdict once the answers are in, with the passage it rests on.
 3. Give code a veto, not the vote. The recall number must exist and the passage must be word for word in the notice. If code can read the numbers and disagrees, the answer becomes "can't tell, set aside".
 
-This needs a fresh frozen set before anyone claims it works. A match must also never rest on a product name alone when another notice fits the item better.
+A match can still rest on a product name alone when another notice fits the item better. The volunteer picking from pictures is the only guard against that.
 
 ## Cost
 
-About $2.55 of Bedrock use for everything here, from CloudWatch token counts (Nova 2 Lite 1.64M in and 0.18M out, Ergo 0.05M in, 0.15M cache writes and 0.43M out) and the Sydney price list. Ergo cache writes are $1.25 per 1M. The Ergo prices are listed for Bedrock's "mantle" endpoint, and we assume the same for the calls made here. The counts cover the whole AWS account for that evening, so they may include other use of the same two models.
+About $2.55 of Bedrock use for everything in this older part, from CloudWatch token counts (Nova 2 Lite 1.64M in and 0.18M out, Ergo 0.05M in, 0.15M cache writes and 0.43M out) and the Sydney price list. Ergo cache writes are $1.25 per 1M. The Ergo prices are listed for Bedrock's "mantle" endpoint, and we assume the same for the calls made here. The counts cover the whole AWS account for that evening, so they may include other use of the same two models.
 
-On set 4 the agent cost about 2.3 cents an item, and the reasoning model with the whole label about 0.2 cents. With notices already read once, 12 set 3 items took 4 min 13 s, about 21 s each. The project's limit is $3 in total, so about $0.45 is left for the rest of the build and the public app: about 20 items at the agent's price, or about 230 at the cheaper one. Raising it is the owner's decision.
+On set 4 the agent cost about 2.3 cents an item, and the reasoning model with the whole label about 0.2 cents. With notices already read once, 12 set 3 items took 4 min 13 s, about 21 s each. The project's limit is $3 in total.
 
 ## Prior art, checked 23 December 2026
 
