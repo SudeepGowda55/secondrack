@@ -7,6 +7,8 @@ export type Result = {
   from: "code" | "stored" | "model"
   /** Set when no model call was allowed: the notice's own words are shown to compare by eye */
   stopped: "life" | "day" | "person" | "down" | null
+  /** Only on "outside": other notices on the volunteer's list that may cover the item, newest first */
+  also: string[]
 }
 export type StepReply = { question: Question; from: string } | Result
 export type ShelfItem = {

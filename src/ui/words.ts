@@ -20,7 +20,8 @@ export const ASK: Record<Field, string> = {
   model: "What's the model number?", upc: "What's the UPC number?", name: "What name is printed on it?",
 }
 export const EXAMPLE: Record<Field, string> = { lot: "20115", serial: "N005249", date: "05/2019 or 1905", model: "HOH3000", upc: "0 12345 67890 5", name: "Tender Vibes" }
-export const ELSEWHERE = "The notice doesn't say where to look. Try underneath, inside the battery door, on the cord tag and on any sewn-in label."
+export const ELSEWHERE = "We couldn't find where to look in this notice. Try underneath, inside the battery door, on the cord tag and on any sewn-in label."
+export const ALSO = (later: boolean) => `${later ? "A later" : "Another"} notice may cover this item.`
 export const LABEL = FIELDS
 export const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 export const factLine = (f: Fact) => `${cap(FIELDS[f.field])}: ${f.value ?? "not found"}`

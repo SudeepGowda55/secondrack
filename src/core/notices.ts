@@ -60,6 +60,7 @@ export function loadSnapshot(path: string | URL) {
 export const getNotice = (number: string) => byNumber.get(number)
 export const countNotices = () => docs.length
 
+export const LISTED = 8
 /** BM25 over title, product, maker and description. No model, so looking is free. */
 export function search(text: string, limit: number): Notice[] {
   const terms = [...new Set(words(text))].filter((t) => !SKIP.has(t) && t.length > 1)
@@ -80,7 +81,20 @@ export function search(text: string, limit: number): Notice[] {
     })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || b.notice.date.localeCompare(a.notice.date))
-  return ranked.filter((x) => x.score >= Math.max(5, ranked[0].score * 0.45)).slice(0, limit).map((x) => x.notice)
+  const found = ranked.filter((x) => x.score >= Math.max(5, ranked[0].score * 0.45)).slice(0, limit).map((x) => x.notice)
+  // Notices for one product trade places so the newest comes first: a recall is often widened later
+  const newest = Map.groupBy([...found].sort((a, b) => b.date.localeCompare(a.date)), productOf)
+  return found.map((n) => newest.get(productOf(n))!.shift()!)
+}
+
+const productOf = (n: Notice) => words(n.products[0] ?? n.title).join(" ")
+const codes = (s: string) => (s.toUpperCase().match(/[A-Z0-9][A-Z0-9_./-]*[A-Z0-9]/g) ?? []).map((c) => c.replace(/[^A-Z0-9]/g, ""))
+/** Other notices on the volunteer's list for the same product, or that print the model, serial or lot just read. Newest first. */
+export function alsoFor(says: string, notice: Notice, read: string[]): string[] {
+  const values = read.map((v) => v.toUpperCase().replace(/[^A-Z0-9]/g, "")).filter((v) => v.length > 2 && /\d/.test(v))
+  return search(says, LISTED)
+    .filter((n) => n.number !== notice.number && (productOf(n) === productOf(notice) || codes(`${n.title} ${n.products.join(" ")} ${n.description}`).some((c) => values.includes(c))))
+    .sort((a, b) => b.date.localeCompare(a.date)).map((n) => n.number)
 }
 
 const KINDS: Record<string, string> = { stroller: "stroller", cot: "crib|bassinet|crib mattress|play ?yard", heater: "heater", toy: "toy|doll|playset|ride-on", kitchen: "cooker|blender|kettle|mug|toaster|fryer|coffee", lamp: "lamp|light" }

@@ -37,7 +37,7 @@ export function step(number: string, says: string, facts: Fact[]): Promise<StepR
   if (isSample(number, says)) {
     if (!facts.length) return Promise.resolve({ question: SAMPLE.question, from: "code" })
     const known = SAMPLE.answers.find((a) => a.facts.length === facts.length && a.facts.every((f, i) => f.field === facts[i].field && f.value === facts[i].value))
-    if (known) return Promise.resolve({ ...known.decision, limits: SAMPLE.limits, from: "stored", stopped: null })
+    if (known) return Promise.resolve({ ...known.decision, limits: SAMPLE.limits, from: "stored", stopped: null, also: [] })
   }
   return call("step", { number, says, facts })
 }

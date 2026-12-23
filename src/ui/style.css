@@ -87,6 +87,9 @@ h2.small, .proof span { font: 600 1rem/1.4 "Sofia Sans Variable", sans-serif; co
 .where, blockquote { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); line-height: 1.28; font-weight: 500; max-width: 30ch; margin: 0 0 1.2rem; text-wrap: pretty; }
 .source { display: flex; gap: .8rem; align-items: center; font-size: .98rem; color: var(--soft); }
 .source .photo { width: 58px; height: 58px; flex: none; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; font-size: .75rem; text-align: center; }
+.also { display: flex; gap: 1.1rem; align-items: flex-start; margin-bottom: 2.2rem; padding-bottom: 1.8rem; border-bottom: 1px solid var(--line); }
+.also .photo { width: clamp(84px, 22vw, 132px); aspect-ratio: 1; flex: none; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; }
+.also p { margin-bottom: 1rem; }
 .labels { margin-bottom: 1.6rem; }
 .label { display: inline-block; margin: .6rem .9rem .2rem 0; padding: .8rem 1.3rem; border: 2px solid var(--ink); border-radius: 10px; background: #fff; text-align: left; font-weight: 500; transition: transform .16s, background .16s; }
 .label small { display: block; }

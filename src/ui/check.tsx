@@ -5,7 +5,7 @@ import type { Card, Result, ShelfItem, StepReply } from "../shared.ts"
 import { call, Failed, isSample, phone, SAMPLE, setAside, step } from "./api.ts"
 import { Rail, Table } from "./app.tsx"
 import { ShareShelf, Tag } from "./tag.tsx"
-import { ASK, cap, day, ELSEWHERE, EXAMPLE, HOW, LABEL, STOPPED, VERDICT } from "./words.ts"
+import { ALSO, ASK, cap, day, ELSEWHERE, EXAMPLE, HOW, LABEL, STOPPED, VERDICT } from "./words.ts"
 
 type Item = { card: Card; says: string; cards: Card[] }
 type View =
@@ -134,11 +134,23 @@ export function Check() {
   if (view.at === "answer") {
     const { result, card } = view
     const v = VERDICT[result.verdict]
+    const rest = view.cards.filter((c) => c.number !== card.number)
+    const also = (result.also ?? []).map((n) => rest.find((c) => c.number === n)).find(Boolean)
     return (
       <>
         <Rail title={result.stopped ? "Compare it by eye" : v.title} at={at} mood={result.verdict} />
         <Table at={at}>
           <p class="lead">{result.stopped ? `${STOPPED[result.stopped]} ${result.limits ? "Compare the label with the notice's own words:" : "We couldn't pick out the affected numbers in this notice. Open it, compare the label with it, and keep the item back until you have."}` : v.line}</p>
+          {also && (
+            <section class="also">
+              <Photo card={also} />
+              <div>
+                <h2>{ALSO(also.date > card.date)}</h2>
+                <p>{also.title}, {day(also.date)}.</p>
+                <button class="go" disabled={!!busy} onClick={() => move({ card: also, says: view.says, cards: rest }, [])}>Check that notice</button>
+              </div>
+            </section>
+          )}
           <div class="two">
             <section class="proof">
               {view.facts.map((f) => <p key={f.field}><span>On the item</span><b>{cap(LABEL[f.field])} {f.value ?? "not found"}</b></p>)}
@@ -149,8 +161,8 @@ export function Check() {
             <section>
               {result.verdict === "outside"
                 ? <>
-                    {view.cards.length > 1 && <button class="go" onClick={() => go({ at: "pick", says: view.says, cards: view.cards.filter((c) => c.number !== card.number) })}>Look at the other notices</button>}
-                    <button class={view.cards.length > 1 ? "plain" : "go"} onClick={() => go({ at: "start" })}>Check another item</button>
+                    {rest.length > 0 && <button class={also ? "plain" : "go"} onClick={() => go({ at: "pick", says: view.says, cards: rest })}>Look at the other notices</button>}
+                    <button class={rest.length ? "plain" : "go"} onClick={() => go({ at: "start" })}>Check another item</button>
                     {isSample(card.number, view.says) && <button class="plain" onClick={practise}>Try another label</button>}
                   </>
                 : <PutAside sample={isSample(card.number, view.says)} busy={!!busy} onPut={(item, by) => work("Writing the tag", async () => {
