@@ -50,7 +50,7 @@ Departures:
 
 ## Found by testing the live app
 
-- **The per-visitor cap wasn't holding.** The server read the wrong address header, so every request looked like a new visitor. The adapter's README gives the rule: the caller is fourth from the end of `X-Forwarded-For`. After the fix, three requests with different made-up headers counted as one visitor. The daily and total caps held throughout.
+- **The per-visitor cap wasn't holding.** The server read the wrong address header, so every request looked like a new visitor. The adapter's README gives the rule: the caller is fourth from the end of `X-Forwarded-For`. After the fix, three requests with different made-up headers counted as one visitor. The daily and total caps held throughout. Two deployments made before the fix, `aodzrntg6r` and `pjq31p2i6u`, still answer at their own addresses with the old count. The daily and total caps cover them too, because they share the ledger.
 - With the browser's public key, reading `shelf_items`, `model_calls` and `checks` is refused, and so is calling `reserve_call`. Sign-up answers `EMAIL_PASSWORD_SIGN_UP_DISABLED`.
 - The roles Amplify made for the app's two environments carry the AWS managed `PowerUserAccess` policy. That is the platform's default and wider than this app needs. It was left as made.
 

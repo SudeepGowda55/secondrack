@@ -16,7 +16,7 @@ Today they can search cpsc.gov, if they know the brand and the exact model, then
 
 - US law bars selling a product under a recall the public was told about ([15 U.S.C. 2068(a)(2)(B)](https://www.law.cornell.edu/uscode/text/15/2068)).
 - CPSC says its rules cover "[thrift stores, consignment stores, charities](https://www.cpsc.gov/Business--Manufacturing/Business-Education/ResaleThrift-Stores-Information-Center), and individuals holding yard sales and flea markets".
-- Big shops with stock systems still get it wrong. TJX agreed to pay $13 million after "at least 1,205 units of 21 different recalled consumer products" were sold. 960 of those units "posed a risk of infant fatalities" ([Federal Register, 2022](https://www.govinfo.gov/content/pkg/FR-2022-08-05/html/2022-16816.htm)).
+- Big shops with stock systems still get it wrong. CPSC charged that TJX sold "at least 1,205 units of 21 different recalled consumer products", and that 960 of them "posed a risk of infant fatalities". TJX paid $13 million to settle, without admitting a knowing violation ([Federal Register, 2022](https://www.govinfo.gov/content/pkg/FR-2022-08-05/html/2022-16816.htm)).
 - In 1999 CPSC's chair said its study found recalled, banned or substandard items in "[almost 70 percent of thrift stores](https://www.cbsnews.com/news/danger-lurking-in-thrift-shop)". That is old, and not only about recalls. We found no newer US figure.
 
 ## How it works
