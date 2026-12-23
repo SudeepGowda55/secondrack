@@ -15,6 +15,8 @@ const NAMES: Record<Exclude<Field, "name">, RegExp> = {
 }
 const PLACE = /\b(printed|located|found|appears?|label\w*|sticker|stamped|engraved|embossed|molded|imprinted|etched|sewn|tag|hangtag|underside|bottom of|back of|inside)\b/i
 const SHOWN = /\b(printed|located|found|appears?|stamped|engraved|embossed|molded|imprinted|etched|sewn|affixed)\b/i
+const ON_ITEM = /\b(undersides?|bottom|back|rear|sides?|front|inside|interior|top|base|handle|door|(data|rating|name|metal)[- ]?plate|cord|plug|frame|sole|collar|waist\w*|seams?|label|sticker|hang ?tag|tag)\b/i
+const MARK = /\b(numbers?|codes?|label|sticker|tag|plate|#)\b|[“"][^”"]*\d[^”"]*[”"]/i
 const LIMIT = /\b(between|through|from|begin\w*|start\w*|end(s|ing)? (in|with)|only|before|after|prior|or (earlier|later)|ranging|range)\b|\d\s*(-|–|to)\s*\d/i
 
 /** Sentences exactly as printed. "No. 5", "in. wide" and "St. Louis" don't end one. */
@@ -25,6 +27,8 @@ export function pickQuestion(notice: Notice, asked: Field[] = [], only?: Field):
   const lines = sentences(notice.description)
   // "is printed on" beats a sentence that only happens to say "label"
   const place = (l: string[]) => l.find((x) => SHOWN.test(x)) ?? l.find((x) => PLACE.test(x)) ?? null
+  // No sentence names the field: any sentence that puts a label or number somewhere on the item still says where to look
+  const anywhere = lines.find((x) => SHOWN.test(x) && ON_ITEM.test(x) && MARK.test(x)) ?? null
   const scored = (Object.keys(NAMES) as (keyof typeof NAMES)[]).filter((f) => !asked.includes(f) && (!only || f === only)).map((field) => {
     const named = lines.filter((l) => NAMES[field].test(l))
     const limits = named.filter((l) => LIMIT.test(l) && /\d/.test(l))
@@ -32,7 +36,7 @@ export function pickQuestion(notice: Notice, asked: Field[] = [], only?: Field):
     const close = limits.filter((l) => new RegExp(`(?:${NAMES[field].source}).{0,60}?(?:${LIMIT.source})`, "i").test(l))
     const weight = { lot: 1.3, serial: 1.2, date: 1.25, model: 0.6, upc: 0.2 }[field]
     const score = (named.length ? 1 : 0) * weight + (limits.length ? 1 : 0) * weight + (close.length ? 1.5 : 0) * weight
-    return { field, score, where: place(named), limits: close[0] ?? limits[0] ?? null }
+    return { field, score, where: place(named) ?? anywhere, limits: close[0] ?? limits[0] ?? null }
   }).filter((s) => s.score > 0).sort((a, b) => b.score - a.score)
   const best = scored[0]
   if (best) return { field: best.field, where: best.where, limits: best.limits }
