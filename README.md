@@ -80,7 +80,7 @@ Not a single small shop. The likely buyer is an organisation that runs many: a c
 
 ## Cost to run
 
-Hosting and database fit in Amplify's free Basic plan. The model is the only paid part, about 0.3 cents an item. The public demo stops itself at 25 model calls a day, 8 per visitor a day, and $0.30 in total, counted in the database before each call. When the count can't be read, no call is made.
+The app runs on Amplify's free Basic plan, so the model is the only paid part: about 0.3 cents an item. Going over a free allowance pauses the app rather than billing it. A first morning of building and testing used about 21 seconds of the plan's 5 hours of server time, and 9 MB of its 1 GB of storage. Database hours still read 0.00 of 100 after 70 minutes, too early to say what a quiet month uses. If the database does pause, the practice item, search and "compare it by eye" still work. The shelf and live answers don't. The public demo stops itself at 25 model calls a day, 8 per visitor a day, and $0.30 in total, counted in the database before each call. When the count can't be read, no call is made.
 
 ## Run it
 
