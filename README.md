@@ -4,6 +4,8 @@
 
 **[Open the app](https://preview-3xuc--secondrack.amplify.app)**. No sign-in. Tap "Check this stroller" to try a real recall without typing.
 
+Then one that catches people out: search `steamer for clothes black+decker`, tap the November 2022 notice, and enter `230ZJ`. That code is outside the 2022 recall, and the app points to the 2024 notice that recalls them all. Enter `HGS011` there.
+
 ![Five steps on a phone: the start, where to look, the answer, the tag and the shelf, then a search](docs/screens-phone.jpg)
 
 ## Who it is for
@@ -23,9 +25,10 @@ Today they can search cpsc.gov, if they know the brand and the exact model, then
 
 1. **Find.** Code searches 10,144 CPSC notices, plus any published since, and shows pictures. You tap the closest.
 2. **Look.** Code reads that notice for the label fact that limits the recall, and shows the notice's own sentence about where it is printed.
-3. **Answer.** One Amazon Bedrock call reads that one notice against what you typed. It has to point at a passage and at the number it used.
+3. **Answer.** One Amazon Bedrock call reads that one notice against the label facts you typed. Your description of the item is not sent. It has to point at a passage and at the number it used.
 4. **Object.** Code checks the passage is in the notice word for word, and that any range it can read agrees. If not, the answer becomes "can't tell, set it aside". Code can lower an answer. It can never raise one.
-5. **Tag.** Print it or copy the recall number. The item goes on your shop's shelf with the reason, and the next shift opens it by link or QR code.
+5. **Look again.** Recalls get widened. If the item is outside one notice, and another on your list is for the same product or prints the number you read, the app puts that notice first. No model is used.
+6. **Tag.** Print it or copy the recall number. The item goes on your shop's shelf with the reason, and the next shift opens it by link or QR code.
 
 The model never writes to the screen. Every verdict is a fixed sentence in [`src/ui/words.ts`](src/ui/words.ts), next to a quote from the notice.
 
@@ -44,7 +47,7 @@ A set of twelve cases, frozen with its answers before any model saw it, and run 
 
 The miss: the model ran out of room and gave no answer. The app shows that as "can't tell".
 
-Twelve is a small set. The notices are real, but the items and labels were made up, and the test always tapped the right picture. An earlier design, where a model turned notices into rules for code to apply, once called a recalled heater "outside". It was dropped. All runs, misses and limits: [docs/results.md](docs/results.md).
+Twelve is a small set. The notices are real, but the items and labels were made up, and the test always tapped the right picture. Since that run, two things changed: the model no longer sees the description, and it has room for 4,000 tokens instead of 2,000. The twelve were not run again. An earlier design, where a model turned notices into rules for code to apply, once called a recalled heater "outside". It was dropped. All runs, misses and limits: [docs/results.md](docs/results.md).
 
 ## Real life
 
@@ -61,7 +64,8 @@ Twelve is a small set. The notices are real, but the items and labels were made 
 
 - US consumer products only. Not cars, car seats, food, medicine or medical devices.
 - It can't see the item. Tap the wrong picture and the answer is about the wrong notice.
-- "Where to look" is missing from some notices. The app says so and suggests the usual places.
+- For about one notice in four (2,701 of 10,144) the app finds no sentence about where to look. It says so and suggests the usual places.
+- Some notices are too hard for the model. An IKEA MALM chest, with its date stamp and name both given, still got no answer with four times the original room. The app shows that as "can't tell, set it aside", and keeps it for a day so a retry is free.
 - No shop has used it yet.
 - Anyone with a shelf's link can read it and add to it. Links have 16 random characters. Don't put private things in an item's name.
 - The visitor cap counts by network address, so everyone on one shop's wifi shares it.
@@ -80,7 +84,7 @@ Not a single small shop. The likely buyer is an organisation that runs many: a c
 
 ## Cost to run
 
-The app runs on Amplify's free Basic plan, so the model is the only paid part: about 0.3 cents an item. Going over a free allowance pauses the app rather than billing it. A first morning of building and testing used about 21 seconds of the plan's 5 hours of server time, and 9 MB of its 1 GB of storage. Database hours still read 0.00 of 100 after 70 minutes, too early to say what a quiet month uses. If the database does pause, the practice item, search and "compare it by eye" still work. The shelf and live answers don't. The public demo stops itself at 25 model calls a day, 8 per visitor a day, and $0.30 in total, counted in the database before each call. When the count can't be read, no call is made.
+The app runs on Amplify's free Basic plan, so the model is the only paid part: about 0.3 cents an item, and up to 1.3 cents when it runs out of room. A label already checked against a notice is free for everyone after that. Going over a free allowance pauses the app rather than billing it. A first morning of building and testing used about 21 seconds of the plan's 5 hours of server time, and 9 MB of its 1 GB of storage. After two hours of building and testing, the database had used 0.30 of its 100 hours. That is too busy a time to say what a quiet month uses. If the database does pause, the practice item, search and "compare it by eye" still work. The shelf and live answers don't. The public demo stops itself at 25 model calls a day, 8 per visitor a day, and $0.30 in total, counted in the database before each call. When the count can't be read, no call is made.
 
 ## Run it
 

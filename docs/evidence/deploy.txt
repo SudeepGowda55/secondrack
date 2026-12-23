@@ -1,6 +1,9 @@
 $ aws amplifygen3 deployment list
 DEPLOYMENT ID        ENVIRONMENT  STATUS     CREATED AT            URL
-95e036opzg (ACTIVE)  preview      SUCCEEDED  2026-12-23 05:32 IST  https://95e036opzg--secondrack.amplify.app
+1vvrphqw3n (ACTIVE)  preview      SUCCEEDED  2026-12-23 06:53 IST  https://1vvrphqw3n--secondrack.amplify.app
+s8p2bxh319           preview      SUCCEEDED  2026-12-23 06:51 IST  https://s8p2bxh319--secondrack.amplify.app
+ebf6nn2s85           preview      SUCCEEDED  2026-12-23 06:45 IST  https://ebf6nn2s85--secondrack.amplify.app
+95e036opzg           preview      SUCCEEDED  2026-12-23 05:32 IST  https://95e036opzg--secondrack.amplify.app
 d6vmmlqrk2           preview      SUCCEEDED  2026-12-23 05:28 IST  https://d6vmmlqrk2--secondrack.amplify.app
 w1rhbvbjl1           preview      SUCCEEDED  2026-12-23 05:25 IST  https://w1rhbvbjl1--secondrack.amplify.app
 pjq31p2i6u           preview      SUCCEEDED  2026-12-23 05:11 IST  https://pjq31p2i6u--secondrack.amplify.app
@@ -20,8 +23,8 @@ Backend
   Status:  READY
 
   Database usage:
-    BCU-hours this month: 0.00
-    Last used:            2026-12-23 05:35 IST
+    BCU-hours this month: 0.30
+    Last used:            2026-12-23 06:50 IST
 
   Applied settings, from the branch of each environment's active deployment:
   ENVIRONMENT  BRANCH         MAX CAPACITY (BCU)  BACKUP RETENTION DAYS  AUTH
@@ -60,8 +63,9 @@ SITE_URL=https://preview-3xuc--secondrack.amplify.app
 VISITOR_SALT=******
 
 $ aws amplifygen3 migration list
-Migrations for environment 'preview' of app 'secondrack': 1 applied, 0 pending
-  Latest migration run: SUCCEEDED (deployment 95e036opzg)
+Migrations for environment 'preview' of app 'secondrack': 2 applied, 0 pending
+  Latest migration run: SUCCEEDED (deployment 1vvrphqw3n)
 
-  MIGRATION                         STATUS   APPLIED AT            DEPLOYMENT
-  20261223060000_shelves_and_spend  applied  2026-12-23 05:00 IST  aodzrntg6r
+  MIGRATION                             STATUS   APPLIED AT            DEPLOYMENT
+  20261223060000_shelves_and_spend      applied  2026-12-23 05:00 IST  aodzrntg6r
+  20261223120000_close_old_deployments  applied  2026-12-23 06:46 IST  ebf6nn2s85

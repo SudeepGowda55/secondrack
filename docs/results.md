@@ -25,9 +25,22 @@ How the set was made, and what it can't tell you:
 - The run file's summary says 9 for the first question. It leaves out the case with no answer, whose first question was right. `scripts/free.mjs` on the code of that day gives 10.
 - The question picker was widened after this run and now gets 12 of 12 here. That is no longer an unseen result, so it is not claimed.
 - No rival was run on this set. On sets 3 and 4 a search plus one Ergo call, given the whole label at once, scored 12 of 12. What this adds is asking for the right line of the label, not better judgement.
+- After this run the shipped prompt changed: the volunteer's description is no longer sent, because stored answers are shared between visitors. The output limit went from 2,000 to 4,000 tokens. Set 5 was not rerun, so its numbers are for the earlier prompt.
 - Twelve cases, run once. One case either way is noise.
 
 On the 48 older cases, all seen before, the free steps list the right notice for 47 from the first words (48 once the brand is given), and the first question decides in 47.
+
+### Hard notices, checked after the change
+
+Not a test set: these were picked because they had failed. 23 December 2026.
+
+| Item | At 2,000 tokens | At 4,000 |
+|---|---|---|
+| Nutribullet NB-101B, notice 27122 | no answer | match, about 3,100 tokens |
+| IKEA MALM, notice 18040, date stamp 1407 | no answer | asks for the model name, about 2,300 tokens |
+| The same, with the name MALM added | not tried | no answer. No answer at 8,192 either |
+
+AWS's [model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) says Ergo's reasoning effort is fixed, so it can't be turned down.
 
 ---
 

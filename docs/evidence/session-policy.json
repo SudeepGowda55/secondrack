@@ -1,0 +1,75 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:CreateLogGroup",
+        "logs:DescribeLogGroups",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "*"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:StartCacheRevalidation",
+        "amplifygen3:ResetCache"
+      ],
+      "Resource": [
+        "arn:aws:amplifygen3:ap-southeast-2:${aws:PrincipalAccount}:app/secondrack/environment/preview/deployment/*"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetFoundationModel",
+        "bedrock:GetFoundationModelAvailability",
+        "bedrock:ListFoundationModels",
+        "bedrock:ListInferenceProfiles"
+      ],
+      "Resource": [
+        "*"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:GetInferenceProfile",
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:::foundation-model/amazon.ergo-1.0",
+        "arn:aws:bedrock:ap-southeast-2:*:inference-profile/global.amazon.ergo-1.0",
+        "arn:aws:bedrock:ap-southeast-2::foundation-model/amazon.ergo-1.0"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:Connect"
+      ],
+      "Resource": [
+        "arn:aws:amplifygen3:ap-southeast-2:<account>:app/secondrack/environment/preview/branch/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "signin:CreateOAuth2Token"
+      ],
+      "Resource": [
+        "arn:aws:signin:*:*:service-principal/amplifygen3.amazonaws.com"
+      ]
+    }
+  ]
+}
